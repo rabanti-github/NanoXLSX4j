@@ -9,6 +9,7 @@ package ch.rabanti.nanoxlsx4j.styles;
 
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 import ch.rabanti.nanoxlsx4j.utils.Validators;
 
@@ -300,7 +301,8 @@ public class Border extends AbstractStyle {
     }
 
     /** @return True if this border contains only default values. */
-    boolean isEmpty() {
+    @InternalApi
+    public boolean isEmpty() {
         return Objects.equals(bottomColor, DEFAULT_BORDER_COLOR)
                 && Objects.equals(topColor, DEFAULT_BORDER_COLOR)
                 && Objects.equals(leftColor, DEFAULT_BORDER_COLOR)
@@ -321,7 +323,8 @@ public class Border extends AbstractStyle {
      * @param style Enum to process
      * @return Valid OOXML border style name
      */
-    static String getStyleName(StyleValue style) {
+    @InternalApi
+    public static String getStyleName(StyleValue style) {
         return switch (style) {
             case NONE -> "";
             case HAIR -> "hair";
@@ -346,7 +349,8 @@ public class Border extends AbstractStyle {
      * @param styleName String to parse
      * @return Corresponding style, or {@link StyleValue#NONE} for an unknown value
      */
-    static StyleValue getStyleEnum(String styleName) {
+    @InternalApi
+    public static StyleValue getStyleEnum(String styleName) {
         if (styleName == null) {
             return StyleValue.NONE;
         }

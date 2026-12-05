@@ -10,6 +10,7 @@ package ch.rabanti.nanoxlsx4j.colors;
 
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.TypedColor;
 import ch.rabanti.nanoxlsx4j.utils.Validators;
@@ -240,7 +241,8 @@ public class SystemColor implements TypedColor<SystemColor.Value> {
      * @return Enum value
      * @throws StyleException Thrown if an invalid string value was passed
      */
-    private static Value mapStringToValue(String value) throws StyleException {
+    @InternalApi
+    public static Value mapStringToValue(String value) throws StyleException {
         return switch (value) {
             case "3dDkShadow" -> Value.THREE_DIMENSIONAL_DARK_SHADOW;
             case "3dLight" -> Value.THREE_DIMENSIONAL_LIGHT;

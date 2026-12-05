@@ -15,6 +15,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.colors.Color;
 import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 import ch.rabanti.nanoxlsx4j.exceptions.RangeException;
@@ -50,8 +51,13 @@ public class Workbook {
     private Theme workbookTheme = Theme.getDefaultTheme();
     private FeatureSet features = new FeatureSet();
 
-    // TODO define where this is in Java (no internal as in C#)
-    boolean importInProgress; // Used by NanoXLSX.Reader
+    private boolean importInProgress;
+
+    /** Suspends worksheet selection validation while the workbook is being assembled. */
+    @InternalApi
+    public void setImportInProgress(boolean importInProgress) {
+        this.importInProgress = importInProgress;
+    }
 
 // Getters&Setters
 
@@ -61,7 +67,8 @@ public class Workbook {
      *
      * @return Auxiliary data instance
      */
-    AuxiliaryData getAuxiliaryData() {
+    @InternalApi
+    public AuxiliaryData getAuxiliaryData() {
         return auxiliaryData;
     }
 
@@ -864,7 +871,8 @@ public class Workbook {
      *
      * @param definedName Defined name object
      */
-    void addDefinedName(DefinedName definedName) {
+    @InternalApi
+    public void addDefinedName(DefinedName definedName) {
         definedNames.add(definedName);
     }
 
@@ -1065,6 +1073,21 @@ public class Workbook {
         addWorksheet(worksheet, false);
     }
 
+    /** Attaches a worksheet while the remaining workbook sheets may still be awaiting import. */
+    @InternalApi
+    public void addImportedWorksheet(Worksheet worksheet, boolean selected) {
+        boolean wasImporting = importInProgress;
+        importInProgress = true;
+        try {
+            addWorksheet(worksheet);
+            if (selected) {
+                setSelectedWorksheet(worksheet);
+            }
+        } finally {
+            importInProgress = wasImporting;
+        }
+    }
+
     /**
      * Adding a new Worksheet. The new worksheet will be defined as current worksheet
      *
@@ -1142,7 +1165,8 @@ public class Workbook {
      * @throws StyleException Throws a StyleException if one of the styles of the merged cells cannot be referenced or
      *                        is null
      */
-    void resolveMergedCells() {
+    @InternalApi
+    public void resolveMergedCells() {
         for (Worksheet worksheet : worksheets) {
             worksheet.resolveMergedCells();
         }

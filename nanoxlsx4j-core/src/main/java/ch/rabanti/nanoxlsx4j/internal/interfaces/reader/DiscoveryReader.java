@@ -41,5 +41,5 @@ public interface DiscoveryReader extends PluginReader {
      * @param readerOptions Reader options
      * @param workbook      Workbook instance
      */
-    void Init(ZipFile archive, Workbook workbook, Options readerOptions);
+    void init(ZipFile archive, Workbook workbook, Options readerOptions);
 }

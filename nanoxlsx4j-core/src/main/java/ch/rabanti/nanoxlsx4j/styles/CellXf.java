@@ -9,6 +9,7 @@ package ch.rabanti.nanoxlsx4j.styles;
 
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
@@ -294,7 +295,8 @@ public class CellXf extends AbstractStyle {
      * @return Internal OOXML rotation value
      * @throws FormatException if the rotation is outside the range -90 through 90
      */
-    int calculateInternalRotation() {
+    @InternalApi
+    public int calculateInternalRotation() {
         if (textRotation < -90 || textRotation > 90) {
             throw new FormatException("The rotation value (" + ParserUtils.toString(textRotation)
                     + "°) is out of range. Range is form -90° to +90°");
@@ -387,7 +389,8 @@ public class CellXf extends AbstractStyle {
      * @param align Alignment to convert
      * @return OOXML alignment name, or an empty string for none
      */
-    static String getHorizontalAlignName(HorizontalAlignValue align) {
+    @InternalApi
+    public static String getHorizontalAlignName(HorizontalAlignValue align) {
         return switch (align) {
             case LEFT -> "left";
             case CENTER -> "center";
@@ -407,7 +410,8 @@ public class CellXf extends AbstractStyle {
      * @param name Alignment name
      * @return Parsed alignment, or {@link HorizontalAlignValue#NONE} for an unknown value
      */
-    static HorizontalAlignValue getHorizontalAlignEnum(String name) {
+    @InternalApi
+    public static HorizontalAlignValue getHorizontalAlignEnum(String name) {
         if (name == null) {
             return HorizontalAlignValue.NONE;
         }
@@ -430,7 +434,8 @@ public class CellXf extends AbstractStyle {
      * @param align Alignment to convert
      * @return OOXML alignment name, or an empty string for none
      */
-    static String getVerticalAlignName(VerticalAlignValue align) {
+    @InternalApi
+    public static String getVerticalAlignName(VerticalAlignValue align) {
         return switch (align) {
             case BOTTOM -> "bottom";
             case TOP -> "top";
@@ -447,7 +452,8 @@ public class CellXf extends AbstractStyle {
      * @param name Alignment name
      * @return Parsed alignment, or {@link VerticalAlignValue#NONE} for an unknown value
      */
-    static VerticalAlignValue getVerticalAlignEnum(String name) {
+    @InternalApi
+    public static VerticalAlignValue getVerticalAlignEnum(String name) {
         if (name == null) {
             return VerticalAlignValue.NONE;
         }

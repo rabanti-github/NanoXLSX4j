@@ -1,4 +1,5 @@
-package ch.rabanti.nanoxlsx4j.reader;
+package reader;
+
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

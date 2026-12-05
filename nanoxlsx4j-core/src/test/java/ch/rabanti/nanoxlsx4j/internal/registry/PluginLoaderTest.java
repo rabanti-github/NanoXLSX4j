@@ -6,7 +6,7 @@
  * You find a copy of the license in project folder or on: http://opensource.org/licenses/MIT
  */
 
-package ch.rabanti.nanoxlsx4j.internal.registry;
+package ch.rabanti.nanoxlsx4j.registry;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -31,13 +31,14 @@ import java.util.concurrent.Future;
 import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
 
+import ch.rabanti.nanoxlsx4j.internal.registry.ServiceDiscoveredPlugin;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import ch.rabanti.nanoxlsx4j.exceptions.PluginLoadingException;
-import ch.rabanti.nanoxlsx4j.internal.registry.PluginLoader.QueuePlugin;
+import ch.rabanti.nanoxlsx4j.registry.PluginLoader.QueuePlugin;
 import ch.rabanti.nanoxlsx4j.registry.NanoXlsxPlugin;
 import ch.rabanti.nanoxlsx4j.registry.NanoXlsxQueuePlugin;
 import ch.rabanti.nanoxlsx4j.registry.PluginProvider;

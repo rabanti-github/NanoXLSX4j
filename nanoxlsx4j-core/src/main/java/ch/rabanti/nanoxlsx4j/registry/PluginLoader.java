@@ -6,7 +6,7 @@
  * You find a copy of the license in project folder or on: http://opensource.org/licenses/MIT
  */
 
-package ch.rabanti.nanoxlsx4j.internal.registry;
+package ch.rabanti.nanoxlsx4j.registry;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Modifier;
@@ -24,9 +24,6 @@ import java.util.Set;
 
 import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.exceptions.PluginLoadingException;
-import ch.rabanti.nanoxlsx4j.registry.NanoXlsxPlugin;
-import ch.rabanti.nanoxlsx4j.registry.NanoXlsxQueuePlugin;
-import ch.rabanti.nanoxlsx4j.registry.PluginProvider;
 
 /**
  * Discovers and resolves NanoXLSX4j plug-ins.

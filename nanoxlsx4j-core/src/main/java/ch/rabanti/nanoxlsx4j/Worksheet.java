@@ -22,6 +22,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 import ch.rabanti.nanoxlsx4j.exceptions.RangeException;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
@@ -2449,7 +2450,8 @@ public class Worksheet {
      * Method to recalculate the auto filter (columns) of this worksheet. This is an internal method. There is no need
      * to use it
      */
-    void recalculateAutoFilter() {
+    @InternalApi
+    public void recalculateAutoFilter() {
         if (autoFilterRange == null) {
             return;
         }
@@ -2481,7 +2483,8 @@ public class Worksheet {
      * Method to recalculate the collection of columns of this worksheet. This is an internal method. There is no need
      * to use it
      */
-    void recalculateColumns() {
+    @InternalApi
+    public void recalculateColumns() {
         List<Integer> columnsToDelete = new ArrayList<>();
         for (Map.Entry<Integer, Column> col : columns.entrySet()) {
             if (!col.getValue().hasAutoFilter() && !col.getValue().isHidden() &&
@@ -3370,7 +3373,8 @@ public class Worksheet {
     /**
      * Converts a SheetProtectionValue enum to its string representation
      */
-    static String getSheetProtectionName(SheetProtectionValue protection) {
+    @InternalApi
+    public static String getSheetProtectionName(SheetProtectionValue protection) {
         return switch (protection) {
             case SheetProtectionValue.OBJECTS -> "objects";
             case SheetProtectionValue.SCENARIOS -> "scenarios";
@@ -3396,7 +3400,8 @@ public class Worksheet {
      * @param pane String value
      * @return Enum value or null if not matching
      */
-    static Optional<WorksheetPane> getWorksheetPaneEnum(String pane) {
+    @InternalApi
+    public static Optional<WorksheetPane> getWorksheetPaneEnum(String pane) {
         WorksheetPane output = switch (pane) {
             case "topLeft" -> WorksheetPane.TOP_LEFT;
             case "topRight" -> WorksheetPane.TOP_RIGHT;
@@ -3416,7 +3421,8 @@ public class Worksheet {
      * @param viewType String value
      * @return Enum value
      */
-    static SheetViewType getSheetViewTypeEnum(String viewType) {
+    @InternalApi
+    public static SheetViewType getSheetViewTypeEnum(String viewType) {
         SheetViewType output = SheetViewType.NORMAL;
         output = switch (viewType) {
             case "pageBreakPreview" -> SheetViewType.PAGE_BREAK_PREVIEW;

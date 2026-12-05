@@ -14,6 +14,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.enums.FormulaError;
 import ch.rabanti.nanoxlsx4j.internal.FeatureSet;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
@@ -178,8 +179,20 @@ public class FormulaData implements Comparable<FormulaData> {
      *
      * @param cachedValueType Type of the cached value
      */
-    void setCachedValueType(Cell.CellType cachedValueType) {
+    @InternalApi
+    public void setCachedValueType(Cell.CellType cachedValueType) {
         this.cachedValueType = cachedValueType;
+    }
+
+    /** Restores formula metadata read from a worksheet entry. */
+    @InternalApi
+    public void setImportedMetadata(String expression, FormulaType type, String range,
+                                    Object cachedValue, Cell.CellType cachedValueType) {
+        setExpression(expression);
+        setType(type);
+        setFormulaRange(range);
+        setCachedValue(cachedValue);
+        setCachedValueType(cachedValueType);
     }
 
     /**

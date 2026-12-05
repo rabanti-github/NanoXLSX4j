@@ -19,16 +19,16 @@ import java.util.List;
 public interface WorksheetReader extends DocumentReader {
 
     /**
-     * Gets the (r)ID (1-based) of the currently processed worksheet.
+     * Gets the zero-based workbook order index of the currently processed worksheet.
      *
-     * @return Worksheet rID
+     * @return Worksheet order index
      */
     int getCurrentWorksheetId();
 
     /**
-     * Sets the (r)ID (1-based) of the currently processed worksheet.
+     * Sets the zero-based workbook order index of the currently processed worksheet.
      *
-     * @param worksheetId Worksheet rID
+     * @param worksheetId Worksheet order index
      */
     void setCurrentWorksheetId(int worksheetId);
 

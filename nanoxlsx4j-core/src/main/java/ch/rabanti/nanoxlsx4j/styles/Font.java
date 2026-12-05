@@ -9,6 +9,7 @@ package ch.rabanti.nanoxlsx4j.styles;
 
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.colors.Color;
 import ch.rabanti.nanoxlsx4j.colors.IndexedColor;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
@@ -611,7 +612,8 @@ public class Font extends AbstractStyle {
      * @param align Alignment to convert
      * @return OOXML name, or an empty string for none
      */
-    static String getVerticalTextAlignName(VerticalTextAlignValue align) {
+    @InternalApi
+    public static String getVerticalTextAlignName(VerticalTextAlignValue align) {
         return switch (align) {
             case BASELINE -> "baseline";
             case SUBSCRIPT -> "subscript";
@@ -626,7 +628,8 @@ public class Font extends AbstractStyle {
      * @param name Alignment name
      * @return Parsed alignment, or {@link VerticalTextAlignValue#NONE} for an unknown value
      */
-    static VerticalTextAlignValue getVerticalTextAlignEnum(String name) {
+    @InternalApi
+    public static VerticalTextAlignValue getVerticalTextAlignEnum(String name) {
         if (name == null) {
             return VerticalTextAlignValue.NONE;
         }
@@ -644,7 +647,8 @@ public class Font extends AbstractStyle {
      * @param underline Underline style
      * @return OOXML name, or an empty string for single/none
      */
-    static String getUnderlineName(UnderlineValue underline) {
+    @InternalApi
+    public static String getUnderlineName(UnderlineValue underline) {
         return switch (underline) {
             case DOUBLE -> "double";
             case SINGLE_ACCOUNTING -> "singleAccounting";
@@ -659,7 +663,8 @@ public class Font extends AbstractStyle {
      * @param name Underline name
      * @return Parsed underline, or {@link UnderlineValue#NONE} for an unknown value
      */
-    static UnderlineValue getUnderlineEnum(String name) {
+    @InternalApi
+    public static UnderlineValue getUnderlineEnum(String name) {
         if (name == null) {
             return UnderlineValue.NONE;
         }

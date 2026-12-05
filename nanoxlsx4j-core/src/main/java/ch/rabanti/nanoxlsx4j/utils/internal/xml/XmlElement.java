@@ -146,7 +146,7 @@ public final class XmlElement {
      * @param rootNameSpace Root name space (usually 'xmlns'). This value can also be empty
      * @param uri           URI of the name space
      */
-    void addNameSpaceAttribute(String prefix, String rootNameSpace, String uri) {
+    public void addNameSpaceAttribute(String prefix, String rootNameSpace, String uri) {
         if (ParserUtils.isNullOrEmpty(prefix) || ParserUtils.isNullOrEmpty(uri)) {
             return;
         }
@@ -165,7 +165,7 @@ public final class XmlElement {
      *
      * @param defaultXmlNsUri URI to be defined as default name space
      */
-    void addDefaultXmlNameSpace(String defaultXmlNsUri) {
+    public void addDefaultXmlNameSpace(String defaultXmlNsUri) {
         this.defaultXmlNsUri = defaultXmlNsUri;
         hasDefaultNameSpace = true;
     }
@@ -176,7 +176,7 @@ public final class XmlElement {
      * @param name  Attribute name
      * @param value Attribute value
      */
-    void addAttribute(String name, String value) {
+    public void addAttribute(String name, String value) {
         addAttribute(name, value, "");
     }
 
@@ -187,7 +187,7 @@ public final class XmlElement {
      * @param value  Attribute value
      * @param prefix Attribute prefix
      */
-    void addAttribute(String name, String value, String prefix) {
+    public void addAttribute(String name, String value, String prefix) {
         if (!hasAttributes) {
             attributes = new HashSet<>();
             hasAttributes = true;
@@ -200,7 +200,7 @@ public final class XmlElement {
      *
      * @param nullableAttribute Nullable attribute instance. If not defined (null), nothing will be added
      */
-    void addAttribute(XmlAttribute nullableAttribute) {
+    public void addAttribute(XmlAttribute nullableAttribute) {
         if (nullableAttribute == null) {
             return;
         }
@@ -216,7 +216,7 @@ public final class XmlElement {
      *
      * @param attributes Iterable of Attributes to add. If null or empty, nothing will be added
      */
-    void addAttributes(Iterable<XmlAttribute> attributes) {
+    public void addAttributes(Iterable<XmlAttribute> attributes) {
         if (attributes == null || !attributes.iterator().hasNext()) {
             return;
         }
@@ -237,7 +237,7 @@ public final class XmlElement {
      * @param attributeValue Attribute value, added to the child element
      * @return Instance of the added child element
      */
-    XmlElement addChildElementWithAttribute(String name, String attributeName, String attributeValue) {
+    public XmlElement addChildElementWithAttribute(String name, String attributeName, String attributeValue) {
         return addChildElementWithAttribute(name, attributeName, attributeValue, "", "");
     }
 
@@ -250,7 +250,7 @@ public final class XmlElement {
      * @param namePrefix     Prefix of the child element
      * @return Instance of the added child element
      */
-    XmlElement addChildElementWithAttribute(
+    public XmlElement addChildElementWithAttribute(
             String name, String attributeName, String attributeValue, String namePrefix) {
         return addChildElementWithAttribute(name, attributeName, attributeValue, namePrefix, "");
     }
@@ -265,7 +265,7 @@ public final class XmlElement {
      * @param attributePrefix Prefix of the attribute, added to the child element
      * @return Instance of the added child element
      */
-    XmlElement addChildElementWithAttribute(
+    public XmlElement addChildElementWithAttribute(
             String name, String attributeName, String attributeValue, String namePrefix, String attributePrefix) {
         XmlElement childElement = createElementWithAttribute(
                 name, attributeName, attributeValue, namePrefix, attributePrefix);
@@ -280,7 +280,7 @@ public final class XmlElement {
      * @param innerValue Inner (text) value of the child element
      * @return Instance of the added child element
      */
-    XmlElement addChildElementWithValue(String name, String innerValue) {
+    public XmlElement addChildElementWithValue(String name, String innerValue) {
         return addChildElementWithValue(name, innerValue, "");
     }
 
@@ -292,7 +292,7 @@ public final class XmlElement {
      * @param prefix     Prefix of the child element
      * @return Instance of the added child element
      */
-    XmlElement addChildElementWithValue(String name, String innerValue, String prefix) {
+    public XmlElement addChildElementWithValue(String name, String innerValue, String prefix) {
         if (ParserUtils.isNullOrEmpty(innerValue)) {
             return null; // Omit empty nodes
         }
@@ -308,7 +308,7 @@ public final class XmlElement {
      * @param name Name of the child element
      * @return Instance of the added child element
      */
-    XmlElement addChildElement(String name) {
+    public XmlElement addChildElement(String name) {
         return addChildElement(name, "");
     }
 
@@ -319,7 +319,7 @@ public final class XmlElement {
      * @param prefix Prefix of the child element
      * @return Instance of the added child element
      */
-    XmlElement addChildElement(String name, String prefix) {
+    public XmlElement addChildElement(String name, String prefix) {
         XmlElement childElement = createElement(name, prefix);
         addChildElement(childElement);
         return childElement;
@@ -330,7 +330,7 @@ public final class XmlElement {
      *
      * @param xmlElement Nullable child element instance. If null, nothing will be added
      */
-    void addChildElement(XmlElement xmlElement) {
+    public void addChildElement(XmlElement xmlElement) {
         if (xmlElement == null) {
             return;
         }
@@ -346,7 +346,7 @@ public final class XmlElement {
      *
      * @param xmlElements Iterable of child elements to be added. If null or empty, nothing will be added
      */
-    void addChildElements(Iterable<XmlElement> xmlElements) {
+    public void addChildElements(Iterable<XmlElement> xmlElements) {
         if (xmlElements == null || !xmlElements.iterator().hasNext()) {
             return;
         }
@@ -435,7 +435,8 @@ public final class XmlElement {
      * @param writer Target XML stream writer
      * @throws XMLStreamException If the writer cannot write the XML structure
      */
-    void writeTo(XMLStreamWriter writer) throws XMLStreamException {
+    @InternalApi
+    public void writeTo(XMLStreamWriter writer) throws XMLStreamException {
         writeTo(writer, null);
     }
 
@@ -575,7 +576,7 @@ public final class XmlElement {
      * @param name Name of the element
      * @return Element instance
      */
-    static XmlElement createElement(String name) {
+    public static XmlElement createElement(String name) {
         return createElement(name, "");
     }
 
@@ -586,7 +587,7 @@ public final class XmlElement {
      * @param prefix Prefix of the element
      * @return Element instance
      */
-    static XmlElement createElement(String name, String prefix) {
+    public static XmlElement createElement(String name, String prefix) {
         return new XmlElement(name, prefix);
     }
 
@@ -598,7 +599,7 @@ public final class XmlElement {
      * @param attributeValue Attribute value
      * @return Element instance
      */
-    static XmlElement createElementWithAttribute(String name, String attributeName, String attributeValue) {
+    public static XmlElement createElementWithAttribute(String name, String attributeName, String attributeValue) {
         return createElementWithAttribute(name, attributeName, attributeValue, "", "");
     }
 
@@ -611,7 +612,7 @@ public final class XmlElement {
      * @param namePrefix     Prefix of the name
      * @return Element instance
      */
-    static XmlElement createElementWithAttribute(
+    public static XmlElement createElementWithAttribute(
             String name, String attributeName, String attributeValue, String namePrefix) {
         return createElementWithAttribute(name, attributeName, attributeValue, namePrefix, "");
     }
@@ -626,7 +627,7 @@ public final class XmlElement {
      * @param attributePrefix Prefix of the attribute
      * @return Element instance
      */
-    static XmlElement createElementWithAttribute(
+    public static XmlElement createElementWithAttribute(
             String name, String attributeName, String attributeValue, String namePrefix, String attributePrefix) {
         XmlElement element = new XmlElement(name, namePrefix);
         element.attributes = new HashSet<>();

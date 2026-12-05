@@ -17,7 +17,7 @@ import ch.rabanti.nanoxlsx4j.internal.interfaces.Options;
  * {@link PluginReader#getWorkbook()}
  */
 @InternalApi
-public interface PluginInlineReadProcessor extends PluginBaseReader {
+public interface PluginInlineReadProcessor extends PluginReader {
 
     /**
      * Initialization method

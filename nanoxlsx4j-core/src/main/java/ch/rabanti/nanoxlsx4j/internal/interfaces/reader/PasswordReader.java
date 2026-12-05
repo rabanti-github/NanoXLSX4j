@@ -12,13 +12,14 @@ import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.enums.PasswordType;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.Password;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
+import ch.rabanti.nanoxlsx4j.registry.PluginProvider;
 import org.w3c.dom.Element;
 
 /**
  * Interface, used by password readers
  */
 @InternalApi
-public interface PasswordReader extends Password {
+public interface PasswordReader extends Password, PluginProvider {
 
     /**
      * Method to initialize the password reader

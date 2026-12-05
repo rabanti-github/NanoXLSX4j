@@ -15,6 +15,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.enums.Errors;
 import ch.rabanti.nanoxlsx4j.enums.FormulaError;
 import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
@@ -312,7 +313,8 @@ public class DefinedName implements Comparable<DefinedName> {
      * @param comment    Comment (can be null)
      * @return Resolved defined name object
      */
-    static DefinedName resolveDefinedName(
+    @InternalApi
+    public static DefinedName resolveDefinedName(
             String name, String reference, Workbook workbook, Worksheet localSheet, String comment) {
         ParsedObject parsedObject = getParsedObject(reference);
         boolean containsExternalLink = containsExternalLink(

@@ -27,7 +27,7 @@ import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
  * </p>
  */
 @InternalApi
-public interface PluginPackageReader {
+public interface PluginPackageReader extends PluginQueueReader {
 
     /**
      * Gets the exact, case-sensitive path of the ZIP entry to read, or <see langword="null"/> to execute without an entry stream.

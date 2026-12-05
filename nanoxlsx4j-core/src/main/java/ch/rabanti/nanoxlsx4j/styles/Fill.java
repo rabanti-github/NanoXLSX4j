@@ -9,6 +9,7 @@ package ch.rabanti.nanoxlsx4j.styles;
 
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.colors.AutoColor;
 import ch.rabanti.nanoxlsx4j.colors.Color;
 import ch.rabanti.nanoxlsx4j.colors.IndexedColor;
@@ -301,7 +302,8 @@ public class Fill extends AbstractStyle {
      * @param pattern Pattern to process
      * @return OOXML pattern name
      */
-    static String getPatternName(PatternValue pattern) {
+    @InternalApi
+    public static String getPatternName(PatternValue pattern) {
         return switch (pattern) {
             case SOLID -> "solid";
             case DARK_GRAY -> "darkGray";
@@ -319,7 +321,8 @@ public class Fill extends AbstractStyle {
      * @param name Pattern name
      * @return Corresponding pattern, or {@link PatternValue#NONE} for an unknown value
      */
-    static PatternValue getPatternEnum(String name) {
+    @InternalApi
+    public static PatternValue getPatternEnum(String name) {
         if (name == null) {
             return PatternValue.NONE;
         }

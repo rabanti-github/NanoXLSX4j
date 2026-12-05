@@ -8,8 +8,16 @@
 
 package ch.rabanti.nanoxlsx4j.internal.interfaces;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlElement;
+
 /**
  * Interface to represent complex text data that can be formatted somehow
  */
+@InternalApi
 public interface FormattableText {
+    /**
+     * Gets the main XML element of the formattable text
+     */
+    XmlElement GetXmlElement();
 }
