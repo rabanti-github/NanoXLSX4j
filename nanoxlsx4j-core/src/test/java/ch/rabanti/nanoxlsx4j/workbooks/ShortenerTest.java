@@ -447,15 +447,12 @@ public class ShortenerTest {
         assertThrows(RangeException.class, () -> shortener.left(2));
     }
 
-    // For code coverage --> TODO Check whether this is still applicable
-   // @Test
-   // @DisplayName("Singular Test of the nullCheck method")
-   // void nullCheckTest() {
-   //     Workbook workbook = new Workbook("Sheet1");
-   //     workbook.setCurrentWorksheet(null);
-   //     Shortener shortener = new Shortener(workbook);
-   //     assertThrows(WorksheetException.class, () -> shortener.value(22));
-   // }
+    @Test
+    @DisplayName("Singular Test of the nullCheck method")
+    void nullCheckTest() {
+        Workbook workbook = new Workbook();
+        assertThrows(WorksheetException.class, () -> workbook.getShortener().value(22));
+    }
 
     private void assertJumpTo(
             Workbook workbook,

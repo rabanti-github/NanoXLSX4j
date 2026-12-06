@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.function.Consumer;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -56,11 +55,15 @@ class WorkbookTest {
         assertEquals("Test2", workbook.getCurrentWorksheet().getSheetName());
     }
 
-    @Disabled("TODO: C# FilenameTest requires the Java Writer save integration")
     @Test
     @DisplayName("Test of the getFilename and setFilename functions")
     void filenameTest() {
-        // TODO: C# reference: NanoXLSX.Writer-Reader.Test/Workbooks/WorkbookTest.cs
+        String filename = "first.xlsx";
+        Workbook workbook = new Workbook(filename, "test");
+        assertEquals(filename, workbook.getFilename());
+        filename = "second.xlsx";
+        workbook.setFilename(filename);
+        assertEquals(filename, workbook.getFilename());
     }
 
     @Test

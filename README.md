@@ -1,6 +1,28 @@
 # NanoXLSX4j
 
-For Agents: This is the legacy README. No need to read this at the moment.
+## Modular development build
+
+The 3.x development build uses Java 21 and Maven. Use
+`ch.rabanti.nanoxlsx4j.reader.WorkbookReader` to load XLSX files and
+`ch.rabanti.nanoxlsx4j.writer.WorkbookWriter` to save them. Update existing
+`reader.WorkbookReader` imports to the new Reader package.
+
+```java
+import java.nio.file.Path;
+import ch.rabanti.nanoxlsx4j.Workbook;
+import ch.rabanti.nanoxlsx4j.reader.WorkbookReader;
+import ch.rabanti.nanoxlsx4j.writer.WorkbookWriter;
+
+Workbook workbook = WorkbookReader.load("input.xlsx");
+WorkbookWriter.saveAs(workbook, Path.of("output.xlsx"));
+```
+
+Core, Reader, and Writer each have unit tests in their own `src/test/java`.
+Tests that use both facades live in `nanoxlsx4j-roundtrip-tests/src/test/java`.
+Run `mvn clean verify -Pcoverage` to generate the aggregate JaCoCo report at
+`nanoxlsx4j-roundtrip-tests/target/site/jacoco-aggregate/index.html`.
+
+## Published 2.x releases
 
 ![Maven Central Version](https://img.shields.io/maven-central/v/ch.rabanti/nanoxlsx4j)
  ![GitHub license](https://img.shields.io/github/license/rabanti-github/picoXlsx4j.svg) [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Frabanti-github%2FNanoXLSX4j.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Frabanti-github%2FNanoXLSX4j?ref=badge_shield&issueType=license)

@@ -15,6 +15,7 @@
         <module>nanoxlsx4j-core</module>
         <module>nanoxlsx4j-reader</module>
         <module>nanoxlsx4j-writer</module>
+        <module>nanoxlsx4j-roundtrip-tests</module>
     </modules>
 
     <properties>
@@ -24,6 +25,8 @@
         <junit.version>5.14.4</junit.version>
         <maven.compiler.version>3.15.0</maven.compiler.version>
         <maven.surefire.version>3.5.5</maven.surefire.version>
+        <jacoco.version>0.8.14</jacoco.version>
+        <jacoco.argLine></jacoco.argLine>
     </properties>
 
     <dependencyManagement>
@@ -51,9 +54,35 @@
                     <version>${maven.surefire.version}</version>
                     <configuration>
                         <useModulePath>true</useModulePath>
+                        <argLine>@{jacoco.argLine}</argLine>
                     </configuration>
                 </plugin>
             </plugins>
         </pluginManagement>
     </build>
+
+    <profiles>
+        <profile>
+            <id>coverage</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <version>${jacoco.version}</version>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>prepare-agent</goal>
+                                </goals>
+                                <configuration>
+                                    <propertyName>jacoco.argLine</propertyName>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

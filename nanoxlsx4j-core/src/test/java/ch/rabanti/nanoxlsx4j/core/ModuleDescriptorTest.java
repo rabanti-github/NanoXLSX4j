@@ -13,8 +13,6 @@ import org.junit.jupiter.api.Test;
 
 class ModuleDescriptorTest {
 
-    // TODO check on module integration
-
     @Test
     void hasExpectedModuleBoundary() {
         Module module = getClass().getModule();

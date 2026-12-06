@@ -14,7 +14,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -1375,11 +1374,11 @@ public class WorksheetTest {
         assertEquals(0, worksheet.getMergedCells().size());
     }
 
-    @DisplayName("Test of the removeMergedCells function after resolution of merged cells (on save)")
-    @Disabled
+    @DisplayName("Test of the removeMergedCells function after resolution of merged cells")
     @Test()
     void removeMergedCellsTest2() {
-        Worksheet worksheet = new Worksheet();
+        Workbook workbook = new Workbook(true);
+        Worksheet worksheet = workbook.getCurrentWorksheet();
         worksheet.addCell(
                 "test",
                 "B2"
@@ -1387,9 +1386,8 @@ public class WorksheetTest {
         worksheet.addCell(22, "B3");
         worksheet.MergeCells("B1:B4");
         assertTrue(worksheet.getMergedCells().containsKey("B1:B4"));
-        CorePackageTestAccess.resolveMergedCells(worksheet);
+        workbook.resolveMergedCells();
         worksheet.removeMergedCells("B1:B4");
-        // TODO Invoke save
         assertEquals(0, worksheet.getMergedCells().size());
         assertNotEquals(BasicStyles.getMergeCellStyle(), worksheet.getCells().get("B2").getCellStyle());
         assertNotEquals(BasicStyles.getMergeCellStyle(), worksheet.getCells().get("B3").getCellStyle());
