@@ -157,6 +157,16 @@ class StyleTest {
     }
 
     @Test
+    @DisplayName("A Style equals itself without hashing its components")
+    void equalsSameStyleSkipsComponentHashingTest() {
+        Style style = new Style();
+        style.setCurrentFont(null);
+
+        assertThrows(StyleException.class, style::hashCode);
+        assertTrue(style.equals(style));
+    }
+
+    @Test
     @DisplayName("Test of the Append function on a Border object")
     void appendTest() {
         Style style = new Style();

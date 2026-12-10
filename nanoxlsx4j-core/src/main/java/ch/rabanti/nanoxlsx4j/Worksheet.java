@@ -479,13 +479,14 @@ public class Worksheet {
         return currentRowNumber;
     }
 
-    /// <summary>
-    /// Password instance of the worksheet protection. If a password was set, the pain text representation and the hash
-    /// can be read from the instance
-    /// </summary>
-    /// \remark <remarks>The password of this property is stored in plain text at runtime but not stored to a worksheet.
-    /// The plain text password cannot be recovered when loading a workbook. The hash is retrieved and can be
-    /// reused</remarks>
+    /**
+     * Password instance of the worksheet protection. If a password was set, the pain text representation and the hash
+     * can be read from the instance
+     *
+     * <p>Remarks: The password of this property is stored in plain text at runtime but not stored to a worksheet.
+     * The plain text password cannot be recovered when loading a workbook. The hash is retrieved and can be reused
+     * </p>
+     */
 
     public Password getSheetProtectionPassword() {
         return sheetProtectionPassword;
@@ -642,11 +643,9 @@ public class Worksheet {
         return Optional.ofNullable(paneSplitAddress);
     }
 
-    /// <summary>
-    /// Gets the active Pane is splitting is applied.<br /> The value is optional. If empty, no splitting was defined
-    /// </summary>
-    ///
-    /// @return Optional active pane
+    /**
+     * Gets the active Pane is splitting is applied.<br /> The value is optional. If empty, no splitting was defined
+     */
     public Optional<WorksheetPane> getActivePane() {
         return Optional.ofNullable(activePane);
     }
@@ -1860,12 +1859,15 @@ public class Worksheet {
         return Optional.of(new Address(firstColumn, firstRow));
     }
 
-    /// <summary>
-    ///  Gets the first existing cell with data in the current worksheet (bottom right)
-    /// </summary>
-    /// <returns>Optional Cell Address. If no cell address could be determined, empty will be returned</returns>
-    /// \remark <remarks>GetFirstDataCellAddress() will ignore formatted but empty cells before the first cell with
-    /// data. If you want the first defined cell, use <see cref="getFirstCellAddress()"/> instead.</remarks>
+    /**
+     * Gets the first existing cell with data in the current worksheet (bottom right)
+     *
+     * <p>Remarks: GetFirstDataCellAddress() will ignore formatted but empty cells before the first cell with
+     * data. If you want the first defined cell, use {@link getFirstCellAddress()} instead.
+     * </p>
+     *
+     * @return Optional Cell Address. If no cell address could be determined, empty will be returned
+     */
     public Optional<Address> getFirstDataCellAddress() {
         int firstRow = getFirstDataRowNumber();
         int firstColumn = getFirstDataColumnNumber();
@@ -2182,19 +2184,20 @@ public class Worksheet {
         setColumnHiddenState(columnNumber, true);
     }
 
-    /// <summary>
-    /// Sets the defined row as hidden
-    /// </summary>
-    /// <param name="rowNumber">Row number to hide on the worksheet</param>
-    /// <exception cref="RangeException">Throws a RangeException if the passed row number is out of range</exception>
+    /**
+     * Sets the defined row as hidden
+     *
+     * @param rowNumber Row number to hide on the worksheet
+     * @throws RangeException Throws a RangeException if the passed row number is out of range
+     */
     public void addHiddenRow(int rowNumber) {
         setRowHiddenState(rowNumber, true);
     }
 
-    /// <summary>
-    /// Clears the active style of the worksheet. All later added calls will contain no style unless another active
-    /// style is set
-    /// </summary>
+    /**
+     * Clears the active style of the worksheet. All later added calls will contain no style unless another active style
+     * is set
+     */
     public void clearActiveStyle() {
         useActiveStyle = false;
         activeStyle = null;
@@ -2884,11 +2887,12 @@ public class Worksheet {
         removeSelectedCells(new Range(address, address));
     }
 
-    /// <summary>
-    /// Removes the given range from the selected cell ranges of this worksheet, if existing
-    /// </summary>
-    /// <param name="startAddress">Start address of the range to remove</param>
-    /// <param name="endAddress">End address of the range to remove</param>
+    /**
+     * Removes the given range from the selected cell ranges of this worksheet, if existing
+     *
+     * @param startAddress Start address of the range to remove
+     * @param endAddress   End address of the range to remove
+     */
     public void removeSelectedCells(Address startAddress, Address endAddress) {
         removeSelectedCells(new Range(startAddress, endAddress));
     }

@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Optional;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -87,8 +89,37 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setHorizontalSplit function with height definition")
-    @ParameterizedTest(name = "Given height {0}, top-left address {1} and active pane {2} should lead to a valid " +
-            "horizontal split")
+    @ParameterizedTest(
+            name = "Given height {0}, top-left address {1} should lead to a valid " +
+                    "horizontal split"
+    )
+    @CsvSource(
+            {
+                    "22.2f, B2",
+                    "0f, B2",
+                    "500f, B2",
+                    "22.2f, X1",
+                    "0f, A1",
+                    "500f, XFD1048576",
+                    "22.2f, B2"}
+    )
+    void setHorizontalSplitTest1a(float height, String topLeftCellAddress) {
+        Worksheet worksheet = new Worksheet();
+        assertInitializedPaneSplit(worksheet);
+        Address address = new Address(topLeftCellAddress);
+        worksheet.setHorizontalSplit(height, address);
+        assertEquals(height, worksheet.getPaneSplitTopHeight().orElseThrow());
+        assertEquals(address, worksheet.getPaneSplitTopLeftCell().orElseThrow());
+        assertEquals(Optional.empty(), worksheet.getActivePane());
+        assertTrue(worksheet.getFreezeSplitPanes().isEmpty());
+        assertTrue(worksheet.getPaneSplitAddress().isEmpty());
+    }
+
+    @DisplayName("Test of the setHorizontalSplit function with height definition and activePane")
+    @ParameterizedTest(
+            name = "Given height {0}, top-left address {1} and active pane {2} should lead to a valid " +
+                    "horizontal split"
+    )
     @CsvSource(
             {
                     "22.2f, B2, BOTTOM_LEFT",
@@ -101,7 +132,7 @@ public class ViewTest {
                     "0f, B2, BOTTOM_RIGHT",
                     "500f, B2, TOP_LEFT",}
     )
-    void setHorizontalSplitTest(float height, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
+    void setHorizontalSplitTest1b(float height, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
         Worksheet worksheet = new Worksheet();
         assertInitializedPaneSplit(worksheet);
         Address address = new Address(topLeftCellAddress);
@@ -114,8 +145,40 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setHorizontalSplit function with row definition")
-    @ParameterizedTest(name = "Given row {0}, freeze state {1}, top-left address {2} and active pane {3} should lead " +
-            "to a valid horizontal split")
+    @ParameterizedTest(
+            name = "Given row {0}, freeze state {1}, top-left address {2} should lead " +
+                    "to a valid horizontal split"
+    )
+    @CsvSource(
+            {
+                    "3, false, D1",
+                    "10, true, K11",
+                    "3, false, E2",
+                    "10, true, L100",
+                    "3, false, F3",
+                    "10, true, M200",
+                    "10, true, M11",}
+    )
+    void setHorizontalSplitTest2a(
+            int rowNumber, boolean freeze, String topLeftCellAddress) {
+        Worksheet worksheet = new Worksheet();
+        assertInitializedPaneSplit(worksheet);
+        Address address = new Address(topLeftCellAddress);
+        worksheet.setHorizontalSplit(rowNumber, freeze, address);
+        assertTrue(worksheet.getPaneSplitLeftWidth().isEmpty());
+        assertTrue(worksheet.getPaneSplitTopHeight().isEmpty());
+        Address expectedAddress = new Address(0, rowNumber);
+        assertEquals(expectedAddress.getAddress(), worksheet.getPaneSplitAddress().orElseThrow().getAddress());
+        assertEquals(freeze, worksheet.getFreezeSplitPanes().orElseThrow());
+        assertEquals(address, worksheet.getPaneSplitTopLeftCell().orElseThrow());
+        assertEquals(Optional.empty(), worksheet.getActivePane());
+    }
+
+    @DisplayName("Test of the setHorizontalSplit function with row definition and active pane")
+    @ParameterizedTest(
+            name = "Given row {0}, freeze state {1}, top-left address {2} and active pane {3} should lead " +
+                    "to a valid horizontal split"
+    )
     @CsvSource(
             {
                     "3, false, D1, BOTTOM_LEFT",
@@ -127,7 +190,7 @@ public class ViewTest {
                     "3, false, F3, TOP_RIGHT",
                     "10, true, M11, TOP_RIGHT",}
     )
-    void setHorizontalSplitTest2(
+    void setHorizontalSplitTest2b(
             int rowNumber, boolean freeze, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
         Worksheet worksheet = new Worksheet();
         assertInitializedPaneSplit(worksheet);
@@ -143,8 +206,10 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the failing setHorizontalSplit function")
-    @ParameterizedTest(name = "Given row {0} and topLeftCell {2} with freezing state {1} should lead to an exception " +
-            "= {3}")
+    @ParameterizedTest(
+            name = "Given row {0} and topLeftCell {2} with freezing state {1} should lead to an exception " +
+                    "= {3}"
+    )
     @CsvSource(
             {
                     "3, false, A1, true",
@@ -167,8 +232,37 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setVerticalSplit function with width definition")
-    @ParameterizedTest(name = "Given width {0}, top-left address {1} and active pane {2} should lead to a valid " +
-            "horizontal split")
+    @ParameterizedTest(
+            name = "Given width {0}, top-left address {1} should lead to a valid " +
+                    "horizontal split"
+    )
+    @CsvSource(
+            {
+                    "22.2f, B2",
+                    "0f, B2",
+                    "500f, B2",
+                    "22.2f, X1",
+                    "0f, A1",
+                    "500f, XFD1048576,",}
+    )
+    void setVerticalSplitTest1a(float width, String topLeftCellAddress) {
+        Worksheet worksheet = new Worksheet();
+        assertInitializedPaneSplit(worksheet);
+        Address address = new Address(topLeftCellAddress);
+        worksheet.setVerticalSplit(width, address);
+        assertEquals(width, worksheet.getPaneSplitLeftWidth().orElseThrow());
+        assertEquals(address, worksheet.getPaneSplitTopLeftCell().orElseThrow());
+        assertEquals(Optional.empty(), worksheet.getActivePane());
+        assertTrue(worksheet.getFreezeSplitPanes().isEmpty());
+        assertTrue(worksheet.getPaneSplitAddress().isEmpty());
+        assertTrue(worksheet.getPaneSplitTopHeight().isEmpty());
+    }
+
+    @DisplayName("Test of the setVerticalSplit function with width definition and active pane")
+    @ParameterizedTest(
+            name = "Given width {0}, top-left address {1} and active pane {2} should lead to a valid " +
+                    "horizontal split"
+    )
     @CsvSource(
             {
                     "22.2f, B2, BOTTOM_LEFT",
@@ -181,7 +275,7 @@ public class ViewTest {
                     "0f, B2, BOTTOM_RIGHT",
                     "500f, B2, TOP_LEFT",}
     )
-    void setVerticalSplitTest(float width, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
+    void setVerticalSplitTest1b(float width, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
         Worksheet worksheet = new Worksheet();
         assertInitializedPaneSplit(worksheet);
         Address address = new Address(topLeftCellAddress);
@@ -195,8 +289,40 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setVerticalSplit function with column definition")
-    @ParameterizedTest(name = "Given column {0}, freeze state {1}, top-left address {2} and active pane {3} should " +
-            "lead to a valid vertical split")
+    @ParameterizedTest(
+            name = "Given column {0}, freeze state {1}, top-left address {2} and should " +
+                    "lead to a valid vertical split"
+    )
+    @CsvSource(
+            {
+                    "3, false, A1",
+                    "10, true, K11",
+                    "3, false, E2",
+                    "10, true, L100",
+                    "3, false, F3",
+                    "10, true, M200",
+                    "10, true, M11",}
+    )
+    void setVerticalSplitTest2a(
+            int columnNumber, boolean freeze, String topLeftCellAddress) {
+        Worksheet worksheet = new Worksheet();
+        assertInitializedPaneSplit(worksheet);
+        Address address = new Address(topLeftCellAddress);
+        worksheet.setVerticalSplit(columnNumber, freeze, address);
+        assertTrue(worksheet.getPaneSplitLeftWidth().isEmpty());
+        assertTrue(worksheet.getPaneSplitTopHeight().isEmpty());
+        Address expectedAddress = new Address(columnNumber, 0);
+        assertEquals(expectedAddress.getAddress(), worksheet.getPaneSplitAddress().orElseThrow().getAddress());
+        assertEquals(freeze, worksheet.getFreezeSplitPanes().orElseThrow());
+        assertEquals(address, worksheet.getPaneSplitTopLeftCell().orElseThrow());
+        assertEquals(Optional.empty(), worksheet.getActivePane());
+    }
+
+    @DisplayName("Test of the setVerticalSplit function with column definition and active pane")
+    @ParameterizedTest(
+            name = "Given column {0}, freeze state {1}, top-left address {2} and active pane {3} should " +
+                    "lead to a valid vertical split"
+    )
     @CsvSource(
             {
                     "3, false, A1, BOTTOM_LEFT",
@@ -208,7 +334,7 @@ public class ViewTest {
                     "3, false, F3, TOP_RIGHT",
                     "10, true, M11, TOP_RIGHT",}
     )
-    void setVerticalSplitTest2(
+    void setVerticalSplitTest2b(
             int columnNumber, boolean freeze, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
         Worksheet worksheet = new Worksheet();
         assertInitializedPaneSplit(worksheet);
@@ -224,8 +350,10 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the failing setVerticalSplit function")
-    @ParameterizedTest(name = "Given column {0} and topLeftCell {2} with freezing state {1} should lead to an " +
-            "exception = {3}")
+    @ParameterizedTest(
+            name = "Given column {0} and topLeftCell {2} with freezing state {1} should lead to an " +
+                    "exception = {3}"
+    )
     @CsvSource(
             {
                     "3, false, A1, true",
@@ -253,8 +381,41 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setSplit function with height and width definition")
-    @ParameterizedTest(name = "Given height {0} width {1}, top-left address {2} and active pane {3} should lead to a " +
-            "valid horizontal split")
+    @ParameterizedTest(
+            name = "Given height {0} width {1}, top-left address {2} should lead to a " +
+                    "valid horizontal split"
+    )
+    @CsvSource(
+            {
+                    "22.2f, 11.1f, B2",
+                    "0f, 0f, B2",
+                    "500f, 200f, B2",
+                    "22.2f, 0f, X1",
+                    ", 0f, A1",
+                    "500f, , XFD1048576",
+                    ", 22.2f, B2",
+                    "0f, , B2",
+                    ", 500f, B2",}
+    )
+    void setSplitTest1a(Float height, Float width, String topLeftCellAddress) {
+        Worksheet worksheet = new Worksheet();
+        assertInitializedPaneSplit(worksheet);
+        Address address = new Address(topLeftCellAddress);
+        worksheet.setSplit(width, height, address);
+        assertEquals(java.util.Optional.ofNullable(height), worksheet.getPaneSplitTopHeight());
+        assertEquals(java.util.Optional.ofNullable(width), worksheet.getPaneSplitLeftWidth());
+        assertEquals(address, worksheet.getPaneSplitTopLeftCell().orElseThrow());
+        assertEquals(Optional.empty(), worksheet.getActivePane());
+        assertTrue(worksheet.getFreezeSplitPanes().isEmpty());
+        assertTrue(worksheet.getPaneSplitAddress().isEmpty());
+
+    }
+
+    @DisplayName("Test of the setSplit function with height and width definition with active pane")
+    @ParameterizedTest(
+            name = "Given height {0} width {1}, top-left address {2} and active pane {3} should lead to a " +
+                    "valid horizontal split"
+    )
     @CsvSource(
             {
                     "22.2f, 11.1f, B2, BOTTOM_LEFT",
@@ -267,7 +428,7 @@ public class ViewTest {
                     "0f, , B2, BOTTOM_RIGHT",
                     ", 500f, B2, TOP_LEFT",}
     )
-    void setSplitTest(Float height, Float width, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
+    void setSplitTest1b(Float height, Float width, String topLeftCellAddress, Worksheet.WorksheetPane activePane) {
         Worksheet worksheet = new Worksheet();
         assertInitializedPaneSplit(worksheet);
         Address address = new Address(topLeftCellAddress);
@@ -282,8 +443,46 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setSplit function with column and definition")
-    @ParameterizedTest(name = "Given column {0}, row {1}, topLeftCell {3}  and active pane {4} with freezing state " +
-            "{2} should lead to a valid split")
+    @ParameterizedTest(name = "Given column {0}, row {1}, topLeftCell {3} with freezing state {2} should lead to a " +
+            "valid split")
+    @CsvSource(
+            {
+                    "3, 3, false, A1",
+                    "10, 2, true, K11",
+                    "3, 1, false, E2",
+                    "10, 99, true, L100",
+                    "3, , false, F3",
+                    ", 1, true, M200",
+                    ", 10, true, M11",}
+    )
+    void setSplitTest2a(
+            Integer columnNumber, Integer rowNumber, boolean freeze, String topLeftCellAddress) {
+        Worksheet worksheet = new Worksheet();
+        assertInitializedPaneSplit(worksheet);
+        Address address = new Address(topLeftCellAddress);
+        worksheet.setSplit(columnNumber, rowNumber, freeze, address);
+        assertTrue(worksheet.getPaneSplitLeftWidth().isEmpty());
+        assertTrue(worksheet.getPaneSplitTopHeight().isEmpty());
+        int column = 0;
+        if (columnNumber != null) {
+            column = columnNumber;
+        }
+        int row = 0;
+        if (rowNumber != null) {
+            row = rowNumber;
+        }
+        Address expectedAddress = new Address(column, row);
+        assertEquals(expectedAddress.getAddress(), worksheet.getPaneSplitAddress().orElseThrow().getAddress());
+        assertEquals(freeze, worksheet.getFreezeSplitPanes().orElseThrow());
+        assertEquals(address, worksheet.getPaneSplitTopLeftCell().orElseThrow());
+        assertEquals(Optional.empty(), worksheet.getActivePane());
+    }
+
+    @DisplayName("Test of the setSplit function with column and definition and active pane")
+    @ParameterizedTest(
+            name = "Given column {0}, row {1}, topLeftCell {3}  and active pane {4} with freezing state " +
+                    "{2} should lead to a valid split"
+    )
     @CsvSource(
             {
                     "3, 3, false, A1, BOTTOM_LEFT",
@@ -295,7 +494,7 @@ public class ViewTest {
                     "3, ,  false, F3, TOP_RIGHT",
                     ", 10, true, M11, TOP_RIGHT",}
     )
-    void setSplitTest2(
+    void setSplitTest2b(
             Integer columnNumber, Integer rowNumber, boolean freeze, String topLeftCellAddress,
             Worksheet.WorksheetPane activePane
     ) {
@@ -321,8 +520,10 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the failing setSplit function")
-    @ParameterizedTest(name = "Given column {0}, row {1} and topLeftCell {3} with freezing state {2} should lead to " +
-            "an exception = {4}")
+    @ParameterizedTest(
+            name = "Given column {0}, row {1} and topLeftCell {3} with freezing state {2} should lead to " +
+                    "an exception = {4}"
+    )
     @CsvSource(
             {
                     "3, 3, false, A1, true",
@@ -527,8 +728,10 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setZoomFactor function")
-    @ParameterizedTest(name = "Given zoom factor {0} and view type {1} should lead to the same zoom factor for the " +
-            "given view types")
+    @ParameterizedTest(
+            name = "Given zoom factor {0} and view type {1} should lead to the same zoom factor for the " +
+                    "given view types"
+    )
     @CsvSource(
             {
                     "0, NORMAL",

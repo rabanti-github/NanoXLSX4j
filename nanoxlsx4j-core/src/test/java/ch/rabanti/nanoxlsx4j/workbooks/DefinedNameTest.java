@@ -112,6 +112,39 @@ public class DefinedNameTest {
         assertFalse(name.hasExternalReferences());
     }
 
+    @ParameterizedTest(name = "{0}, worksheet scope = {1}")
+    @DisplayName("Test of addDefinedNameCell overloads for coordinates and Address without a comment")
+    @CsvSource({
+        "coordinates, false",
+        "coordinates, true",
+        "Address, false",
+        "Address, true"
+    })
+    void addDefinedNameCellWithoutCommentTest(String addressForm, boolean worksheetScoped) {
+        Workbook workbook = new Workbook("Target");
+        Worksheet target = workbook.getCurrentWorksheet();
+        workbook.addWorksheet("Scope");
+        Worksheet scope = worksheetScoped ? workbook.getCurrentWorksheet() : null;
+
+        DefinedName name = switch (addressForm) {
+            case "coordinates" -> worksheetScoped
+                    ? workbook.addDefinedNameCell("CellName", target, 2, 1, scope)
+                    : workbook.addDefinedNameCell("CellName", target, 2, 1);
+            case "Address" -> worksheetScoped
+                    ? workbook.addDefinedNameCell("CellName", target, new Address("C2"), scope)
+                    : workbook.addDefinedNameCell("CellName", target, new Address("C2"));
+            default -> throw new IllegalArgumentException("Unknown address form: " + addressForm);
+        };
+
+        assertEquals(DefinedName.NameType.CELL, name.getType());
+        assertEquals("$C$2", name.getTextValue());
+        assertEquals(new Address("$C$2"), name.getValue());
+        assertSame(target, name.getTargetWorksheet());
+        assertSame(scope, name.getLocalSheet());
+        assertNull(name.getComment());
+        assertSame(name, workbook.getDefinedName("CellName", scope));
+    }
+
     @ParameterizedTest
     @DisplayName("Test of AddDefinedNameRange overloads")
     @ValueSource(
@@ -135,6 +168,33 @@ public class DefinedNameTest {
         assertEquals("$A$1:$B$3", name.getTextValue());
         assertEquals(new Range("$A$1:$B$3"), name.getValue());
         assertSame(target, name.getTargetWorksheet());
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @DisplayName("Test of worksheet-scoped addDefinedNameRange overloads without a comment")
+    @CsvSource({"range string", "endpoint addresses", "coordinates", "Range object"})
+    void addDefinedNameRangeWithWorksheetScopeTest(String addressForm) {
+        Workbook workbook = new Workbook("Target");
+        Worksheet target = workbook.getCurrentWorksheet();
+        workbook.addWorksheet("Scope");
+        Worksheet scope = workbook.getCurrentWorksheet();
+
+        DefinedName name = switch (addressForm) {
+            case "range string" -> workbook.addDefinedNameRange("RangeName", target, "a1:b3", scope);
+            case "endpoint addresses" -> workbook.addDefinedNameRange(
+                    "RangeName", target, new Address("A1"), new Address("B3"), scope);
+            case "coordinates" -> workbook.addDefinedNameRange("RangeName", target, 0, 0, 1, 2, scope);
+            case "Range object" -> workbook.addDefinedNameRange("RangeName", target, new Range("A1:B3"), scope);
+            default -> throw new IllegalArgumentException("Unknown address form: " + addressForm);
+        };
+
+        assertEquals(DefinedName.NameType.RANGE, name.getType());
+        assertEquals("$A$1:$B$3", name.getTextValue());
+        assertEquals(new Range("$A$1:$B$3"), name.getValue());
+        assertSame(target, name.getTargetWorksheet());
+        assertSame(scope, name.getLocalSheet());
+        assertNull(name.getComment());
+        assertSame(name, workbook.getDefinedName("RangeName", scope));
     }
 
     @ParameterizedTest
@@ -197,6 +257,22 @@ public class DefinedNameTest {
         assertFalse(formula.hasExternalReferences());
         assertThrows(WorksheetException.class, () -> workbook.addDefinedNameConstant("NullName", null));
         assertThrows(FormatException.class, () -> workbook.addDefinedNameConstant("EmptyName", ""));
+    }
+
+    @Test
+    @DisplayName("Test of a worksheet-scoped defined name formula without a comment")
+    void addDefinedNameFormulaWithWorksheetScopeTest() {
+        Workbook workbook = new Workbook("Scope");
+        Worksheet scope = workbook.getCurrentWorksheet();
+
+        DefinedName formula = workbook.addDefinedNameFormula("FormulaName", "SUM(1,2)", scope);
+
+        assertEquals(DefinedName.NameType.FORMULA, formula.getType());
+        assertEquals("SUM(1,2)", formula.getTextValue());
+        assertSame(scope, formula.getLocalSheet());
+        assertNull(formula.getComment());
+        assertSame(formula, workbook.getDefinedName("FormulaName", scope));
+        assertNull(workbook.getDefinedName("FormulaName", null));
     }
 
     @ParameterizedTest

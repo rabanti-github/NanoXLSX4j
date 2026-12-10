@@ -8,12 +8,17 @@
 package ch.rabanti.nanoxlsx4j.styles;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -54,6 +59,34 @@ class AppendAnnotationTest {
         if (expectedAttribute) {
             assertTrue(propertyFound);
         }
+    }
+
+    @Test
+    @DisplayName("copyFields skips fields marked as ignored or nested")
+    void copyFieldsSkipsIgnoredAndNestedPropertiesTest() {
+        Style target = new Style("target");
+        Font targetFont = target.getCurrentFont();
+        Style source = new Style("source", 1, true);
+        source.getCurrentFont().setBold(true);
+
+        target.copyFields(source, new Style());
+
+        assertEquals("target", target.getName());
+        assertFalse(target.isInternalStyle());
+        assertSame(targetFont, target.getCurrentFont());
+        assertFalse(target.getCurrentFont().isBold());
+    }
+
+    @Test
+    @DisplayName("copyFields wraps a missing reference field in StyleException")
+    void copyFieldsWrapsMissingReferenceFieldTest() {
+        Font target = new Font();
+        Font source = new Font();
+        Border reference = new Border();
+
+        StyleException exception = assertThrows(StyleException.class, () -> target.copyFields(source, reference));
+
+        assertTrue(exception.getMessage().startsWith("The field of the source object could not be copied"));
     }
 
     private static class DummyClass {

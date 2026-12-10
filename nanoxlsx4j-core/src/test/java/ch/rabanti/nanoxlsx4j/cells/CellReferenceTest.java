@@ -19,34 +19,51 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 import ch.rabanti.nanoxlsx4j.exceptions.RangeException;
 import ch.rabanti.nanoxlsx4j.exceptions.WorksheetException;
 import ch.rabanti.nanoxlsx4j.styles.BasicStyles;
 import ch.rabanti.nanoxlsx4j.styles.Style;
+import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 
 class CellReferenceTest {
 
     @ParameterizedTest
     @DisplayName("Test of all addCellReference overloads")
-    @ValueSource(
-            ints = {
-                    0, // row, column
-                    1, // row, column, style
-                    2, // address
-                    3} // address, style
-    )
-    void addCellReferenceOverloadTest(int overload) {
+    @CsvSource({
+        "0, , NUMBER", // row, column
+        "1, , NUMBER", // row, column, style
+        "2, , NUMBER", // address
+        "3, , NUMBER", // address, style
+        "0, 7, NUMBER", // row, column
+        "1, true, BOOL", // row, column, style
+        "2, test, STRING", // address
+        "3, 0.5, NUMBER" // address, style
+    })
+    void addCellReferenceOverloadTest(int overload, String rawCachedValue, Cell.CellType expectedType) {
         Workbook workbook = new Workbook("Sheet1");
         DefinedName name = workbook.addDefinedNameFormula("FormulaName", "SUM(A1:A2)");
         Style style = (Style) BasicStyles.getBold().copy();
+        Object cachedValue = null;
+        if (rawCachedValue != null) {
+            cachedValue = switch (expectedType) {
+                case BOOL -> Boolean.valueOf(rawCachedValue);
+                case NUMBER -> {
+                    if (rawCachedValue.contains(".")) {
+                        yield Double.valueOf(rawCachedValue);
+                    }
+                    yield Integer.valueOf(rawCachedValue);
+                }
+                case STRING -> rawCachedValue;
+                default -> throw new IllegalArgumentException("Unsupported cached value type: " + expectedType);
+            };
+        }
         List<Address> addresses;
         switch (overload) {
-            case 0 -> addresses = workbook.getCurrentWorksheet().addCellReference(name, 1, 1, 7);
-            case 1 -> addresses = workbook.getCurrentWorksheet().addCellReference(name, 1, 1, style, 7);
-            case 2 -> addresses = workbook.getCurrentWorksheet().addCellReference(name, "B2", 7);
-            default -> addresses = workbook.getCurrentWorksheet().addCellReference(name, "B2", style, 7);
+            case 0 -> addresses = workbook.getCurrentWorksheet().addCellReference(name, 1, 1, cachedValue);
+            case 1 -> addresses = workbook.getCurrentWorksheet().addCellReference(name, 1, 1, style, cachedValue);
+            case 2 -> addresses = workbook.getCurrentWorksheet().addCellReference(name, "B2", cachedValue);
+            default -> addresses = workbook.getCurrentWorksheet().addCellReference(name, "B2", style, cachedValue);
         }
 
         assertEquals(1, addresses.size());
@@ -56,8 +73,8 @@ class CellReferenceTest {
         assertEquals("FormulaName", cell.getValue());
         assertEquals("FormulaName", cell.getFormula().getExpression());
         assertSame(name, cell.getFormula().getDefinedNameReference());
-        assertEquals("7", cell.getFormula().getCachedValue());
-        assertEquals(Cell.CellType.NUMBER, cell.getFormula().getCachedValueType());
+        assertEquals(ParserUtils.toCachedValueString(cachedValue, true), cell.getFormula().getCachedValue());
+        assertEquals(expectedType, cell.getFormula().getCachedValueType());
         assertNull(cell.getFormula().getFormulaRange());
         if (overload == 1 || overload == 3) {
             assertEquals(style.hashCode(), cell.getCellStyle().hashCode());
@@ -104,7 +121,8 @@ class CellReferenceTest {
         DefinedName name = workbook.addDefinedNameRange("RangeName", workbook.getCurrentWorksheet(), sourceRange);
         workbook.getCurrentWorksheet().addCell("overwritten", "E5");
 
-        List<Address> addresses = workbook.getCurrentWorksheet().addCellReference(name, target);
+        // A typed null selects the overload without a style.
+        List<Address> addresses = workbook.getCurrentWorksheet().addCellReference(name, target, (Object) null);
         String[] expected = expectedAddresses.split(",");
         assertEquals(expected.length, addresses.size());
         for (int i = 0; i < expected.length; i++) {
@@ -156,10 +174,13 @@ class CellReferenceTest {
         Workbook workbook = new Workbook("Sheet1");
         DefinedName name = workbook.addDefinedNameConstant("Name", 1);
         assertThrows(WorksheetException.class, () -> workbook.getCurrentWorksheet().addCellReference(null, "A1"));
-        assertThrows(WorksheetException.class, () -> workbook.getCurrentWorksheet().addCellReference(null, 0, 0));
         assertThrows(
                 WorksheetException.class,
-                () -> workbook.getCurrentWorksheet().addCellReference(null, 0, 0, BasicStyles.getBold())
+                () -> workbook.getCurrentWorksheet().addCellReference(null, 0, 0, (Object) null)
+        );
+        assertThrows(
+                WorksheetException.class,
+                () -> workbook.getCurrentWorksheet().addCellReference(null, 0, 0, (Style) BasicStyles.getBold().copy())
         );
         assertThrows(WorksheetException.class, () -> CorePackageTestAccess.setReference(new Cell(), null, null));
         assertThrows(FormatException.class, () -> workbook.getCurrentWorksheet().addCellReference(name, "invalid"));
@@ -183,5 +204,30 @@ class CellReferenceTest {
         assertEquals("FormulaName", formula.getExpression());
         assertEquals("7", formula.getCachedValue());
         assertEquals(Cell.CellType.NUMBER, formula.getCachedValueType());
+    }
+
+    @ParameterizedTest
+    @DisplayName("Test of addCellReference overloads with an omitted cached value")
+    @CsvSource({"0", "1", "2", "3"})
+    void addCellReferenceWithoutCachedValueTest(int overload) {
+        Workbook workbook = new Workbook("Sheet1");
+        DefinedName name = workbook.addDefinedNameFormula("FormulaName", "SUM(A1:A2)");
+        Style style = (Style) BasicStyles.getBold().copy();
+        List<Address> addresses = switch (overload) {
+            case 0 -> workbook.getCurrentWorksheet().addCellReference(name, 1, 1);
+            case 1 -> workbook.getCurrentWorksheet().addCellReference(name, 1, 1, style);
+            case 2 -> workbook.getCurrentWorksheet().addCellReference(name, "B2");
+            default -> workbook.getCurrentWorksheet().addCellReference(name, "B2", style);
+        };
+
+        assertEquals(List.of(new Address("B2")), addresses);
+        Cell cell = workbook.getCurrentWorksheet().getCells().get("B2");
+        assertEquals("0", cell.getFormula().getCachedValue());
+        assertEquals(Cell.CellType.NUMBER, cell.getFormula().getCachedValueType());
+        if (overload == 1 || overload == 3) {
+            assertEquals(style.hashCode(), cell.getCellStyle().hashCode());
+        } else {
+            assertNull(cell.getCellStyle());
+        }
     }
 }

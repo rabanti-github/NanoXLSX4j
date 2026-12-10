@@ -2,6 +2,7 @@ package ch.rabanti.nanoxlsx4j.worksheets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.function.BiConsumer;
@@ -13,6 +14,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.Address;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.CorePackageTestAccess;
+import ch.rabanti.nanoxlsx4j.FormulaData;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.Worksheet;
 import ch.rabanti.nanoxlsx4j.styles.BasicStyles;
@@ -210,6 +212,21 @@ public class AddCellFormulaTest {
                         workbook.getCurrentWorksheet().getCells().get("B1").getFormula(),
                         workbook.getCurrentWorksheet().getCells().get("B2").getFormula()
                 ));
+    }
+
+    @Test
+    @DisplayName("Reassigning the same formula preserves the cell value and worksheet formula count")
+    void settingSameFormulaPreservesCellAndWorksheetTest() {
+        Worksheet target = new Workbook("Sheet1").getCurrentWorksheet();
+        target.addCellFormula("=B2", "C4");
+        Cell cell = target.getCells().get("C4");
+        FormulaData formula = cell.getFormula();
+
+        CorePackageTestAccess.setFormula(cell, formula);
+
+        assertSame(formula, cell.getFormula());
+        assertEquals("=B2", cell.getValue());
+        assertEquals(1, CorePackageTestAccess.worksheetFormulaCount(target));
     }
 
     private <T1> void invokeAddCellFormulaTest(
