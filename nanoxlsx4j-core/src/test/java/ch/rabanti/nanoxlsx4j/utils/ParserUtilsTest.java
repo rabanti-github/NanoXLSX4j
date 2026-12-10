@@ -8,16 +8,10 @@
 
 package ch.rabanti.nanoxlsx4j.utils;
 
-import ch.rabanti.nanoxlsx4j.FormulaData;
-import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.NullSource;
-import org.junit.jupiter.params.provider.ValueSource;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -28,10 +22,16 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.FormulaData;
+import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 
 class ParserUtilsTest {
 
@@ -207,7 +207,8 @@ class ParserUtilsTest {
 
     @DisplayName("Test of the ParserUtils toCachedValueString function for numerical types")
     @ParameterizedTest
-    @MethodSource("cachedNumericArguments") // see helper method cachedNumericArguments()
+    @MethodSource("cachedNumericArguments")
+        // see helper method cachedNumericArguments()
     void toCachedValueStringNumericTest(Object givenValue, String expectedValue) {
         String value = ParserUtils.toCachedValueString(givenValue);
         assertEquals(expectedValue, value);
@@ -323,14 +324,24 @@ class ParserUtilsTest {
     @DisplayName("Test of the ParserUtils isNullOrWhiteSpace function")
     @ParameterizedTest
     @NullSource
-    @ValueSource(strings = {"", " ", "\t", "\n"})
+    @ValueSource(
+            strings = {
+                    "",
+                    " ",
+                    "\t",
+                    "\n"}
+    )
     void isNullOrWhiteSpaceTest(String givenValue) {
         assertTrue(ParserUtils.isNullOrWhiteSpace(givenValue));
     }
 
     @DisplayName("Test of the ParserUtils isNullOrWhiteSpace function")
     @ParameterizedTest
-    @ValueSource(strings = {"a", " a "})
+    @ValueSource(
+            strings = {
+                    "a",
+                    " a "}
+    )
     void isNullOrWhiteSpaceFailTest(String givenValue) {
         assertFalse(ParserUtils.isNullOrWhiteSpace(givenValue));
     }
@@ -397,7 +408,12 @@ class ParserUtilsTest {
 
     @DisplayName("Test of the failing ParserUtils parseInt function")
     @ParameterizedTest
-    @ValueSource(strings = {"a", "1x1", "--1"})
+    @ValueSource(
+            strings = {
+                    "a",
+                    "1x1",
+                    "--1"}
+    )
     void parseIntFailTest(String givenValue) {
         assertThrows(NumberFormatException.class, () -> ParserUtils.parseInt(givenValue));
     }
@@ -948,6 +964,35 @@ class ParserUtilsTest {
         FormulaData data = new FormulaData(expression);
         assertFalse(data.hasExternalReferences());
         assertFalse(ParserUtils.containsExternalReference(expression));
+    }
+
+    @DisplayName("Test that a delimiter terminates an external workbook reference candidate")
+    @ParameterizedTest
+    @ValueSource(
+            chars = {
+                    '[',
+                    ']',
+                    '"',
+                    '+',
+                    '-',
+                    '*',
+                    '/',
+                    '^',
+                    '&',
+                    '=',
+                    '<',
+                    '>',
+                    ',',
+                    ';',
+                    '(',
+                    ')',
+                    '{',
+                    '}'}
+    )
+    void containsExternalReferenceStopsAtDelimiterTest(char delimiter) {
+        String expression = "[1]Sheet" + delimiter + "Name!A1";
+
+        assertFalse(ParserUtils.containsExternalReference(expression), expression);
     }
 
     private static Stream<Arguments> cachedNumericArguments() {

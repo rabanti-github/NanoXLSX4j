@@ -62,14 +62,20 @@ class SystemColorTest {
             "WINDOW_FRAME, windowFrame",
             "WINDOW_TEXT, windowText"
     })
-    void stringValueTest(SystemColor.Value givenValue, String expectedValue) {
+    void stringValueTest(SystemColor.Value givenValue, String xmlValue) {
         SystemColor color = new SystemColor();
         assertEquals(SystemColor.Value.WINDOW_TEXT, color.getColorValue());
         color.setColorValue(givenValue);
-        assertEquals(expectedValue, color.getStringValue());
+        assertEquals(xmlValue, color.getStringValue());
+        assertEquals(givenValue, SystemColor.mapStringToValue(xmlValue));
     }
 
     // C# StringValueFailTest omitted: Java enums cannot represent an undefined numeric enum value.
+
+    @Test
+    void mapStringToValueRejectsUnknownValue() {
+        assertThrows(StyleException.class, () -> SystemColor.mapStringToValue("unknownColor"));
+    }
 
     @ParameterizedTest
     @DisplayName("Test of the getter and setter of the LastColor property on valid values")

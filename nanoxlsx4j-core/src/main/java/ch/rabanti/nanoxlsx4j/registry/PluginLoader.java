@@ -21,6 +21,7 @@ import java.util.Objects;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
 import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.exceptions.PluginLoadingException;
@@ -33,13 +34,11 @@ import ch.rabanti.nanoxlsx4j.exceptions.PluginLoadingException;
 @InternalApi
 public final class PluginLoader {
 
-    private static final Object LOCK = new Object();
+    private static final AtomicReference<PluginRegistry> REGISTRY = new AtomicReference<>();
     private static final Comparator<PluginDefinition> QUEUE_ORDER = Comparator
         .comparingInt(PluginDefinition::order)
         .thenComparing(PluginDefinition::pluginUuid)
         .thenComparing(definition -> definition.type().getName());
-
-    private static volatile PluginRegistry registry;
 
     private PluginLoader() {
     }
@@ -77,7 +76,7 @@ public final class PluginLoader {
      */
     @InternalApi
     public static <T extends PluginProvider> T getPlugin(String pluginUuid, Class<T> requestedType, T fallback) {
-        requireInitialized();
+        PluginRegistry registry = requireInitialized();
         Objects.requireNonNull(pluginUuid, "pluginUuid");
         Objects.requireNonNull(requestedType, "requestedType");
 
@@ -100,7 +99,7 @@ public final class PluginLoader {
      */
     @InternalApi
     public static boolean hasQueuePlugins(String queueUuid) {
-        requireInitialized();
+        PluginRegistry registry = requireInitialized();
         Objects.requireNonNull(queueUuid, "queueUuid");
         List<PluginDefinition> definitions = registry.queues().get(queueUuid);
         return definitions != null && !definitions.isEmpty();
@@ -117,7 +116,7 @@ public final class PluginLoader {
     @InternalApi
     public static <T extends PluginProvider> List<QueuePlugin<T>> getQueuePlugins(
             String queueUuid, Class<T> requestedType) {
-        requireInitialized();
+        PluginRegistry registry = requireInitialized();
         Objects.requireNonNull(queueUuid, "queueUuid");
         Objects.requireNonNull(requestedType, "requestedType");
 
@@ -138,20 +137,18 @@ public final class PluginLoader {
 
     static boolean initializePluginsForTesting(Collection<Class<? extends PluginProvider>> pluginTypes) {
         Objects.requireNonNull(pluginTypes, "pluginTypes");
-        if (registry != null) {
+        if (REGISTRY.get() != null) {
             return false;
         }
-        return initializeRegistry(buildRegistry(pluginTypes));
+        return REGISTRY.compareAndSet(null, buildRegistry(pluginTypes));
     }
 
     static void resetForTesting() {
-        synchronized (LOCK) {
-            registry = null;
-        }
+        REGISTRY.set(null);
     }
 
     private static boolean initialize(ServiceLoader<PluginProvider> serviceLoader) {
-        if (registry != null) {
+        if (REGISTRY.get() != null) {
             return false;
         }
 
@@ -161,20 +158,7 @@ public final class PluginLoader {
         } catch (ServiceConfigurationError | RuntimeException error) {
             throw new PluginLoadingException("Failed to discover NanoXLSX4j plug-ins", error);
         }
-        return initializeRegistry(buildRegistry(pluginTypes));
-    }
-
-    private static boolean initializeRegistry(PluginRegistry candidate) {
-        if (registry != null) {
-            return false;
-        }
-        synchronized (LOCK) {
-            if (registry != null) {
-                return false;
-            }
-            registry = candidate;
-            return true;
-        }
+        return REGISTRY.compareAndSet(null, buildRegistry(pluginTypes));
     }
 
     private static PluginRegistry buildRegistry(Collection<Class<? extends PluginProvider>> pluginTypes) {
@@ -274,10 +258,12 @@ public final class PluginLoader {
         }
     }
 
-    private static void requireInitialized() {
+    private static PluginRegistry requireInitialized() {
+        PluginRegistry registry = REGISTRY.get();
         if (registry == null) {
             throw new IllegalStateException("PluginLoader has not been initialized");
         }
+        return registry;
     }
 
     /**

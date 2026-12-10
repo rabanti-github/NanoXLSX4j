@@ -13,19 +13,18 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.Date;
 import java.util.GregorianCalendar;
-import java.util.stream.Stream;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.CorePackageTestAccess;
 import ch.rabanti.nanoxlsx4j.DefinedName;
@@ -46,9 +45,26 @@ public class FormulaDataTest {
     }
 
     @ParameterizedTest
-    @MethodSource("formulaDataConstructorTest2Data")
     @DisplayName("Test of cached value type inference in the FormulaData constructor")
-    public void formulaDataConstructorTest2(Object givenCachedValue, Cell.CellType expectedType) {
+    @CsvSource({
+        "NULL, , DEFAULT",
+        "STRING, 0, STRING",
+        "CHAR, x, STRING",
+        "BOOLEAN, true, BOOL",
+        "BYTE, 1, NUMBER",
+        "BYTE, -1, NUMBER",
+        "SHORT, -2, NUMBER",
+        // Use Java types wide enough for the full C# ushort, uint and ulong ranges.
+        "INTEGER, 2, NUMBER",
+        "INTEGER, -3, NUMBER",
+        "LONG, 3, NUMBER",
+        "LONG, -4, NUMBER",
+        "BIG_DECIMAL, 4, NUMBER",
+        "FLOAT, 1.25, NUMBER",
+        "DOUBLE, 2.5, NUMBER"
+    })
+    public void formulaDataConstructorTest2(String sourceType, String sourceValue, Cell.CellType expectedType) {
+        Object givenCachedValue = parseCachedValue(sourceType, sourceValue);
         FormulaData data = new FormulaData("A1", givenCachedValue);
 
         assertEquals("A1", data.getExpression());
@@ -179,6 +195,26 @@ public class FormulaDataTest {
     }
 
     @Test
+    @DisplayName("Test of compareTo when one cached value is null")
+    public void compareToNullCachedValueTest() {
+        FormulaData withCache = new FormulaData("A1", "0");
+        FormulaData withoutCache = new FormulaData("A1", "0");
+        withoutCache.setCachedValue(null);
+
+        assertEquals(-1, withoutCache.compareTo(withCache));
+        assertEquals(1, withCache.compareTo(withoutCache));
+    }
+
+    @Test
+    @DisplayName("Test of compareTo when cached values are not comparable")
+    public void compareToNonComparableCachedValueTest() {
+        FormulaData first = new FormulaData("A1", new Object());
+        FormulaData second = new FormulaData("A1", new Object());
+
+        assertThrows(ClassCastException.class, () -> first.compareTo(second));
+    }
+
+    @Test
     @DisplayName("Test of the strongly typed FormulaData Equals method")
     public void equalsFormulaDataTest() {
         FormulaData data = createFormulaData();
@@ -238,21 +274,21 @@ public class FormulaDataTest {
         assertEquals(empty.hashCode(), new FormulaData().hashCode());
     }
 
-    private static Stream<Arguments> formulaDataConstructorTest2Data() {
-        // Java has no ushort, uint, or ulong equivalents. Its signed byte covers the C# byte and sbyte cases.
-        return Stream.of(
-                Arguments.of((Object) null, Cell.CellType.DEFAULT),
-                Arguments.of("0", Cell.CellType.STRING),
-                Arguments.of('x', Cell.CellType.STRING),
-                Arguments.of(true, Cell.CellType.BOOL),
-                Arguments.of((byte) 1, Cell.CellType.NUMBER),
-                Arguments.of((byte) -1, Cell.CellType.NUMBER),
-                Arguments.of((short) -2, Cell.CellType.NUMBER),
-                Arguments.of(-3, Cell.CellType.NUMBER),
-                Arguments.of((long) -4, Cell.CellType.NUMBER),
-                Arguments.of(1.25f, Cell.CellType.NUMBER),
-                Arguments.of(2.5d, Cell.CellType.NUMBER)
-        );
+    private static Object parseCachedValue(String sourceType, String value) {
+        return switch (sourceType) {
+            case "NULL" -> null;
+            case "STRING" -> value;
+            case "CHAR" -> value.charAt(0);
+            case "BOOLEAN" -> Boolean.valueOf(value);
+            case "BYTE" -> Byte.valueOf(value);
+            case "SHORT" -> Short.valueOf(value);
+            case "INTEGER" -> Integer.valueOf(value);
+            case "LONG" -> Long.valueOf(value);
+            case "BIG_DECIMAL" -> new BigDecimal(value);
+            case "FLOAT" -> Float.valueOf(value);
+            case "DOUBLE" -> Double.valueOf(value);
+            default -> throw new IllegalArgumentException("Unknown cached value type: " + sourceType);
+        };
     }
 
     private static FormulaData createFormulaData() {

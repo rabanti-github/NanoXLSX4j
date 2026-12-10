@@ -254,6 +254,22 @@ class FontTest {
         assertEquals(IndexedColor.Value.NAVY, font.getColorValue().getIndexedColor().getColorValue());
     }
 
+    @Test
+    @DisplayName("Test of the get and set function of the ColorValue property on Indexed colors (enum)")
+    void colorValueTest3() {
+        Font font = new Font();
+        assertEquals(Color.ColorType.NONE, font.getColorValue().getType()); // default is none
+        font.setColorValue(IndexedColor.Value.BLUE); // implicit in C#
+        assertEquals(Color.ColorType.INDEXED, font.getColorValue().getType());
+        assertEquals(IndexedColor.Value.BLUE, font.getColorValue().getIndexedColor().getColorValue());
+
+        Font font2 = new Font();
+        assertEquals(Color.ColorType.NONE, font2.getColorValue().getType()); // default is none
+        font2.setColorValue(Color.createIndexed(IndexedColor.Value.BLUE));
+        assertEquals(Color.ColorType.INDEXED, font.getColorValue().getType());
+        assertEquals(IndexedColor.Value.BLUE, font.getColorValue().getIndexedColor().getColorValue());
+    }
+
     @ParameterizedTest
     @DisplayName("Test of the failing implicit set function of the ColorValue property (invalid string values)")
     @ValueSource(strings = {"77BB0", "0002200000", "XXXXXXXX"})
@@ -328,6 +344,13 @@ class FontTest {
     void equalsTest() {
         Font style2 = (Font) exampleStyle.copy();
         assertTrue(exampleStyle.equals(style2));
+    }
+
+    @Test
+    @DisplayName("Test of the Equals method (equals if same instance)")
+    void equalsTest2() {
+        Font style2 = (Font) exampleStyle.copy();
+        assertEquals(style2, style2);
     }
 
     @Test

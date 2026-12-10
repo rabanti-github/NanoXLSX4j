@@ -483,6 +483,14 @@ class FillTest {
     }
 
     @Test
+    @DisplayName("Test of the Equals method (equals if same instance)")
+    void equalsTest2() {
+        Fill style2 = (Fill) exampleStyle.copy();
+        assertEquals(style2, style2);
+    }
+
+
+    @Test
     @DisplayName("Test of the Equals method (inequality of BackgroundColor)")
     void equalsTest2a() {
         Fill style2 = (Fill) exampleStyle.copy();

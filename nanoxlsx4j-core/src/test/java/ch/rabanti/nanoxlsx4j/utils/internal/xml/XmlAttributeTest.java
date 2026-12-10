@@ -10,6 +10,7 @@ package ch.rabanti.nanoxlsx4j.utils.internal.xml;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -24,25 +25,41 @@ class XmlAttributeTest {
 
     @DisplayName("CreateXmlAttributeTest: Should initialize properties correctly")
     @ParameterizedTest
-    @CsvSource({
-            "id, 123, ns",
-            "name, value, ''"
-    })
-    void createXmlAttributeTest(String name, String value, String prefix) {
+    @CsvSource(
+            {
+                    "id, 123, ns, true, ns",
+                    "name, value, '', false, ''"
+            }
+    )
+    void createXmlAttributeTest(
+            String name, String value, String prefix, boolean expectedHasPrefix, String expectedPrefix) {
         XmlAttribute attribute = XmlAttribute.createAttribute(name, value, prefix);
 
         assertEquals(name, attribute.name());
         assertEquals(value, attribute.value());
-        assertEquals(prefix, attribute.prefix());
-        assertEquals(!prefix.isEmpty(), attribute.hasPrefix());
+        assertEquals(expectedPrefix, attribute.prefix());
+        assertEquals(expectedHasPrefix, attribute.hasPrefix());
+    }
+
+    @DisplayName("CreateXmlAttributeTest: Should initialize properties correctly")
+    @Test
+    void createXmlAttributeNullPrefixTest() {
+        XmlAttribute attribute = XmlAttribute.createAttribute("test", "value", null);
+
+        assertEquals("test", attribute.name());
+        assertEquals("value", attribute.value());
+        assertNull(attribute.prefix());
+        assertFalse(attribute.hasPrefix());
     }
 
     @DisplayName("CreateEmptyAttributeTest: Should create attribute with empty value")
     @ParameterizedTest
-    @CsvSource({
-            "empty, ''",
-            "test, ''"
-    })
+    @CsvSource(
+            {
+                    "empty, ''",
+                    "test, ''"
+            }
+    )
     void createEmptyAttributeTest(String name, String expectedValue) {
         XmlAttribute attribute = XmlAttribute.createEmptyAttribute(name);
 
@@ -52,12 +69,45 @@ class XmlAttributeTest {
         assertFalse(attribute.hasPrefix());
     }
 
+    @DisplayName("CreateEmptyAttributeTest: Should create attribute with empty value and prefix")
+    @ParameterizedTest
+    @CsvSource(
+            {
+                    "empty, a, '', true",
+                    "test,  b, '', true",
+                    "test, '', '', false"
+            }
+    )
+    void createEmptyAttributePrefixTest(String name, String prefix, String expectedValue, boolean expectedPrefix) {
+        XmlAttribute attribute = XmlAttribute.createEmptyAttribute(name, prefix);
+
+        assertEquals(name, attribute.name());
+        assertEquals(expectedValue, attribute.value());
+        assertEquals(prefix, attribute.prefix());
+        assertEquals(prefix, attribute.getPrefix()); // alias
+        assertEquals(expectedPrefix, attribute.hasPrefix());
+    }
+
+    @DisplayName("CreateEmptyAttributeTest: Should create attribute with empty value and prefix on null prefix")
+    @Test
+    void createEmptyAttributeNullPrefixTest() {
+        XmlAttribute attribute = XmlAttribute.createEmptyAttribute("test", null);
+
+        assertEquals("test", attribute.name());
+        assertEquals("", attribute.value());
+        assertNull(attribute.prefix());
+        assertNull(attribute.getPrefix()); // alias
+        assertFalse(attribute.hasPrefix());
+    }
+
     @DisplayName("EqualsTest: Two attributes with same properties should be equal")
     @ParameterizedTest
-    @CsvSource({
-            "id, 123, ns",
-            "name, value, ''"
-    })
+    @CsvSource(
+            {
+                    "id, 123, ns",
+                    "name, value, ''"
+            }
+    )
     void equalsTest(String name, String value, String prefix) {
         XmlAttribute attribute1 = XmlAttribute.createAttribute(name, value, prefix);
         XmlAttribute attribute2 = XmlAttribute.createAttribute(name, value, prefix);
@@ -76,10 +126,12 @@ class XmlAttributeTest {
 
     @DisplayName("GetHashCodeTest: Equal attributes should have the same hash code")
     @ParameterizedTest
-    @CsvSource({
-            "id, 123, ns",
-            "name, value, ''"
-    })
+    @CsvSource(
+            {
+                    "id, 123, ns",
+                    "name, value, ''"
+            }
+    )
     void getHashCodeTest(String name, String value, String prefix) {
         XmlAttribute attribute1 = XmlAttribute.createAttribute(name, value, prefix);
         XmlAttribute attribute2 = XmlAttribute.createAttribute(name, value, prefix);

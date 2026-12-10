@@ -19,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -559,6 +560,38 @@ class XmlElementTest {
         assertEquals("x14ac", attr.getPrefix());
     }
 
+    @Test
+    @DisplayName("TransformToDocument should skip the reserved xmlns key in the namespace map")
+    void transformToDocumentSkipsXmlnsKeyedNamespaceTest() {
+        XmlElement root = XmlElement.createElement("Root");
+        root.addDefaultXmlNameSpace("urn:default");
+        root.addNameSpaceAttribute("p", "xmlns", "urn:prefix");
+        root.getPrefixNameSpaceMap().put("xmlns", "urn:ignored");
+
+        Element element = root.transformToDocument().getDocumentElement();
+
+        assertEquals("urn:default", element.getNamespaceURI());
+        assertEquals("urn:default", element.getAttribute("xmlns"));
+        assertEquals("urn:prefix", element.getAttributeNS(XMLConstants.XMLNS_ATTRIBUTE_NS_URI, "p"));
+        assertFalse(element.hasAttribute("xmlns:xmlns"));
+    }
+
+    @Test
+    @DisplayName("TransformToDocument should resolve qualified attribute names and xmlns declarations")
+    void transformToDocumentWithImplicitAttributePrefixesTest() {
+        XmlElement root = XmlElement.createElement("Root");
+        root.addNameSpaceAttribute("p", "xmlns", "urn:prefix");
+        root.addAttribute("p:id", "42");
+        root.addAttribute("xmlns:q", "urn:extra");
+        root.addAttribute("xmlns", "urn:default");
+
+        Element element = root.transformToDocument().getDocumentElement();
+
+        assertEquals("42", element.getAttributeNS("urn:prefix", "id"));
+        assertEquals("urn:extra", element.getAttributeNS(XMLConstants.XMLNS_ATTRIBUTE_NS_URI, "q"));
+        assertEquals("urn:default", element.getAttributeNS(XMLConstants.XMLNS_ATTRIBUTE_NS_URI, "xmlns"));
+    }
+
     @DisplayName("WriteTo should emit a default namespace declaration exactly once on the root")
     @Test
     void writeToDefaultNamespaceTest() throws Exception {
@@ -640,6 +673,45 @@ class XmlElementTest {
             Node attribute = attributes.item(index);
             assertFalse("xmlns".equals(attribute.getPrefix()) && "xmlns".equals(attribute.getLocalName()));
         }
+    }
+
+    @Test
+    @DisplayName("WriteTo should skip an xmlns declaration supplied as a qualified attribute name")
+    void writeToSkipsImplicitXmlnsAttributeTest() throws Exception {
+        XmlElement root = XmlElement.createElement("Root");
+        root.addNameSpaceAttribute("p", "xmlns", "urn:prefix");
+        root.addAttribute("xmlns:p", "urn:prefix");
+        root.addAttribute("p:id", "42");
+
+        Element element = parseXml(serializeWriteTo(root)).getDocumentElement();
+
+        assertEquals(2, element.getAttributes().getLength());
+        assertEquals("urn:prefix", element.getAttributeNS(XMLConstants.XMLNS_ATTRIBUTE_NS_URI, "p"));
+        assertEquals("42", element.getAttributeNS("urn:prefix", "id"));
+    }
+
+    @Test
+    @DisplayName("WriteTo should use the empty namespace URI when the writer has no namespace context")
+    void writeToWithoutNamespaceContextTest() throws Exception {
+        List<String> namespaceUris = new ArrayList<>();
+        XMLStreamWriter writer = (XMLStreamWriter) Proxy.newProxyInstance(
+                XMLStreamWriter.class.getClassLoader(), new Class<?>[]{XMLStreamWriter.class},
+                (proxy, method, args) -> {
+                    switch (method.getName()) {
+                        case "getNamespaceContext", "writeEndElement" -> { }
+                        case "writeStartElement" -> {
+                            assertEquals("p", args[0]);
+                            assertEquals("Root", args[1]);
+                            namespaceUris.add((String) args[2]);
+                        }
+                        default -> throw new AssertionError("Unexpected writer call: " + method.getName());
+                    }
+                    return null;
+                });
+
+        XmlElement.createElement("Root", "p").writeTo(writer);
+
+        assertEquals(List.of(XMLConstants.NULL_NS_URI), namespaceUris);
     }
 
     @DisplayName("WriteTo should propagate the default namespace to children without re-declaration or empty xmlns")

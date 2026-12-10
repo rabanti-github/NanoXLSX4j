@@ -340,6 +340,28 @@ class AuxiliaryDataTest {
     }
 
     @Test
+    @DisplayName("Test of removeEntityData with an object reference and a missing plug-in")
+    void removeEntityDataWithObjectReferenceMissingPluginTest() {
+        AuxiliaryData data = new AuxiliaryData();
+        Object value = new Object();
+        data.setData("plugin1", "entity1", "key1", value);
+
+        assertFalse(data.removeEntityData("missing", "entity1", value));
+        assertSame(value, data.getData("plugin1", "entity1", "key1"));
+    }
+
+    @Test
+    @DisplayName("Test of removeEntityData with an object reference and a missing entity")
+    void removeEntityDataWithObjectReferenceMissingEntityTest() {
+        AuxiliaryData data = new AuxiliaryData();
+        Object value = new Object();
+        data.setData("plugin1", "entity1", "key1", value);
+
+        assertFalse(data.removeEntityData("plugin1", "missing", value));
+        assertSame(value, data.getData("plugin1", "entity1", "key1"));
+    }
+
+    @Test
     @DisplayName("Test of clearEntityData")
     void clearEntityDataTest() {
         AuxiliaryData data = new AuxiliaryData();

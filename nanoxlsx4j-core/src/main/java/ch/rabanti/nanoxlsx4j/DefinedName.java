@@ -87,7 +87,7 @@ public class DefinedName implements Comparable<DefinedName> {
             '\\'};
 
     //privateFields
-    private String name;
+    private final String name;
     private NameType type;
     private Object value;
     private Worksheet localSheet;
@@ -561,7 +561,7 @@ public class DefinedName implements Comparable<DefinedName> {
         if (cmp != 0) {
             return cmp;
         }
-        cmp =  error.compareTo(o.error);
+        cmp = error.compareTo(o.error);
         if (cmp != 0) {
             return cmp;
         }
@@ -592,11 +592,7 @@ public class DefinedName implements Comparable<DefinedName> {
             return false;
         }
 
-        boolean namesEqual = name == null
-                ? that.name == null
-                : name.equalsIgnoreCase(that.name);
-
-        return namesEqual &&
+        return name.equalsIgnoreCase(that.name) &&
                 type == that.type &&
                 Objects.equals(localSheet, that.localSheet) &&
                 Objects.equals(targetWorksheet, that.targetWorksheet) &&
@@ -612,9 +608,12 @@ public class DefinedName implements Comparable<DefinedName> {
      */
     @Override
     public int hashCode() {
-        int result = name == null
-                ? 0
-                : name.toLowerCase(Locale.ROOT).hashCode();
+        int result = 0;
+        // Fold each character the same way String.equalsIgnoreCase does.
+        for (int index = 0; index < name.length(); index++) {
+            char character = name.charAt(index);
+            result = 31 * result + Character.toLowerCase(Character.toUpperCase(character));
+        }
 
         result = 31 * result + Objects.hashCode(type);
         result = 31 * result + Objects.hashCode(localSheet);

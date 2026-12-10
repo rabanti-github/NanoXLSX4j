@@ -165,6 +165,22 @@ class ColorTest {
             "1, LIGHT_1"
     })
     void createThemeTest3(int givenIndex, Theme.ColorSchemeElement expectedValue) {
+        Color color = Color.createTheme(givenIndex);
+        assertEquals(Color.ColorType.THEME, color.getType());
+        assertNull( color.getTint());
+        assertNull(color.getArgbValue());
+        assertEquals(expectedValue, color.getThemeColor().getColorValue());
+    }
+
+    @ParameterizedTest
+    @DisplayName("Test of the CreateTheme function, using an index and tint value")
+    @CsvSource({
+            "4, ACCENT_1",
+            "0, DARK_1",
+            "11, FOLLOWED_HYPERLINK",
+            "1, LIGHT_1"
+    })
+    void createThemeTest4(int givenIndex, Theme.ColorSchemeElement expectedValue) {
         Color color = Color.createTheme(givenIndex, -0.25);
         assertEquals(Color.ColorType.THEME, color.getType());
         assertEquals(-0.25, color.getTint());
@@ -208,6 +224,32 @@ class ColorTest {
     }
 
     // C# implicit conversion tests omitted: Java does not support operator overloading.
+
+    @ParameterizedTest(name = "Test of the general tint property: {0}")
+    @NullSource
+    @ValueSource(doubles = {
+            0.0,
+            0.333,
+            -0.666,
+            1.0,
+            -1.0,
+            -2.0, // Out of range but not checked (should not throw)
+            2.0   // Out of range but not checked (should not throw)
+    })
+    void colorTintPropertyTest(Double value) {
+        Color color = Color.createRgb("00FFAABB");
+
+        assertNull(color.getTint());
+
+        color.setTint(value);
+
+        if (value == null) {
+            assertNull(color.getTint());
+        } else {
+            assertEquals(value, color.getTint(), 0.0001);
+        }
+    }
+
 
     @Test
     @DisplayName("Test of the Value property on None")
@@ -343,6 +385,14 @@ class ColorTest {
         Color b = Color.createIndexed(0);
         assertNotEquals(a, b);
     }
+
+    @Test
+    @DisplayName("Test of the Equals method on inequality on different types (object level)")
+    void equalsDifferentTypeTest2() {
+        Color a = Color.createRgb("FF000000");
+        assertNotEquals(a, "ABC"); // don't flip statement
+    }
+
 
     @Test
     @DisplayName("Test of the GetHasCode method on equality")

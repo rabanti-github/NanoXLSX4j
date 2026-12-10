@@ -16,9 +16,11 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -26,6 +28,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import ch.rabanti.nanoxlsx4j.Cell;
+import ch.rabanti.nanoxlsx4j.Worksheet;
 import ch.rabanti.nanoxlsx4j.internal.CellKey;
 import ch.rabanti.nanoxlsx4j.internal.StringKeyedCellView;
 
@@ -91,7 +94,13 @@ public class StringKeyedCellViewTest {
                     "A0",
                     "A",
                     "ZZZZZ9999",
-                    " A7"}
+                    " A7",
+                    "{1",
+                    "A$",
+                    "A/",
+                    "A1X",
+                    "A1048577",
+                    "XFE1"}
     )
     public void tryGetValueInvalidAddressReturnsFalseAndNullCell(String key) {
         StringKeyedCellView view = buildView(new CellEntry(0, 0, "x"));
@@ -110,6 +119,26 @@ public class StringKeyedCellViewTest {
         assertTrue(view.containsKey("C5"));
         assertNotNull(cell);
         assertEquals("hello", cell.getValue());
+    }
+
+    @ParameterizedTest
+    @DisplayName("Test of lookup with lowercase and absolute cell addresses")
+    @ValueSource(strings = {"c5", "$C5", "C$5", "$c$5"})
+    public void lookupAddressVariants(String address) {
+        StringKeyedCellView view = buildView(new CellEntry(2, 4, "hello"));
+        Cell cell = view.get("C5");
+
+        assertTrue(view.containsKey(address));
+        assertSame(cell, view.get(address));
+    }
+
+    @Test
+    @DisplayName("Test of lookup at the maximum worksheet column and row")
+    public void lookupAtWorksheetLimits() {
+        StringKeyedCellView view = buildView(new CellEntry(Worksheet.MAX_COLUM_NUMBER, Worksheet.MAX_ROW_NUMBER, "x"));
+
+        assertTrue(view.containsKey("XFD1048576"));
+        assertEquals("x", view.get("XFD1048576").getValue());
     }
 
     @Test
@@ -151,10 +180,69 @@ public class StringKeyedCellViewTest {
         assertThrows(UnsupportedOperationException.class, view::clear);
         assertThrows(UnsupportedOperationException.class, () -> view.keySet().remove("A1"));
         assertThrows(UnsupportedOperationException.class, () -> view.values().remove(cell));
+        assertSame(view.keySet(), view.keySet());
+        assertSame(view.values(), view.values());
         assertThrows(
                 UnsupportedOperationException.class,
                 () -> view.entrySet().iterator().next().setValue(new Cell())
         );
+    }
+
+    @Test
+    @DisplayName("Test of containsValue on the live cell view")
+    public void containsValueReflectsBackingStore() {
+        Map<CellKey, Cell> store = new HashMap<>();
+        StringKeyedCellView view = new StringKeyedCellView(store);
+        CellKey key = new CellKey(0, 0);
+        Cell cell = new Cell();
+
+        assertFalse(view.containsValue(cell));
+        store.put(key, cell);
+        assertTrue(view.containsValue(cell));
+        store.remove(key);
+        assertFalse(view.containsValue(cell));
+    }
+
+    @Test
+    @DisplayName("Test of unsupported bulk and conditional mutations on the cell view")
+    public void bulkAndConditionalMutationsAreUnsupported() {
+        Map<String, Cell> view = buildView(new CellEntry(0, 0, "x"));
+        Cell cell = view.get("A1");
+        Cell replacement = new Cell();
+
+        assertThrows(UnsupportedOperationException.class, () -> view.putAll(Map.of()));
+        assertThrows(UnsupportedOperationException.class, () -> view.replaceAll((key, old) -> fail("replaceAll callback")));
+        assertThrows(UnsupportedOperationException.class, () -> view.putIfAbsent("A1", replacement));
+        assertThrows(UnsupportedOperationException.class, () -> view.remove("B1", cell));
+        assertThrows(UnsupportedOperationException.class, () -> view.replace("B1", cell, replacement));
+        assertThrows(UnsupportedOperationException.class, () -> view.replace("B1", replacement));
+        assertThrows(UnsupportedOperationException.class,
+                () -> view.computeIfAbsent("B1", key -> fail("computeIfAbsent callback")));
+        assertThrows(UnsupportedOperationException.class,
+                () -> view.computeIfPresent("A1", (key, old) -> fail("computeIfPresent callback")));
+        assertThrows(UnsupportedOperationException.class,
+                () -> view.compute("A1", (key, old) -> fail("compute callback")));
+        assertThrows(UnsupportedOperationException.class,
+                () -> view.merge("A1", replacement, (old, incoming) -> fail("merge callback")));
+        assertEquals(Map.of("A1", cell), view);
+    }
+
+    @Test
+    @DisplayName("Test of entry set size and rejected mutations on the live cell view")
+    public void entrySetIsLiveAndReadOnly() {
+        Map<CellKey, Cell> store = new HashMap<>();
+        StringKeyedCellView view = new StringKeyedCellView(store);
+        Set<Map.Entry<String, Cell>> entries = view.entrySet();
+        CellKey key = new CellKey(0, 0);
+        Cell cell = new Cell();
+
+        assertEquals(0, entries.size());
+        store.put(key, cell);
+        assertEquals(1, entries.size());
+        assertThrows(UnsupportedOperationException.class, entries::clear);
+        assertThrows(UnsupportedOperationException.class, () -> entries.remove(Map.entry("A1", cell)));
+        assertSame(cell, store.remove(key));
+        assertEquals(0, entries.size());
     }
 
     private static StringKeyedCellView buildView(CellEntry... entries) {

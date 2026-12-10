@@ -23,6 +23,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -58,6 +59,16 @@ class PluginLoaderTest {
     void initializeTest() {
         assertTrue(PluginLoader.initializePluginsForTesting(List.of()));
         assertFalse(PluginLoader.initializePluginsForTesting(List.of(ReplacementPlugin.class)));
+    }
+
+    @Test
+    void rejectsLookupsBeforeInitializationTest() {
+        PluginLoader.resetForTesting();
+
+        assertThrows(IllegalStateException.class,
+            () -> PluginLoader.getPlugin(REPLACEMENT_UUID, PluginProvider.class, null));
+        assertThrows(IllegalStateException.class, () -> PluginLoader.hasQueuePlugins(QUEUE_UUID));
+        assertThrows(IllegalStateException.class, () -> PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class));
     }
 
     @Test
@@ -131,6 +142,16 @@ class PluginLoaderTest {
     @DisplayName("The replacement plug-in with the highest order wins")
     void highestReplacementOrderWinsTest() {
         PluginLoader.initializePluginsForTesting(List.of(ReplacementPlugin.class, HighOrderReplacementPlugin.class));
+
+        PluginProvider plugin = PluginLoader.getPlugin(REPLACEMENT_UUID, PluginProvider.class, null);
+
+        assertInstanceOf(HighOrderReplacementPlugin.class, plugin);
+    }
+
+    @Test
+    void lowerOrderCandidateDoesNotReplaceHigherOrderPluginTest() {
+        // The lower-order candidate would win the class-name tie-breaker.
+        PluginLoader.initializePluginsForTesting(List.of(HighOrderReplacementPlugin.class, AReplacementPlugin.class));
 
         PluginProvider plugin = PluginLoader.getPlugin(REPLACEMENT_UUID, PluginProvider.class, null);
 
@@ -237,6 +258,26 @@ class PluginLoaderTest {
     void rejectsBlankQueueUuidTest() {
         assertThrows(PluginLoadingException.class,
             () -> PluginLoader.initializePluginsForTesting(List.of(BlankQueuePlugin.class)));
+    }
+
+    @Test
+    void rejectsNullProviderTypeTest() {
+        PluginLoadingException exception = assertThrows(PluginLoadingException.class,
+            () -> PluginLoader.initializePluginsForTesting(Collections.singletonList(null)));
+
+        assertEquals("Plug-in provider type must not be null", exception.getMessage());
+    }
+
+    @Test
+    void rejectsTypeThatDoesNotImplementPluginProviderTest() {
+        // Bypass the generic constraint to exercise runtime validation.
+        @SuppressWarnings("unchecked")
+        Class<? extends PluginProvider> invalidProvider = (Class<? extends PluginProvider>) (Class<?>) String.class;
+
+        PluginLoadingException exception = assertThrows(PluginLoadingException.class,
+            () -> PluginLoader.initializePluginsForTesting(List.of(invalidProvider)));
+
+        assertEquals("Plug-in provider does not implement PluginProvider: java.lang.String", exception.getMessage());
     }
 
     @Test

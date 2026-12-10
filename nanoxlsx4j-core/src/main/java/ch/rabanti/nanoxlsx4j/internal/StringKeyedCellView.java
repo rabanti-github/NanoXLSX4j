@@ -334,7 +334,7 @@ public final class StringKeyedCellView extends AbstractMap<String, Cell> {
             column = column * 26 + letter;
             index++;
         }
-        if (index == columnStart || column > Worksheet.MAX_COLUM_NUMBER + 1) {
+        if (index == columnStart) {
             return null;
         }
 
@@ -356,7 +356,7 @@ public final class StringKeyedCellView extends AbstractMap<String, Cell> {
             row = row * 10 + digit;
             index++;
         }
-        if (index == rowStart || row < 1 || row > Worksheet.MAX_ROW_NUMBER + 1) {
+        if (index == rowStart || row < 1) {
             return null;
         }
 
@@ -394,28 +394,6 @@ public final class StringKeyedCellView extends AbstractMap<String, Cell> {
         @Override
         public int size() {
             return store.size();
-        }
-
-        /**
-         * Mutation is unsupported by this read-only entry set.
-         *
-         * @throws UnsupportedOperationException always
-         */
-        @Override
-        public void clear() {
-            throw readOnly();
-        }
-
-        /**
-         * Mutation is unsupported by this read-only entry set.
-         *
-         * @param object entry to remove
-         * @return never returns normally
-         * @throws UnsupportedOperationException always
-         */
-        @Override
-        public boolean remove(Object object) {
-            throw readOnly();
         }
     }
 }

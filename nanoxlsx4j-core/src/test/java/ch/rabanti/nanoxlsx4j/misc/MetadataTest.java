@@ -15,6 +15,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.security.SecureClassLoader;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -206,5 +212,71 @@ public class MetadataTest {
     @DisplayName("Test of the failing parseVersion method")
     public void parseVersionFailTest(int major, int minor, int build, int revision) {
         assertThrows(FormatException.class, () -> Metadata.parseVersion(major, minor, build, revision));
+    }
+
+    @ParameterizedTest
+    @NullSource
+    @ValueSource(strings = {
+        "other.property=1",
+        "build.version=invalid",
+        "build.version=2147483648.1.0",
+        "build.version=100000.1.0"
+    })
+    @DisplayName("The default application version falls back to 3.0 for missing or invalid build version data")
+    void defaultApplicationVersionFallsBackForMissingOrInvalidVersionTest(String properties)
+            throws IOException, ReflectiveOperationException {
+        InputStream resource = properties == null ? null
+            : new ByteArrayInputStream(properties.getBytes(StandardCharsets.ISO_8859_1));
+
+        assertEquals("3.0", loadDefaultApplicationVersion(resource));
+    }
+
+    @Test
+    @DisplayName("The default application version falls back to 3.0 when reading version.properties fails")
+    void defaultApplicationVersionFallsBackWhenReadingVersionFailsTest() throws IOException, ReflectiveOperationException {
+        InputStream resource = new InputStream() {
+            @Override
+            public int read() throws IOException {
+                throw new IOException("Expected version resource read failure");
+            }
+        };
+
+        assertEquals("3.0", loadDefaultApplicationVersion(resource));
+    }
+
+    @Test
+    @DisplayName("The default application version converts a Maven snapshot version from version.properties")
+    void defaultApplicationVersionUsesVersionResourceTest() throws IOException, ReflectiveOperationException {
+        InputStream resource = new ByteArrayInputStream(
+            "build.version=2.3.4-SNAPSHOT".getBytes(StandardCharsets.ISO_8859_1));
+
+        assertEquals("2.34", loadDefaultApplicationVersion(resource));
+    }
+
+    private static String loadDefaultApplicationVersion(InputStream versionResource)
+            throws IOException, ReflectiveOperationException {
+        byte[] classBytes;
+        try (InputStream classFile = Metadata.class.getResourceAsStream("Metadata.class")) {
+            assertNotNull(classFile);
+            classBytes = classFile.readAllBytes();
+        }
+
+        // A fresh definition runs the static initializer with this test's version resource.
+        Class<?> metadataClass = new SecureClassLoader(Metadata.class.getClassLoader()) {
+            Class<?> defineMetadata() {
+                // Preserve the code source so JaCoCo instruments this definition too.
+                return defineClass(Metadata.class.getName(), classBytes, 0, classBytes.length,
+                    Metadata.class.getProtectionDomain().getCodeSource());
+            }
+
+            @Override
+            public InputStream getResourceAsStream(String name) {
+                if (name.equals("version.properties")) {
+                    return versionResource;
+                }
+                return super.getResourceAsStream(name);
+            }
+        }.defineMetadata();
+        return (String) metadataClass.getField("DEFAULT_APPLICATION_VERSION").get(null);
     }
 }

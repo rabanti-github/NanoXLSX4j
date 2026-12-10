@@ -19,6 +19,7 @@ import java.io.ObjectOutputStream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class ExceptionTest {
 
@@ -42,6 +43,10 @@ public class ExceptionTest {
         assertNotNull(exception.getCause());
         assertEquals(IllegalArgumentException.class, exception.getCause().getClass());
         assertEquals("inner message", exception.getCause().getMessage());
+
+        exception = new FormatException(inner);
+        assertEquals(inner.toString(), exception.getMessage());
+        assertSame(inner, exception.getCause());
     }
 
     @Test
@@ -56,6 +61,15 @@ public class ExceptionTest {
         assertNull(exception.getCause());
 
         assertExceptionSerialization(exception);
+
+        IllegalArgumentException inner = new IllegalArgumentException("inner message");
+        exception = new RangeException("test", inner);
+        assertEquals("test", exception.getMessage());
+        assertSame(inner, exception.getCause());
+
+        exception = new RangeException(inner);
+        assertEquals(inner.toString(), exception.getMessage());
+        assertSame(inner, exception.getCause());
     }
 
     @Test
@@ -77,6 +91,10 @@ public class ExceptionTest {
         assertNotNull(exception.getCause());
         assertEquals(IllegalArgumentException.class, exception.getCause().getClass());
         assertEquals("inner message", exception.getCause().getMessage());
+
+        exception = new StyleException(inner);
+        assertEquals(inner.toString(), exception.getMessage());
+        assertSame(inner, exception.getCause());
     }
 
     @Test
@@ -91,6 +109,15 @@ public class ExceptionTest {
         assertNull(exception.getCause());
 
         assertExceptionSerialization(exception);
+
+        IllegalArgumentException inner = new IllegalArgumentException("inner message");
+        exception = new WorksheetException("test", inner);
+        assertEquals("test", exception.getMessage());
+        assertSame(inner, exception.getCause());
+
+        exception = new WorksheetException(inner);
+        assertEquals(inner.toString(), exception.getMessage());
+        assertSame(inner, exception.getCause());
     }
 
     @Test
@@ -112,6 +139,10 @@ public class ExceptionTest {
         assertNotNull(exception.getCause());
         assertEquals(IllegalArgumentException.class, exception.getCause().getClass());
         assertEquals("inner message", exception.getCause().getMessage());
+
+        exception = new NotSupportedContentException(inner);
+        assertEquals(inner.toString(), exception.getMessage());
+        assertSame(inner, exception.getCause());
     }
 
     @Test

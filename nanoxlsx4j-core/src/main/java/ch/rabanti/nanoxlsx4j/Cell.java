@@ -411,13 +411,14 @@ public class Cell implements Comparable<Cell> {
         }
     }
 
-    /// <summary>
-    /// Constructor with value, cell type, row number and column number
-    /// </summary>
-    /// <param name="value">Value of the cell</param>
-    /// <param name="type">Type of the cell</param>
-    /// <param name="column">Column number of the cell (zero-based)</param>
-    /// <param name="row">Row number of the cell (zero-based)</param>
+    /**
+     * Constructor with value, cell type, row number and column number
+     *
+     * @param value Value of the cell
+     * @param type Type of the cell
+     * @param column Column number of the cell (zero-based)
+     * @param row Row number of the cell (zero-based)
+     */
     public Cell(Object value, CellType type, int column, int row) {
         this(value, type);
         setColumnNumber(column);
@@ -435,20 +436,6 @@ public class Cell implements Comparable<Cell> {
      */
     public void removeStyle() {
         this.cellStyle = null;
-    }
-
-    /**
-     * Sets this cell as a reference to a {@link DefinedName} (workbook- or worksheet-scoped). The cell's
-     * {@link Cell#getDataType()} becomes {@link CellType#FORMULA} and its {@link Cell#getValue()} is set to
-     * {@link DefinedName#getName()}.
-     *
-     * @param definedName Defined name to associate with this cell. Must not be null.
-     * @return Returns the optional range object of transposed linked cells if the type is {@link DefinedName.NameType#RANGE}.
-     * The value is empty otherwise.
-     * @throws WorksheetException Thrown if {@code definedName} is null.
-     */
-    Optional<Range> setReference(DefinedName definedName) {
-        return setReference(definedName, null);
     }
 
     /**

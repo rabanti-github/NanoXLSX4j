@@ -86,9 +86,12 @@ public class DefinedNameTest {
     @DisplayName("Test of AddDefinedNameCell overloads")
     @ValueSource(
             ints = {
-                    0, // Address
-                    1, // row, column
-                    2} // address object
+                    0,
+                    // Address
+                    1,
+                    // row, column
+                    2}
+            // address object
     )
     void addDefinedNameCellTest(int overload) {
         Workbook workbook = new Workbook("Target");
@@ -347,9 +350,15 @@ public class DefinedNameTest {
         assertFalse(a.equals((DefinedName) null));
         assertFalse(a.equals((Object) null));
         assertFalse(a.equals("wrong"));
-        assertFalse(a.equals(new DefinedName(
-                workbook2, DefinedName.NameType.CONSTANT, "OtherName", 1, null
-        )));
+        DefinedName other = new DefinedName(
+                workbook2, DefinedName.NameType.CONSTANT, "OtherName", 1, null, null, "comment", Optional.empty()
+        );
+        assertNotEquals(a, other);
+
+        DefinedName upperSigma = workbook1.addDefinedNameConstant("ΣValue", 1);
+        DefinedName finalSigma = workbook2.addDefinedNameConstant("ςvalue", 1);
+        assertEquals(upperSigma, finalSigma);
+        assertEquals(upperSigma.hashCode(), finalSigma.hashCode());
     }
 
     @Test
@@ -404,6 +413,10 @@ public class DefinedNameTest {
         assertTrue(baseline.compareTo(new DefinedName(
                 workbook2, DefinedName.NameType.CONSTANT, "Name", 1, null, first, "b", Optional.empty()
         )) < 0);
+
+        DefinedName noError = DefinedName.resolveDefinedName("ErrorName", "SUM(1,2)", workbook1, null, null);
+        DefinedName referenceError = DefinedName.resolveDefinedName("ErrorName", "#REF!", workbook2, null, null);
+        assertTrue(noError.compareTo(referenceError) < 0);
 
         DefinedName target1 = new DefinedName(
                 workbook1, DefinedName.NameType.CELL, "Target", "A1", first, null

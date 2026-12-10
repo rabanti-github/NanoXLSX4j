@@ -1,25 +1,31 @@
 package ch.rabanti.nanoxlsx4j.themes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import ch.rabanti.nanoxlsx4j.colors.SrgbColor;
-import ch.rabanti.nanoxlsx4j.colors.SystemColor;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.BaseColor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.colors.SrgbColor;
+import ch.rabanti.nanoxlsx4j.colors.SystemColor;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.BaseColor;
 
 class ColorSchemeTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Name property")
     @NullSource
-    @ValueSource(strings = {"XYZ", " ", ""})
+    @ValueSource(
+            strings = {
+                    "XYZ",
+                    " ",
+                    ""}
+    )
     void nameTest(String value) {
         ColorScheme scheme = new ColorScheme();
         assertNull(scheme.getName());
@@ -29,7 +35,12 @@ class ColorSchemeTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the color properties for SRGB values")
-    @ValueSource(strings = {"FFFFFF", "000000", "AACC3D"})
+    @ValueSource(
+            strings = {
+                    "FFFFFF",
+                    "000000",
+                    "AACC3D"}
+    )
     void colorPropertiesSrgbTest(String value) {
         SrgbColor color = new SrgbColor(value);
         assertColorProperties(color);
@@ -50,7 +61,7 @@ class ColorSchemeTest {
     }
 
     @Test
-    @DisplayName("Test of Equals() and HashCode() implementations for equality")
+    @DisplayName("Test of equals() and hashCode() implementations for equality")
     void equalsTest() {
         ColorScheme scheme1 = new ColorScheme();
         scheme1.setName("scheme1");
@@ -87,45 +98,10 @@ class ColorSchemeTest {
     }
 
     @Test
-    @DisplayName("Test Equals method for Theme")
-    void themeEqualsTest() {
-        Theme theme1 = new Theme("TestTheme");
-        Theme theme2 = new Theme("TestTheme");
-
-        BaseColor newDark1 = new SrgbColor("123456");
-        BaseColor newAccent1 = new SrgbColor("654321");
-        BaseColor newHyperlink = new SrgbColor("ABC123");
-
-        theme1.getColors().setDark1(newDark1);
-        theme1.getColors().setAccent1(newAccent1);
-        theme1.getColors().setHyperlink(newHyperlink);
-
-        theme2.getColors().setDark1(newDark1);
-        theme2.getColors().setAccent1(newAccent1);
-        theme2.getColors().setHyperlink(newHyperlink);
-
-        assertTrue(theme1.equals(theme2));
-    }
-
-    @Test
-    @DisplayName("Test GetHashCode method for Theme")
-    void themeGetHashCodeTest() {
-        Theme theme1 = new Theme("TestTheme");
-        Theme theme2 = new Theme("TestTheme");
-
-        BaseColor newDark1 = new SrgbColor("123456");
-        BaseColor newAccent1 = new SrgbColor("654321");
-        BaseColor newHyperlink = new SrgbColor("ABC123");
-
-        theme1.getColors().setDark1(newDark1);
-        theme1.getColors().setAccent1(newAccent1);
-        theme1.getColors().setHyperlink(newHyperlink);
-
-        theme2.getColors().setDark1(newDark1);
-        theme2.getColors().setAccent1(newAccent1);
-        theme2.getColors().setHyperlink(newHyperlink);
-
-        assertEquals(theme1.hashCode(), theme2.hashCode());
+    @DisplayName("Test of the equals method on inequality (object level)")
+    void colorSchemeEqualsTestFalse() {
+        ColorScheme scheme = new ColorScheme();
+        assertNotEquals(scheme, "ABC"); // don't flip statement
     }
 
     private static void assertColorProperties(BaseColor color) {

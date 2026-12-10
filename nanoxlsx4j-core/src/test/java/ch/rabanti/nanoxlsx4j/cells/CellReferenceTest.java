@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
@@ -160,8 +161,27 @@ class CellReferenceTest {
                 WorksheetException.class,
                 () -> workbook.getCurrentWorksheet().addCellReference(null, 0, 0, BasicStyles.getBold())
         );
-        assertThrows(WorksheetException.class, () -> CorePackageTestAccess.setNullReference(new Cell()));
+        assertThrows(WorksheetException.class, () -> CorePackageTestAccess.setReference(new Cell(), null, null));
         assertThrows(FormatException.class, () -> workbook.getCurrentWorksheet().addCellReference(name, "invalid"));
         assertThrows(RangeException.class, () -> workbook.getCurrentWorksheet().addCellReference(name, -1, 0));
+    }
+
+    @Test
+    @DisplayName("Test that setReference creates formula data for a non-formula cell")
+    void setReferenceCreatesFormulaDataTest() {
+        Workbook workbook = new Workbook("Sheet1");
+        DefinedName name = workbook.addDefinedNameFormula("FormulaName", "SUM(A1:A2)");
+        Cell cell = new Cell("original", Cell.CellType.STRING);
+        assertNull(cell.getFormula());
+
+        assertTrue(CorePackageTestAccess.setReference(cell, name, 7).isEmpty());
+
+        assertEquals(Cell.CellType.FORMULA, cell.getDataType());
+        assertEquals("FormulaName", cell.getValue());
+        FormulaData formula = cell.getFormula();
+        assertSame(name, formula.getDefinedNameReference());
+        assertEquals("FormulaName", formula.getExpression());
+        assertEquals("7", formula.getCachedValue());
+        assertEquals(Cell.CellType.NUMBER, formula.getCachedValueType());
     }
 }

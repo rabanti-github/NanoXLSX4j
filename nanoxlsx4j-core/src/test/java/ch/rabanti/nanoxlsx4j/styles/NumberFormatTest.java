@@ -211,8 +211,15 @@ class NumberFormatTest {
     }
 
     @Test
-    @DisplayName("Test of the Equals method (inequality of Number)")
+    @DisplayName("Test of the Equals method (equals if same instance)")
     void equalsTest2() {
+        NumberFormat style2 = (NumberFormat) exampleStyle.copy();
+        assertEquals(style2, style2);
+    }
+
+    @Test
+    @DisplayName("Test of the Equals method (inequality of Number)")
+    void equalsTest2a() {
         NumberFormat style2 = (NumberFormat) exampleStyle.copy();
         style2.setNumber(NumberFormat.FormatNumber.FORMAT_15);
         assertFalse(exampleStyle.equals(style2));

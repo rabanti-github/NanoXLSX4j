@@ -224,15 +224,6 @@ public class FormulaData implements Comparable<FormulaData> {
     }
 
     /**
-     * Sets the feature set of the formula internally
-     *
-     * @param features Feature set
-     */
-    void setFeatures(FeatureSet features) {
-        this.features = features;
-    }
-
-    /**
      * Default constructor
      */
     public FormulaData() {

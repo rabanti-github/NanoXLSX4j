@@ -185,8 +185,15 @@ class CellXfTest {
     }
 
     @Test
-    @DisplayName("Test of the Equals method (inequality of Locked)")
+    @DisplayName("Test of the Equals method (equals if same instance)")
     void equalsTest2() {
+        CellXf style2 = (CellXf) exampleStyle.copy();
+        assertEquals(style2, style2);
+    }
+
+    @Test
+    @DisplayName("Test of the Equals method (inequality of Locked)")
+    void equalsTest2a() {
         CellXf style2 = (CellXf) exampleStyle.copy();
         style2.setLocked(false);
         assertFalse(exampleStyle.equals(style2));

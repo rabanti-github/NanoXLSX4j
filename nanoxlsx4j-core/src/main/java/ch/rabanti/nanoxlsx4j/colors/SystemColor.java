@@ -194,9 +194,8 @@ public class SystemColor implements TypedColor<SystemColor.Value> {
      *
      * @param value Enum value
      * @return String value that can be placed in an XML document
-     * @throws StyleException Thrown if an invalid value was passed
      */
-    private static String mapValueToString(Value value) throws StyleException {
+    private static String mapValueToString(Value value) {
         return switch (value) {
             case Value.THREE_DIMENSIONAL_DARK_SHADOW -> "3dDkShadow";
             case Value.THREE_DIMENSIONAL_LIGHT -> "3dLight";
@@ -228,7 +227,6 @@ public class SystemColor implements TypedColor<SystemColor.Value> {
             case Value.WINDOW -> "window";
             case Value.WINDOW_FRAME -> "windowFrame";
             case Value.WINDOW_TEXT -> "windowText";
-            default -> throw new StyleException(value + " is not a valid system color value");
         };
     }
 

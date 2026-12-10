@@ -339,7 +339,20 @@ class StyleTest {
     }
 
     @Test
-    @DisplayName("Test of the failing Copy function on a invalid style component (null instance)")
+    @DisplayName("Test of the copyStyle function")
+    void copyStyleTest() {
+        Style style = new Style();
+        style.getCurrentBorder().setBottomStyle(Border.StyleValue.DASH_DOT);
+        style.getCurrentCellXf().setVerticalAlign(CellXf.VerticalAlignValue.JUSTIFY);
+        style.getCurrentFill().setPatternFill(Fill.PatternValue.LIGHT_GRAY);
+        style.getCurrentFont().setBold(true);
+        style.getCurrentNumberFormat().setCustomFormatCode("ddMMYYYY");
+        Style copy = style.copyStyle();
+        assertEquals(copy, style);
+    }
+
+    @Test
+    @DisplayName("Test of the failing copy function on a invalid style component (null instance)")
     void copyFailTest() {
         Style styleA = new Style();
         styleA.setCurrentBorder(null);

@@ -211,8 +211,16 @@ class BorderTest {
     }
 
     @Test
-    @DisplayName("Test of the Equals method (inequality of BottomColor)")
+    @DisplayName("Test of the Equals method (equals if same instance)")
     void equalsTest2() {
+        Border style2 = (Border) exampleStyle.copy();
+        assertEquals(style2, style2);
+    }
+
+
+    @Test
+    @DisplayName("Test of the Equals method (inequality of BottomColor)")
+    void equalsTest2a() {
         Border style2 = (Border) exampleStyle.copy();
         style2.setBottomColor("");
         assertFalse(exampleStyle.equals(style2));

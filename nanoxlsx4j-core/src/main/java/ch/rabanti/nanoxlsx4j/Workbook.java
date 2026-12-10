@@ -30,7 +30,7 @@ import ch.rabanti.nanoxlsx4j.utils.Validators;
 
 public class Workbook {
 
-    // TODO check whether PloginLoadr.initialize() is necessary here (see C# implementation)
+    // TODO check whether PluginLoadr.initialize() is necessary here (see C# implementation)
 
 // privateFields
 

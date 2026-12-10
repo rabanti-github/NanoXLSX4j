@@ -23,7 +23,7 @@ public class Metadata {
 
     private static final String VERSION_RESOURCE = "/version.properties";
     private static final String VERSION_PROPERTY = "build.version";
-    private static final String FALLBACK_VERSION = "0.0";
+    private static final String FALLBACK_VERSION = "3.0";
     private static final Pattern MAVEN_VERSION_PATTERN =
         Pattern.compile("^(\\d+)(?:\\.(\\d+))?(?:\\.(\\d+))?(?:[-+].*)?$");
 

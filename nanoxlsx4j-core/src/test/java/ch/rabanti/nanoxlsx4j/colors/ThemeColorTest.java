@@ -17,6 +17,29 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class ThemeColorTest {
 
+    @ParameterizedTest
+    @DisplayName("Test of the colorValue getter and setter")
+    @CsvSource({
+            "DARK_1",
+            "LIGHT_1",
+            "DARK_2",
+            "LIGHT_2",
+            "ACCENT_1",
+            "ACCENT_2",
+            "ACCENT_3",
+            "ACCENT_4",
+            "ACCENT_5",
+            "ACCENT_6",
+            "HYPERLINK",
+            "FOLLOWED_HYPERLINK"
+    })
+    void colorValueGetterSetterTest(Theme.ColorSchemeElement value) {
+        ThemeColor themeColor = new ThemeColor();
+        assertEquals(Theme.ColorSchemeElement.DARK_1, themeColor.getColorValue());  // Implicit default value of enum
+        themeColor.setColorValue(value);
+        assertEquals(value, themeColor.getColorValue());
+    }
+
     @Test
     @DisplayName("Default Constructor Test")
     void constructorTest() {
@@ -103,6 +126,13 @@ class ThemeColorTest {
         ThemeColor color3 = new ThemeColor(Theme.ColorSchemeElement.DARK_1);
         ThemeColor color4 = new ThemeColor(Theme.ColorSchemeElement.LIGHT_1);
         assertFalse(color3.equals(color4));
+    }
+
+    @Test
+    @DisplayName("Test of the Equals method on inequality (object level)")
+    void equalsTestFalse2() {
+        ThemeColor color = new ThemeColor(Theme.ColorSchemeElement.ACCENT_3);
+        assertNotEquals(color, "ABC"); // don't flip statement
     }
 
     @Test

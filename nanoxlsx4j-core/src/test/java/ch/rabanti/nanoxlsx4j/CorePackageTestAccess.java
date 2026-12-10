@@ -1,5 +1,7 @@
 package ch.rabanti.nanoxlsx4j;
 
+import java.util.Optional;
+
 import ch.rabanti.nanoxlsx4j.internal.interfaces.Password;
 
 /** Access to package-private Core methods for tests that mirror the C# directory structure. */
@@ -8,8 +10,8 @@ public final class CorePackageTestAccess {
     private CorePackageTestAccess() {
     }
 
-    public static void setNullReference(Cell cell) {
-        cell.setReference(null);
+    public static Optional<Range> setReference(Cell cell, DefinedName definedName, Object cachedValue) {
+        return cell.setReference(definedName, cachedValue);
     }
 
     public static void setFormula(Cell cell, FormulaData formula) {
