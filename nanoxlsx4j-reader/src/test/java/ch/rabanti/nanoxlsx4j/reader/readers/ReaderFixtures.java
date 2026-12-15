@@ -1,4 +1,4 @@
-package ch.rabanti.nanoxlsx4j.reader.internal.readers;
+package ch.rabanti.nanoxlsx4j.reader.readers;
 
 import java.io.InputStream;
 import java.util.Objects;

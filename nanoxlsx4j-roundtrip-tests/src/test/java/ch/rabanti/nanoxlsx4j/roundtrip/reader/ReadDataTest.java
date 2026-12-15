@@ -14,7 +14,6 @@ import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ch.rabanti.nanoxlsx4j.Address;
@@ -113,7 +112,6 @@ class ReadDataTest {
 
     @Test
     @DisplayName("Test of the reader functionality for ulong values (above signed int64 range)")
-    @Disabled("TODO: ReadDataTest.cs ReadUlongTest requires exact import of integers beyond Long.MAX_VALUE")
     void readUlongTest() throws IOException {
         // BigDecimal carries unsigned 64-bit values without discarding significant digits.
         Map<String, Object> cells = new LinkedHashMap<>();

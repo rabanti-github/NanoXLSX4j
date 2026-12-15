@@ -36,6 +36,11 @@ abstract class WriterPluginTestSupport {
         reset.invoke(null);
     }
 
+    <T extends PluginProvider> Class<? extends T> nestedPluginType(String name, Class<T> pluginType)
+            throws ClassNotFoundException {
+        return Class.forName(getClass().getName() + "$" + name).asSubclass(pluginType);
+    }
+
     @SafeVarargs
     static void initialize(Class<? extends PluginProvider>... providers) throws ReflectiveOperationException {
         Method initialize = PluginLoader.class.getDeclaredMethod("initializePluginsForTesting", Collection.class);

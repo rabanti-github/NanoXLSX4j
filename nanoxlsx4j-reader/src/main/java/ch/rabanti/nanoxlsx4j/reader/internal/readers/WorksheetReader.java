@@ -13,6 +13,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -78,6 +80,7 @@ import static ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils.readElemen
 class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reader.WorksheetReader {
 
     private static final double MAX_OA_DATE = 2958465.999988426;
+    private static final MathContext ONE_SIGNIFICANT_DIGIT = new MathContext(1, RoundingMode.HALF_EVEN);
     private static final Pattern DURATION = Pattern.compile(
         "(-)?(?:(\\d+)\\.)?(\\d+):(\\d{1,2})(?::(\\d{1,2})(?:\\.(\\d{1,9}))?)?");
 
@@ -539,6 +542,13 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             if (longValue != null) {
                 return longValue;
             }
+            try {
+                // BigDecimal preserves unsigned 64-bit values above Long.MAX_VALUE.
+                long unsignedValue = Long.parseUnsignedLong(raw.trim());
+                return new BigDecimal(Long.toUnsignedString(unsignedValue));
+            } catch (NumberFormatException ignored) {
+                // Continue with floating-point parsing outside the unsigned integer range.
+            }
         }
         Double doubleValue = ParserUtils.tryParseDouble(raw).orElse(null);
         if (doubleValue == null) {
@@ -786,8 +796,8 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         return switch (value) {
             case null -> null;
             case Boolean bool -> bool ? "True" : "False";
-            case Float number -> ParserUtils.toString(number);
-            case Double number -> ParserUtils.toString(number);
+            case Float number -> formatFloatingPoint(number, 9);
+            case Double number -> formatFloatingPoint(number, 17);
             case BigDecimal number -> ParserUtils.toString(number);
             case Date date -> {
                 String pattern = readerOptions.getDateTimeFormat();
@@ -817,6 +827,34 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             }
             default -> value.toString();
         };
+    }
+
+    private static String formatFloatingPoint(Number number, int maxRoundTripDigits) {
+        double value = number.doubleValue();
+        String text = number.toString();
+        if (!Double.isFinite(value)) {
+            return text;
+        }
+        if (value == 0) {
+            return text.startsWith("-") ? "-0" : "0";
+        }
+        BigDecimal decimal = new BigDecimal(text).stripTrailingZeros();
+        if (decimal.precision() == 2 && text.indexOf('E') >= 0) {
+            // Java can prefer two digits in scientific notation even when one digit round-trips.
+            BigDecimal rounded = new BigDecimal(value).round(ONE_SIGNIFICANT_DIGIT);
+            double roundTripped = number instanceof Float ? rounded.floatValue() : rounded.doubleValue();
+            if (roundTripped == value) {
+                decimal = rounded;
+            }
+        }
+
+        // Match the invariant .NET general format used by Single.ToString and Double.ToString.
+        int exponent = decimal.precision() - decimal.scale() - 1;
+        if (exponent >= -4 && exponent < maxRoundTripDigits) {
+            return decimal.toPlainString();
+        }
+        return decimal.movePointLeft(exponent).toPlainString()
+                + String.format(Locale.ROOT, "E%+03d", exponent);
     }
 
     private static boolean validDate(LocalDateTime date) {

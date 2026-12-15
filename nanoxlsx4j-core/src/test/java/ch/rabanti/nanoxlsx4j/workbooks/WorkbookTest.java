@@ -22,6 +22,7 @@ import ch.rabanti.nanoxlsx4j.Metadata;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.Worksheet;
 import ch.rabanti.nanoxlsx4j.colors.Color;
+import ch.rabanti.nanoxlsx4j.colors.IndexedColor;
 import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 import ch.rabanti.nanoxlsx4j.exceptions.RangeException;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
@@ -137,24 +138,24 @@ class WorkbookTest {
     void workbookProtectionPasswordTest() {
         Workbook workbook = new Workbook(false);
         assertNotNull(workbook.getWorkbookProtectionPassword());
-        assertFalse(workbook.getWorkbookProtectionPassword().passwordIsSet());
-        assertNull(workbook.getWorkbookProtectionPassword().getPassword());
         assertNull(workbook.getWorkbookProtectionPassword().getPasswordHash());
+        assertNull(workbook.getWorkbookProtectionPassword().getPassword());
+        assertFalse(workbook.getWorkbookProtectionPassword().passwordIsSet());
 
         workbook.setWorkbookProtection(false, true, true, "test");
-        assertTrue(workbook.getWorkbookProtectionPassword().passwordIsSet());
-        assertEquals("test", workbook.getWorkbookProtectionPassword().getPassword());
         assertNotNull(workbook.getWorkbookProtectionPassword().getPasswordHash());
+        assertEquals("test", workbook.getWorkbookProtectionPassword().getPassword());
+        assertTrue(workbook.getWorkbookProtectionPassword().passwordIsSet());
 
         workbook.setWorkbookProtection(false, false, false, "");
-        assertFalse(workbook.getWorkbookProtectionPassword().passwordIsSet());
-        assertNull(workbook.getWorkbookProtectionPassword().getPassword());
         assertNull(workbook.getWorkbookProtectionPassword().getPasswordHash());
+        assertNull(workbook.getWorkbookProtectionPassword().getPassword());
+        assertFalse(workbook.getWorkbookProtectionPassword().passwordIsSet());
 
         workbook.setWorkbookProtection(false, false, false, null);
-        assertFalse(workbook.getWorkbookProtectionPassword().passwordIsSet());
-        assertNull(workbook.getWorkbookProtectionPassword().getPassword());
         assertNull(workbook.getWorkbookProtectionPassword().getPasswordHash());
+        assertNull(workbook.getWorkbookProtectionPassword().getPassword());
+        assertFalse(workbook.getWorkbookProtectionPassword().passwordIsSet());
     }
 
     @Test
@@ -649,18 +650,19 @@ class WorkbookTest {
     }
 
     @Test
-    @DisplayName("Test of the addMruColor function for ARGB values")
+    @DisplayName("Test of the addMruColor function for indexed values")
     void addMruColorTest2() {
         Workbook workbook = new Workbook();
         assertTrue(workbook.getMruColors().isEmpty());
-        Color color = Color.createRgb("AABBCC");
+        Color color = Color.createIndexed(3);
         workbook.addMruColor(color);
         assertEquals(1, workbook.getMruColors().size());
-        assertEquals("FFAABBCC", workbook.getMruColors().getFirst().getArgbValue());
+        assertEquals(IndexedColor.Value.BRIGHT_GREEN_3,
+            workbook.getMruColors().getFirst().getIndexedColor().getColorValue());
     }
 
     @Test
-    @DisplayName("Test of the addMruColor function for indexed values")
+    @DisplayName("Test of the addMruColor function for ARGB values")
     void addMruColorTest3() {
         Workbook workbook = new Workbook();
         assertTrue(workbook.getMruColors().isEmpty());

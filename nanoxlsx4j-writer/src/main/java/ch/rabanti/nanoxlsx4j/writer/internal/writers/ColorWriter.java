@@ -72,6 +72,7 @@ class ColorWriter implements ch.rabanti.nanoxlsx4j.internal.interfaces.writer.Co
     public boolean useTintAttribute(Color color) {
         return color != null
             && color.getType() == Color.ColorType.THEME
-            && (color.getTint() == null || !Comparators.isZero(color.getTint()));
+            && color.getTint() != null
+            && !Comparators.isZero(color.getTint());
     }
 }

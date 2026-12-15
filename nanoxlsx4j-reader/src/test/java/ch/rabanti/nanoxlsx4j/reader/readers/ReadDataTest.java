@@ -1,4 +1,4 @@
-package ch.rabanti.nanoxlsx4j.reader.internal.readers;
+package ch.rabanti.nanoxlsx4j.reader.readers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -12,7 +12,6 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.concurrent.CompletionException;
 
-import ch.rabanti.nanoxlsx4j.reader.WorkbookReader;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
