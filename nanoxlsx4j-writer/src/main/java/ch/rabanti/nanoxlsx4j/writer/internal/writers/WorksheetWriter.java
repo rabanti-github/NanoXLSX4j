@@ -603,7 +603,7 @@ class WorksheetWriter
             return new FormulaCache(DataUtils.getOADateTimeString(date), null);
         }
         String value = cachedValue.toString();
-        XmlAttribute type = ParserUtils.tryParseDouble(value).isPresent()
+        XmlAttribute type = ParserUtils.tryParseDouble(value, ParserUtils.DoubleParseStyle.FLOAT).isPresent()
             ? null
             : XmlAttribute.createAttribute("t", "d");
         return new FormulaCache(value, type);

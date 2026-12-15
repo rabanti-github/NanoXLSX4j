@@ -636,18 +636,24 @@ class ParserUtilsTest {
     @ParameterizedTest
     @CsvSource(
             delimiter = '|',
+            nullValues = "NULL",
             value = {
-                    "1,234 | 1234",
-                    "123- | -123",
-                    " 1.25E+3  | 1250"
+                    "1,234 | ANY | 1234",
+                    "1,234 | FLOAT | NULL",
+                    "123- | ANY | -123",
+                    "123- | FLOAT | NULL",
+                    "' 1.25E+3 ' | FLOAT | 1250",
+                    "' 1.25E+3 ' | ANY | 1250",
+                    "NULL | FLOAT | NULL",
+                    "nan | FLOAT | NaN",
+                    "+infinity | FLOAT | Infinity",
+                    "-infinity | FLOAT | -Infinity"
             }
     )
-    void tryParseDoubleTest2(String givenValue, double expectedValue) {
-        Optional<Double> value = ParserUtils.tryParseDouble(givenValue);
-        assertEquals(Optional.of(expectedValue), value);
+    void tryParseDoubleTest2(String givenValue, ParserUtils.DoubleParseStyle style, Double expectedValue) {
+        Optional<Double> value = ParserUtils.tryParseDouble(givenValue, style);
+        assertEquals(Optional.ofNullable(expectedValue), value);
     }
-
-    // NumberStyles.Float-specific rows have no Java counterpart; the Java API exposes only invariant Any behavior.
 
     @DisplayName("Test of the ParserUtils tryParseFormulaStringConstant function without options")
     @ParameterizedTest

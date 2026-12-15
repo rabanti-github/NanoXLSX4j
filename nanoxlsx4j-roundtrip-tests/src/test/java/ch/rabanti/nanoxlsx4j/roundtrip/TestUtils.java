@@ -13,23 +13,23 @@ import ch.rabanti.nanoxlsx4j.styles.Style;
 import ch.rabanti.nanoxlsx4j.reader.WorkbookReader;
 import ch.rabanti.nanoxlsx4j.writer.WorkbookWriter;
 
-final class TestUtils {
+public final class TestUtils {
     private TestUtils() {
     }
 
-    static Workbook writeAndReadWorkbook(Workbook workbook) throws IOException {
+    public static Workbook writeAndReadWorkbook(Workbook workbook) throws IOException {
         ByteArrayOutputStream stream = new ByteArrayOutputStream();
         WorkbookWriter.saveAsStream(workbook, stream, true);
         return WorkbookReader.load(new ByteArrayInputStream(stream.toByteArray()));
     }
 
-    static Cell saveAndReadStyledCell(Object value, Style style, String address) throws IOException {
+    public static Cell saveAndReadStyledCell(Object value, Style style, String address) throws IOException {
         Workbook workbook = new Workbook("sheet1");
         workbook.getCurrentWorksheet().addCell(value, address, style);
         return writeAndReadWorkbook(workbook).getCurrentWorksheet().getCells().get(address);
     }
 
-    static String readZipEntry(byte[] archive, String name) throws IOException {
+    public static String readZipEntry(byte[] archive, String name) throws IOException {
         try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(archive))) {
             for (ZipEntry entry; (entry = zip.getNextEntry()) != null;) {
                 if (name.equals(entry.getName())) {

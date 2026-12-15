@@ -22,6 +22,8 @@ import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 public class ParserUtils {
     private static final Pattern INVARIANT_DOUBLE_PATTERN = Pattern.compile(
             "[+-]?(?:(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?");
+    private static final Pattern INVARIANT_FLOAT_STYLE_PATTERN = Pattern.compile(
+            "\\s*[+-]?(?:(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?|(?i:NaN|Infinity))\\s*");
 
     private ParserUtils() {
         // Do not instantiate
@@ -36,6 +38,14 @@ public class ParserUtils {
      * https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.invariantculture?view=net-5.0</a>
      */
     public static final Locale INVARIANT_CULTURE = Locale.ROOT;
+
+    /** Styles supported when parsing an invariant double. */
+    public enum DoubleParseStyle {
+        /** Default parsing, including grouping separators and trailing signs. */
+        ANY,
+        /** Floating-point syntax with leading signs and exponents, excluding grouping and trailing signs. */
+        FLOAT
+    }
 
 // primitive parsing
 
@@ -355,6 +365,33 @@ public class ParserUtils {
             return Optional.empty();
         }
         return Optional.of(Double.parseDouble(normalizedValue.replace(",", "")));
+    }
+
+    /**
+     * Tries to parse a double using the specified invariant number style.
+     *
+     * @param rawValue Raw double value
+     * @param style Permitted number syntax
+     * @return Parsed double, or an empty optional if parsing failed
+     */
+    public static Optional<Double> tryParseDouble(String rawValue, DoubleParseStyle style) {
+        return switch (style) {
+            case ANY -> tryParseDouble(rawValue);
+            case FLOAT -> tryParseFloatStyleDouble(rawValue);
+        };
+    }
+
+    private static Optional<Double> tryParseFloatStyleDouble(String rawValue) {
+        if (rawValue == null || !INVARIANT_FLOAT_STYLE_PATTERN.matcher(rawValue).matches()) {
+            return Optional.empty();
+        }
+        double value = switch (rawValue.trim().toLowerCase(Locale.ROOT)) {
+            case "nan", "+nan", "-nan" -> Double.NaN;
+            case "infinity", "+infinity" -> Double.POSITIVE_INFINITY;
+            case "-infinity" -> Double.NEGATIVE_INFINITY;
+            default -> Double.parseDouble(rawValue);
+        };
+        return Optional.of(value);
     }
 
     private static String normalizeInvariantNumber(String rawValue) {
