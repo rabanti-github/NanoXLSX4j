@@ -374,6 +374,18 @@ class BorderTest {
         assertNotEquals(s1, border.toString()); // An explicit value comparison is probably not sensible
     }
 
+    @Test
+    @DisplayName("getStyleName returns an empty string for the NONE border style")
+    void getStyleNameForNoneTest() {
+        assertEquals("", Border.getStyleName(Border.StyleValue.NONE));
+    }
+
+    @Test
+    @DisplayName("getStyleEnum returns NONE when the border style name is null")
+    void getStyleEnumForNullTest() {
+        assertEquals(Border.StyleValue.NONE, Border.getStyleEnum(null));
+    }
+
     private static Stream<Arguments> differentObjects() {
         return Stream.of(Arguments.of((Object) null), Arguments.of("text"), Arguments.of(true));
     }

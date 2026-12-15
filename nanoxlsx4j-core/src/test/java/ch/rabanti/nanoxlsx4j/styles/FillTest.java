@@ -24,6 +24,7 @@ import ch.rabanti.nanoxlsx4j.colors.SrgbColor;
 import ch.rabanti.nanoxlsx4j.colors.SystemColor;
 import ch.rabanti.nanoxlsx4j.colors.ThemeColor;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.BaseColor;
 import ch.rabanti.nanoxlsx4j.themes.Theme;
 import ch.rabanti.nanoxlsx4j.utils.Validators;
 import org.junit.jupiter.api.DisplayName;
@@ -580,6 +581,23 @@ class FillTest {
         String s1 = fill.toString();
         fill.setForegroundColor("FFAABBCC");
         assertNotEquals(s1, fill.toString()); // An explicit value comparison is probably not sensible
+    }
+
+    @Test
+    @DisplayName("getPatternEnum returns NONE when the fill pattern name is null")
+    void getPatternEnumForNullTest() {
+        assertEquals(Fill.PatternValue.NONE, Fill.getPatternEnum(null));
+    }
+
+    @Test
+    @DisplayName("setColor falls back to automatic color for an unrecognized color component")
+    void setColorForUnrecognizedComponentTest() {
+        Fill fill = new Fill();
+        BaseColor component = () -> "custom";
+
+        fill.setColor(component, Fill.FillType.FILL_COLOR);
+
+        assertEquals(Color.ColorType.AUTO, fill.getForegroundColor().getType());
     }
 
     private static Stream<Arguments> differentObjects() {

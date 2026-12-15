@@ -323,6 +323,30 @@ class CellXfTest {
         assertNotEquals(s1, cellXf.toString()); // An explicit value comparison is probably not sensible
     }
 
+    @Test
+    @DisplayName("getHorizontalAlignName returns an empty string for NONE")
+    void getHorizontalAlignNameForNoneTest() {
+        assertEquals("", CellXf.getHorizontalAlignName(CellXf.HorizontalAlignValue.NONE));
+    }
+
+    @Test
+    @DisplayName("getHorizontalAlignEnum returns NONE for a null alignment name")
+    void getHorizontalAlignEnumForNullTest() {
+        assertEquals(CellXf.HorizontalAlignValue.NONE, CellXf.getHorizontalAlignEnum(null));
+    }
+
+    @Test
+    @DisplayName("getVerticalAlignName returns an empty string for NONE")
+    void getVerticalAlignNameForNoneTest() {
+        assertEquals("", CellXf.getVerticalAlignName(CellXf.VerticalAlignValue.NONE));
+    }
+
+    @Test
+    @DisplayName("getVerticalAlignEnum returns NONE for a null alignment name")
+    void getVerticalAlignEnumForNullTest() {
+        assertEquals(CellXf.VerticalAlignValue.NONE, CellXf.getVerticalAlignEnum(null));
+    }
+
     private static Stream<Arguments> differentObjects() {
         return Stream.of(Arguments.of((Object) null), Arguments.of("text"), Arguments.of(true));
     }

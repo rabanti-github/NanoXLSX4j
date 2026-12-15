@@ -27,6 +27,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class FontTest {
@@ -499,6 +500,33 @@ class FontTest {
         String s1 = font.toString();
         font.setName("YXZ");
         assertNotEquals(s1, font.toString()); // An explicit value comparison is probably not sensible
+    }
+
+    @Test
+    @DisplayName("getVerticalTextAlignName returns an empty string for NONE")
+    void getVerticalTextAlignNameForNoneTest() {
+        assertEquals("", Font.getVerticalTextAlignName(Font.VerticalTextAlignValue.NONE));
+    }
+
+    @Test
+    @DisplayName("getVerticalTextAlignEnum returns NONE for a null alignment name")
+    void getVerticalTextAlignEnumForNullTest() {
+        assertEquals(Font.VerticalTextAlignValue.NONE, Font.getVerticalTextAlignEnum(null));
+    }
+
+    @ParameterizedTest
+    @DisplayName("getUnderlineName returns an empty string for SINGLE and NONE")
+    @EnumSource(value = Font.UnderlineValue.class, names = {"SINGLE", "NONE"})
+    void getUnderlineNameForSingleAndNoneTest(Font.UnderlineValue underline) {
+        assertEquals("", Font.getUnderlineName(underline));
+    }
+
+    @ParameterizedTest
+    @DisplayName("getUnderlineEnum returns NONE for null and unrecognized underline names")
+    @NullSource
+    @ValueSource(strings = "unknown")
+    void getUnderlineEnumForNullAndUnknownTest(String name) {
+        assertEquals(Font.UnderlineValue.NONE, Font.getUnderlineEnum(name));
     }
 
     private static Stream<Arguments> differentObjects() {

@@ -1,9 +1,11 @@
 package ch.rabanti.nanoxlsx4j.writer.internal.structures;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -27,6 +29,13 @@ class PlainTextTest {
         PlainText plainText1 = new PlainText(thisValue);
         PlainText plainText2 = new PlainText(otherValue);
         assertEquals(expectedEquality, plainText1.equals(plainText2));
+    }
+
+    @Test
+    @DisplayName("Test of the equals method on a different object type")
+    void plainTextEqualsTest2() {
+          PlainText plainText = new PlainText("test");
+          assertFalse(plainText.equals("test2"));
     }
 
     @ParameterizedTest
