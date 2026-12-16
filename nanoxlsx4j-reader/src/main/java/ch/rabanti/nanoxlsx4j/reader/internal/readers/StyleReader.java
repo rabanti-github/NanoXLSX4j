@@ -190,9 +190,6 @@ class StyleReader implements DocumentReader {
             border.setDiagonalDown(parseBinaryBooleanAttribute(reader, "diagonalDown"));
             border.setDiagonalUp(parseBinaryBooleanAttribute(reader, "diagonalUp"));
             while (moveToChild(reader, "border")) {
-                if (reader.getEventType() != XMLStreamConstants.START_ELEMENT) {
-                    continue;
-                }
                 String sideName = reader.getLocalName().toLowerCase(java.util.Locale.ROOT);
                 if (!sideName.equals("diagonal") && !sideName.equals("top") && !sideName.equals("bottom")
                         && !sideName.equals("left") && !sideName.equals("right")) {
@@ -311,9 +308,6 @@ class StyleReader implements DocumentReader {
 
     private static void readFont(XMLStreamReader reader, Font font) throws XMLStreamException {
         while (moveToChild(reader, "font")) {
-            if (reader.getEventType() != XMLStreamConstants.START_ELEMENT) {
-                continue;
-            }
             String value;
             switch (reader.getLocalName().toLowerCase(java.util.Locale.ROOT)) {
                 case "b" -> font.setBold(true);

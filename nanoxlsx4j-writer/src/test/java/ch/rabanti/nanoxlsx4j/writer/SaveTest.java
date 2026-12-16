@@ -6,11 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.concurrent.CompletionException;
@@ -20,6 +22,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import ch.rabanti.nanoxlsx4j.Workbook;
@@ -298,6 +301,65 @@ class SaveTest {
         return "?".equals(filename)
                 ? directory.resolve("missing") + File.separator + filename
                 : filename;
+    }
+
+    @Test
+    @DisplayName("Saving to a read-only runtime image reports a workbook path error")
+    void saveToReadOnlyFileSystemTest() {
+        Workbook workbook = new Workbook("sheet1");
+        Path filename = Path.of(URI.create("jrt:/java.base/java/lang/Object.class"));
+
+        IOException failure = assertThrows(IOException.class, () -> WorkbookWriter.saveAs(workbook, filename));
+
+        assertTrue(failure.getMessage().startsWith("Could not open workbook path:"), failure::getMessage);
+        assertInstanceOf(UnsupportedOperationException.class, failure.getCause());
+    }
+
+    @ParameterizedTest
+    @DisplayName("ZIP cleanup preserves the write failure and suppresses a distinct cleanup failure")
+    @CsvSource({"success, 0", "same failure, 0", "distinct failure, 1"})
+    void saveAsStreamZipCleanupFailureTest(String cleanupResult, int expectedSuppressedCount) {
+        Workbook workbook = new Workbook("sheet1");
+        IOException writeFailure = new IOException("ZIP write failed");
+        IOException cleanupFailure = switch (cleanupResult) {
+            case "success" -> null;
+            case "same failure" -> writeFailure;
+            case "distinct failure" -> new IOException("ZIP cleanup failed");
+            default -> throw new IllegalArgumentException(cleanupResult);
+        };
+        var stream = new OutputStream() {
+            private boolean firstWrite = true;
+            private boolean flushed;
+
+            @Override
+            public void write(int value) throws IOException {
+                if (firstWrite) {
+                    firstWrite = false;
+                    throw writeFailure;
+                }
+                if (cleanupFailure != null) {
+                    throw cleanupFailure;
+                }
+            }
+
+            @Override
+            public void flush() {
+                flushed = true;
+            }
+        };
+
+        IOException failure = assertThrows(IOException.class,
+                () -> WorkbookWriter.saveAsStream(workbook, stream, true));
+
+        assertSame(writeFailure, failure.getCause());
+        Throwable[] suppressed = writeFailure.getSuppressed();
+        assertEquals(expectedSuppressedCount, suppressed.length);
+        if (expectedSuppressedCount > 0) {
+            assertSame(cleanupFailure, suppressed[0]);
+        }
+        if (cleanupFailure == null) {
+            assertTrue(stream.flushed);
+        }
     }
 
     private static void assertWorkbookFile(Path filename) throws IOException {

@@ -155,6 +155,7 @@ class ThemeReader implements DocumentReader {
                 }
             }
         }
+        throw new XMLStreamException("Unexpected end of XML while reading <clrScheme>", reader.getLocation());
     }
 
     private static BaseColor readColorEntry(XMLStreamReader reader, String slotName)
@@ -183,6 +184,6 @@ class ThemeReader implements DocumentReader {
                 result = new SrgbColor(reader.getAttributeValue(null, "val"));
             }
         }
-        return result;
+        throw new XMLStreamException("Unexpected end of XML while reading <" + slotName + ">", reader.getLocation());
     }
 }

@@ -1,6 +1,7 @@
 package ch.rabanti.nanoxlsx4j.reader.plugins;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -17,8 +18,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.Options;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReadProcessorHandler;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.PluginPackageReader;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.PluginReadProcessor;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.PluginReader;
+import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 import ch.rabanti.nanoxlsx4j.reader.WorkbookReader;
 import ch.rabanti.nanoxlsx4j.registry.NanoXlsxQueuePlugin;
 import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
@@ -26,6 +31,7 @@ import ch.rabanti.nanoxlsx4j.registry.PluginUUID;
 
 @Isolated
 public class ReaderPluginLoaderTest extends ReaderPluginTestSupport {
+    private static final String APPENDING_PROCESSOR = "TEST_APPENDING_READ_PROCESSOR";
     private static final String FIRST = "TEST_READER_PLUGIN_1";
     private static final String SECOND = "TEST_READER_PLUGIN_2";
     private static final String NO_STREAM = "TEST_READER_PLUGIN_NO_STREAM";
@@ -94,6 +100,16 @@ public class ReaderPluginLoaderTest extends ReaderPluginTestSupport {
         Workbook workbook = loadTestWorkbook();
         // Plugin should be executed with the stream content
         assertEquals("stream_processed", workbook.getAuxiliaryData().getData(EXISTING_STREAM, 0));
+    }
+
+    @Test
+    @DisplayName("The appending queue runs read processors after worksheet data is read and skips unsupported types")
+    void appendingReadProcessorTest() throws Exception {
+        initialize(AppendingReadProcessor.class, UnsupportedQueuedReader.class);
+
+        Workbook workbook = loadTestWorkbook();
+
+        assertEquals("Test", workbook.getAuxiliaryData().getData(APPENDING_PROCESSOR, 0));
     }
 
     private static Workbook loadTestWorkbook() throws IOException {
@@ -210,6 +226,79 @@ public class ReaderPluginLoaderTest extends ReaderPluginTestSupport {
         public void init(InputStream stream, Workbook workbook, Options options, InlineReaderHandler handler) {
             assertNotNull(stream);
             super.init(stream, workbook, options, handler);
+        }
+    }
+
+    @NanoXlsxQueuePlugin(pluginUuid = APPENDING_PROCESSOR, queueUuid = PluginUUID.READER_APPENDING_QUEUE)
+    public static class AppendingReadProcessor implements PluginReadProcessor {
+        private Workbook workbook;
+        private Options options;
+        private InlineReadProcessorHandler handler;
+
+        @Override
+        public Workbook getWorkbook() {
+            return workbook;
+        }
+
+        @Override
+        public void setWorkbook(Workbook workbook) {
+            this.workbook = workbook;
+        }
+
+        @Override
+        public Options getOptions() {
+            return options;
+        }
+
+        @Override
+        public void setOptions(Options options) {
+            this.options = options;
+        }
+
+        @Override
+        public InlineReadProcessorHandler getInlinePluginHandler() {
+            return handler;
+        }
+
+        @Override
+        public void setInlinePluginHandler(InlineReadProcessorHandler handler) {
+            this.handler = handler;
+        }
+
+        @Override
+        public void init(Workbook workbook, Options options, InlineReadProcessorHandler handler) {
+            setWorkbook(workbook);
+            setOptions(options);
+            setInlinePluginHandler(handler);
+        }
+
+        @Override
+        public void execute() {
+            assertInstanceOf(ReaderOptions.class, getOptions());
+            assertNotNull(getInlinePluginHandler());
+            Workbook target = getWorkbook();
+            var value = target.getWorksheet(0).getCells().get("A1").getValue();
+            target.getAuxiliaryData().setData(APPENDING_PROCESSOR, 0, value, true);
+        }
+    }
+
+    @NanoXlsxQueuePlugin(pluginUuid = "TEST_UNSUPPORTED_QUEUED_READER", queueUuid = PluginUUID.READER_APPENDING_QUEUE)
+    public static class UnsupportedQueuedReader implements PluginReader {
+        private Workbook workbook;
+
+        @Override
+        public Workbook getWorkbook() {
+            return workbook;
+        }
+
+        @Override
+        public void setWorkbook(Workbook workbook) {
+            this.workbook = workbook;
+        }
+
+        @Override
+        public void execute() {
+            throw new AssertionError("The appending queue should skip this reader type");
         }
     }
 

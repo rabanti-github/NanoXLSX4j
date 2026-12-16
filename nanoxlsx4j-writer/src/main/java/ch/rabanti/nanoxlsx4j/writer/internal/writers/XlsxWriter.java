@@ -432,7 +432,7 @@ public final class XlsxWriter implements BaseWriter {
         rootRelationships.add(new PackageRelationship(
             "rId" + ParserUtils.toString(rootPackageIndex++),
             relationshipType,
-            documentPath.getFullPath(),
+            "/" + part.path(),
             RelationshipInfo.TargetMode.INTERNAL));
         return part;
     }
@@ -447,7 +447,7 @@ public final class XlsxWriter implements BaseWriter {
         parentPart.relationships().add(new PackageRelationship(
             relationshipId,
             relationshipType,
-            documentPath.getFullPath(),
+            "/" + part.path(),
             RelationshipInfo.TargetMode.INTERNAL));
         return new PackagePartCreation(part, relationshipId);
     }
@@ -464,7 +464,7 @@ public final class XlsxWriter implements BaseWriter {
         return part;
     }
 
-    void registerPackagePart(
+    private void registerPackagePart(
             PackagePartType type,
             int orderNumber,
             String fileNameInPackage,
@@ -475,7 +475,7 @@ public final class XlsxWriter implements BaseWriter {
             type, orderNumber, fileNameInPackage, pathInPackage, contentType, relationshipType));
     }
 
-    void registerPackagePart(
+    private void registerPackagePart(
             PackagePartType type,
             int orderNumber,
             DocumentPath documentPath,
@@ -804,9 +804,6 @@ public final class XlsxWriter implements BaseWriter {
     }
 
     private static String normalizePartPath(String path) throws IOException {
-        if (isBlank(path)) {
-            throw new IOException("Package part path must not be blank");
-        }
         String normalized = path.replace('\\', '/');
         while (normalized.startsWith("/")) {
             normalized = normalized.substring(1);

@@ -39,6 +39,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.parallel.Isolated;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import ch.rabanti.nanoxlsx4j.Address;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipCatalog;
@@ -72,6 +73,28 @@ class DiscoveryReaderTest {
         Method reset = PluginLoader.class.getDeclaredMethod("resetForTesting");
         reset.setAccessible(true);
         reset.invoke(null);
+    }
+
+    @Test
+    @DisplayName("getWorkbook returns the workbook assigned through setWorkbook")
+    void workbookGetSetTest() {
+        DiscoveryReader reader = new DiscoveryReader();
+        Workbook workbook = new Workbook("sheet1");
+
+        reader.setWorkbook(workbook);
+
+        assertSame(workbook, reader.getWorkbook());
+    }
+
+    @Test
+    @DisplayName("getOptions returns the options assigned through setOptions")
+    void optionsGetSetTest() {
+        DiscoveryReader reader = new DiscoveryReader();
+        ReaderOptions options = new ReaderOptions();
+
+        reader.setOptions(options);
+
+        assertSame(options, reader.getOptions());
     }
 
     @Test
@@ -395,26 +418,66 @@ class DiscoveryReaderTest {
     }
 
     @ParameterizedTest
-    @DisplayName("Invalid URI escapes in relationship-part paths follow strict or tolerant validation")
+    @DisplayName("Discovery rejects valid URI paths with an invalid OPC relationship-part layout")
+    @ValueSource(strings = {
+            "xl//_rels/workbook.xml.rels",
+            "xl/./_rels/workbook.xml.rels",
+            "xl/../_rels/workbook.xml.rels",
+            "_rels/workbook.xml.rels",
+            "xl/_rels/nested/workbook.xml.rels",
+            "xl/_rels/workbook.xml.RELS"
+    })
+    void invalidRelationshipPartLayoutTest(String relationshipPartPath) throws IOException {
+        String relationships = relationshipsXml(relationshipXml("rId1", REFERENCE_TYPE, "part.xml"));
+        String reason = "The ZIP entry path is not a valid OPC relationship-part path.";
+        try (ZipFile archive = createArchive(Map.of(relationshipPartPath, relationships))) {
+            Workbook workbook = new Workbook("Sheet1");
+            DiscoveryReader reader = new DiscoveryReader();
+            reader.init(archive, workbook, readerOptions(false));
+            reader.execute();
+
+            RelationshipCatalog catalog = getCatalog(workbook);
+            assertTrue(catalog.getRelationships().isEmpty());
+            assertEquals(1, catalog.getOnlyIssues().size());
+            assertEquals(relationshipPartPath, catalog.getOnlyIssues().getFirst().relationshipPartPath());
+            assertEquals(reason, catalog.getOnlyIssues().getFirst().reason());
+
+            DiscoveryReader strictReader = new DiscoveryReader();
+            strictReader.init(archive, new Workbook("Sheet1"), readerOptions(true));
+            UncheckedIOException exception = assertThrows(UncheckedIOException.class, strictReader::execute);
+            assertTrue(exception.getMessage().contains(relationshipPartPath));
+            assertTrue(exception.getMessage().endsWith(reason));
+        }
+    }
+
+    @ParameterizedTest
+    @DisplayName("Invalid relationship-part URIs follow strict or tolerant validation")
     @CsvSource(
             {
-                    "false",
-                    "true"}
+                    "_rels/bad#.rels, false",
+                    "_rels/bad#.rels, true",
+                    "xl/_rels/bad\\name.rels, false",
+                    "xl/_rels/bad\\name.rels, true",
+                    "/xl/_rels/workbook.xml.rels, false",
+                    "/xl/_rels/workbook.xml.rels, true"}
     )
-    void invalidRelationshipPartUriEscapeTest(boolean isStrict) throws IOException {
+    void invalidRelationshipPartUriTest(String relationshipPartPath, boolean isStrict) throws IOException {
         String relationships = relationshipsXml(relationshipXml("rId1", REFERENCE_TYPE, "part.xml"));
-        try (ZipFile archive = createArchive(Map.of("_rels/bad#.rels", relationships))) {
+        try (ZipFile archive = createArchive(Map.of(relationshipPartPath, relationships))) {
             Workbook workbook = new Workbook("Sheet1");
             DiscoveryReader reader = new DiscoveryReader();
             reader.init(archive, workbook, readerOptions(isStrict));
 
             if (isStrict) {
                 UncheckedIOException exception = assertThrows(UncheckedIOException.class, reader::execute);
+                assertTrue(exception.getMessage().contains(relationshipPartPath));
                 assertTrue(exception.getMessage().contains("relationship-part path:"));
             } else {
                 reader.execute();
                 RelationshipCatalog catalog = getCatalog(workbook);
+                assertTrue(catalog.getRelationships().isEmpty());
                 assertEquals(1, catalog.getOnlyIssues().size());
+                assertEquals(relationshipPartPath, catalog.getOnlyIssues().getFirst().relationshipPartPath());
                 assertTrue(catalog.getOnlyIssues().getFirst().reason().contains("relationship-part path:"));
             }
         }
@@ -804,6 +867,7 @@ class DiscoveryReaderTest {
                     "<Relationship Id=\"rIdInvalid\" Type=\"http://example.test/type\" /> | Target attribute",
                     "<Relationship Id=\"invalid:id\" Type=\"http://example.test/type\" Target=\"part.xml\"/> | NCName",
                     "<Relationship Id=\"rIdInvalid\" Type=\"relative-type\" Target=\"part.xml\"/> | absolute URI",
+                    "<Relationship Id=\"rIdInvalid\" Type=\"http://[\" Target=\"part.xml\"/> | absolute URI",
                     "<Relationship Id=\"rIdInvalid\" Type=\"http://example.test/type\" Target=\"http://[\""
                             + " TargetMode=\"External\"/> | valid URI",
                     "<Relationship Id=\"rIdInvalid\" Type=\"http://example.test/type\" Target=\"part.xml\""
@@ -811,7 +875,10 @@ class DiscoveryReaderTest {
                     "<Relationship Id=\"rIdInvalid\" Type=\"http://example.test/type\""
                             + " Target=\"https://example.test/part.xml\"/> | absolute URI",
                     "<Relationship Id=\"rIdInvalid\" Type=\"http://example.test/type\""
-                            + " Target=\"//example.test/part.xml\"/> | network-path"
+                            + " Target=\"//example.test/part.xml\"/> | network-path",
+                    "<Relationship Id=\"rIdInvalid\" Type=\"http://example.test/type\" Target=\"/..\"/> | valid URI",
+                    "<Relationship Id=\"rIdInvalid\" Type=\"http://example.test/type\""
+                            + " Target=\"../outside.xml\"/> | valid URI"
             }
     )
     private @interface InvalidRelationshipCases {

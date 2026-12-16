@@ -154,6 +154,7 @@ class SharedStringsReader implements SharedStringReader {
                 }
             }
         }
+        throw new XMLStreamException("Unexpected end of XML while reading a shared string item", reader.getLocation());
     }
 
     private void readPhoneticElement(XMLStreamReader reader) throws XMLStreamException {

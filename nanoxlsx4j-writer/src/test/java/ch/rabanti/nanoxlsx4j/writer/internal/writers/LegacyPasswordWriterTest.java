@@ -1,60 +1,80 @@
 package ch.rabanti.nanoxlsx4j.writer.internal.writers;
 
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import ch.rabanti.nanoxlsx4j.LegacyPassword;
 import ch.rabanti.nanoxlsx4j.enums.PasswordType;
 
-class LegacyPasswordWriterTest {
+public class LegacyPasswordWriterTest {
 
     @ParameterizedTest
-    @DisplayName("Test of the failing attempt of accessing copyFrom of LegacyPasswordWriter (for code coverage)")
+    @DisplayName("test of the getter getPasswordType and the getter and setter of passwordHash")
     @CsvSource(
             {
-                    "WORKBOOK_PROTECTION",
-                    "WORKSHEET_PROTECTION"}
+                    "WORKBOOK_PROTECTION, AF04C",
+                    "WORKSHEET_PROTECTION, D400A",
+                    "WORKBOOK_PROTECTION, ",
+                    "WORKSHEET_PROTECTION, "
+            }
     )
-    void failingLegacyPasswordWriterCopyFromTest(PasswordType type) {
-        LegacyPasswordWriter writer = new LegacyPasswordWriter(type, "1337");
-        LegacyPasswordWriter writer2 = new LegacyPasswordWriter(type, "1337");
-        assertThrows(UnsupportedOperationException.class, () -> writer.copyFrom(writer2));
+    void workbookGetSetTest(PasswordType type, String hash) {
+        LegacyPasswordWriter writer = new LegacyPasswordWriter(type, hash);
+
+        assertSame(type, writer.getType());
+        assertSame(hash, writer.getPasswordHash());
+
+        writer.setPasswordHash("44AD9");
+
+        assertSame("44AD9", writer.getPasswordHash());
     }
 
-    @ParameterizedTest
-    @DisplayName("Test of the failing attempt of accessing setPassword of LegacyPasswordWriter (for code coverage)")
-    @CsvSource(
-            {
-                    "WORKBOOK_PROTECTION",
-                    "WORKSHEET_PROTECTION"}
-    )
-    void failingLegacyPasswordWriterSetPasswordTest(PasswordType type) {
-        LegacyPasswordWriter writer = new LegacyPasswordWriter(type, "1337");
-        assertThrows(UnsupportedOperationException.class, () -> writer.setPassword("test"));
+    @Test
+    @DisplayName("Test of the expected exception of the 'getPassword' method")
+    void getPasswordThrowsTest() {
+        LegacyPasswordWriter writer = new LegacyPasswordWriter();
+        assertThrows(
+                UnsupportedOperationException.class, () -> {
+                    String s = writer.getPassword();
+                }
+        );
     }
 
-    @ParameterizedTest
-    @DisplayName("Test of the failing attempt of accessing unsetPassword of LegacyPasswordWriter (for code coverage)")
-    @CsvSource(
-            {
-                    "WORKBOOK_PROTECTION",
-                    "WORKSHEET_PROTECTION"}
-    )
-    void failingLegacyPasswordWriterUnsetPasswordTest(PasswordType type) {
-        LegacyPasswordWriter writer = new LegacyPasswordWriter(type, "1337");
-        assertThrows(UnsupportedOperationException.class, writer::unsetPassword);
+    @Test
+    @DisplayName("Test of the expected exception of the 'setPassword' method")
+    void setPasswordThrowsTest() {
+        LegacyPasswordWriter writer = new LegacyPasswordWriter();
+        assertThrows(
+                UnsupportedOperationException.class, () -> {
+                    writer.setPassword("test");
+                }
+        );
     }
 
-    @ParameterizedTest
-    @DisplayName("Test of the failing attempt of accessing getPassword of LegacyPasswordWriter (for code coverage)")
-    @CsvSource(
-            {
-                    "WORKBOOK_PROTECTION",
-                    "WORKSHEET_PROTECTION"}
-    )
-    void failingLegacyPasswordWriterGetPasswordTest(PasswordType type) {
-        LegacyPasswordWriter writer = new LegacyPasswordWriter(type, "1337");
-        assertThrows(UnsupportedOperationException.class, writer::getPassword);
+    @Test
+    @DisplayName("Test of the expected exception of the 'unsetPassword' method")
+    void unsetPasswordThrowsTest() {
+        LegacyPasswordWriter writer = new LegacyPasswordWriter();
+        assertThrows(
+                UnsupportedOperationException.class, writer::unsetPassword
+        );
     }
+
+    @Test
+    @DisplayName("Test of the expected exception of the 'copyFrom' method")
+    void copyFromThrowsTest() {
+        LegacyPasswordWriter writer = new LegacyPasswordWriter();
+        LegacyPassword password = new LegacyPassword(LegacyPassword.PasswordType.WORKBOOK_PROTECTION);
+        assertThrows(
+                UnsupportedOperationException.class, () -> {
+                    writer.copyFrom(password);
+                }
+        );
+    }
+
 }
+

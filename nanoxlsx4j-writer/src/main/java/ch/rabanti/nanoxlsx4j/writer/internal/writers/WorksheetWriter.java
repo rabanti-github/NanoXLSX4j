@@ -618,9 +618,6 @@ class WorksheetWriter
     }
 
     private static Cell.CellType resolveCachedValueType(Object cachedValue) {
-        if (cachedValue == null) {
-            return Cell.CellType.DEFAULT;
-        }
         if (cachedValue instanceof Boolean) {
             return Cell.CellType.BOOL;
         }

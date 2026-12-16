@@ -3,7 +3,10 @@ package ch.rabanti.nanoxlsx4j.writer.internal.writers;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.function.BiConsumer;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,6 +16,7 @@ import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.Worksheet;
 import ch.rabanti.nanoxlsx4j.exceptions.NotSupportedContentException;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.WriteContext;
 
 class CompatibilityProcessorTest {
     @Test
@@ -118,6 +122,28 @@ class CompatibilityProcessorTest {
         processor.execute();
 
         assertFalse(workbook.getFeatures().containsExternalLink());
+    }
+
+    @Test
+    @DisplayName("getWriteContext returns the context assigned through setWriteContext")
+    void writeContextGetSetTest() {
+        CompatibilityProcessor processor = new CompatibilityProcessor();
+        WriteContext context = new XlsxWriter(new Workbook("sheet1"));
+
+        processor.setWriteContext(context);
+
+        assertSame(context, processor.getWriteContext());
+    }
+
+    @Test
+    @DisplayName("getInlinePluginHandler returns the handler assigned through setInlinePluginHandler")
+    void inlinePluginHandlerGetSetTest() {
+        CompatibilityProcessor processor = new CompatibilityProcessor();
+        BiConsumer<WriteContext, String> handler = WriterPluginHandler::handleInlineQueueProcessorPlugins;
+
+        processor.setInlinePluginHandler(handler);
+
+        assertSame(handler, processor.getInlinePluginHandler());
     }
 
     private static CompatibilityProcessor createProcessor(Workbook workbook) {

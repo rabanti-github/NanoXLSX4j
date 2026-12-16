@@ -42,13 +42,8 @@ final class ReaderPluginHandler {
             return;
         }
 
-        InputStream working = stream;
-        ByteArrayInputStream owned = null;
         try {
-            if (!stream.markSupported()) {
-                owned = new ByteArrayInputStream(stream.readAllBytes());
-                working = owned;
-            }
+            InputStream working = stream.markSupported() ? stream : new ByteArrayInputStream(stream.readAllBytes());
             for (PluginLoader.QueuePlugin<PluginInlineReader> queuePlugin : queuePlugins) {
                 working.reset();
                 PluginInlineReader queueReader = queuePlugin.plugin();
@@ -57,14 +52,6 @@ final class ReaderPluginHandler {
             }
         } catch (IOException exception) {
             throw new UncheckedIOException("The reader plug-in stream could not be rewound.", exception);
-        } finally {
-            if (owned != null) {
-                try {
-                    owned.close();
-                } catch (IOException ignored) {
-                    // ByteArrayInputStream.close() does not throw in practice.
-                }
-            }
         }
     }
 

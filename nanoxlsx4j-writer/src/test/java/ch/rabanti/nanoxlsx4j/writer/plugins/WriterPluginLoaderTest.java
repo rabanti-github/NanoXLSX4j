@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.StringReader;
+import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -322,6 +323,120 @@ public class WriterPluginLoaderTest extends WriterPluginTestSupport {
                 exception.getMessage().contains(PrependingIndexedWriter.class.getSimpleName()),
                 exception::getMessage
         );
+    }
+
+    @Test
+    @DisplayName("A package registry cannot replace a built-in part by reusing its path")
+    void duplicatePackagePartPathTest() throws Exception {
+        initialize(DuplicatePathRegistry.class);
+
+        IOException exception = assertThrows(IOException.class, () -> saveWorkbook(new Workbook()));
+
+        assertTrue(exception.getMessage().contains("Duplicate package part path 'xl/styles.xml'"), exception::getMessage);
+    }
+
+    @Test
+    @DisplayName("Package preparation rejects a duplicate key returned after registry validation")
+    void changingPackagePartKeyTest() throws Exception {
+        initialize(ChangingKeyRegistry.class);
+
+        IOException exception = assertThrows(IOException.class, () -> saveWorkbook(new Workbook()));
+
+        assertEquals("Duplicate package part index 'first'", exception.getCause().getMessage());
+    }
+
+    @ParameterizedTest
+    @DisplayName("Package paths must have a filename and contain valid path segments")
+    @CsvSource({
+            "/, /",
+            "xl/, part.xml/",
+            "xl//custom/, part.xml",
+            "xl/./, part.xml",
+            "xl/../, part.xml"
+    })
+    void invalidPackagePartPathTest(String path, String filename) throws Exception {
+        Workbook workbook = new Workbook();
+        workbook.getAuxiliaryData().setData(PathRegistry.PLUGIN_ID, 0, path, true);
+        workbook.getAuxiliaryData().setData(PathRegistry.PLUGIN_ID, 1, filename, true);
+        initialize(PathRegistry.class);
+
+        IOException exception = assertThrows(IOException.class, () -> saveWorkbook(workbook));
+
+        assertTrue(exception.getMessage().contains("Invalid package part path"), exception::getMessage);
+    }
+
+    @Test
+    @DisplayName("Relationships for a package part at the ZIP root are written under _rels")
+    void rootLevelPackagePartRelationshipsTest() throws Exception {
+        initialize(RootLevelRelationshipRegistry.class, RootWriter.class);
+
+        var entries = readZipEntries(saveWorkbook(new Workbook()));
+
+        assertZipEntry(entries, "rootTest.xml", "root-package-0");
+        assertZipEntry(entries, "_rels/.rels", "Target=\"/rootTest.xml\"");
+        Document relationships = readZipXml(entries, "_rels/rootTest.xml.rels");
+        Element relationship = findRelationship(relationships, EXTERNAL_RELATIONSHIP_ID);
+        assertEquals(EXTERNAL_RELATIONSHIP_TARGET, relationship.getAttribute("Target"));
+    }
+
+    @NanoXlsxQueuePlugin(pluginUuid = "TEST_DUPLICATE_PATH_REGISTRY", queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    public static class DuplicatePathRegistry extends PackageRegistryBase {
+        public DuplicatePathRegistry() {
+            addDefinition(POST_WORKSHEET + 5000, "xl/", "styles.xml", "duplicate-path");
+        }
+    }
+
+    @NanoXlsxQueuePlugin(pluginUuid = "TEST_CHANGING_KEY_REGISTRY", queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    public static class ChangingKeyRegistry extends PackageRegistryBase {
+        private final List<String> keys = new AbstractList<>() {
+            private boolean secondKeyRead;
+
+            @Override
+            public String get(int index) {
+                if (index == 0 || secondKeyRead) {
+                    return "first";
+                }
+                secondKeyRead = true;
+                return "second";
+            }
+
+            @Override
+            public int size() {
+                return 2;
+            }
+        };
+
+        public ChangingKeyRegistry() {
+            addDefinition(POST_WORKSHEET + 1, "xl/custom/", "first.xml", "first");
+            addDefinition(POST_WORKSHEET + 2, "xl/custom/", "second.xml", "second");
+        }
+
+        @Override
+        public List<String> getUniquePackagePartIndices() {
+            return keys;
+        }
+    }
+
+    @NanoXlsxQueuePlugin(pluginUuid = PathRegistry.PLUGIN_ID, queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    public static class PathRegistry extends PackageRegistryBase {
+        private static final String PLUGIN_ID = "TEST_INVALID_PACKAGE_PATH_REGISTRY";
+
+        @Override
+        public void execute() {
+            var data = getWorkbook().getAuxiliaryData();
+            addDefinition(POST_WORKSHEET + 1, data.getData(PLUGIN_ID, 0, String.class),
+                    data.getData(PLUGIN_ID, 1, String.class), "path-test");
+        }
+    }
+
+    @NanoXlsxQueuePlugin(pluginUuid = "TEST_ROOT_LEVEL_RELATIONSHIP_REGISTRY",
+            queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    public static class RootLevelRelationshipRegistry extends PackageRegistryBase {
+        public RootLevelRelationshipRegistry() {
+            addDefinition(99, "/", "rootTest.xml", ROOT_KEY, true, List.of(
+                    new Relationship(EXTERNAL_RELATIONSHIP_ID, EXTERNAL_RELATIONSHIP_TYPE,
+                            EXTERNAL_RELATIONSHIP_TARGET, TargetMode.EXTERNAL)));
+        }
     }
 
     private static Document readZipXml(Map<String, String> entries, String path) throws Exception {
