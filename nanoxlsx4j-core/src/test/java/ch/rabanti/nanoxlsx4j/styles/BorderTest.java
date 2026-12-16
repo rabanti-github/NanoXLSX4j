@@ -16,7 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -25,6 +24,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 class BorderTest {
 
@@ -49,7 +49,11 @@ class BorderTest {
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the BottomColor property")
     @NullSource // Adds null as test value
-    @ValueSource(strings = {"", "FFAA3300"})
+    @ValueSource(
+            strings = {
+                    "",
+                    "FFAA3300"}
+    )
     void bottomColorTest(String value) {
         Border border = new Border();
         assertTrue(border.getBottomColor().isEmpty());
@@ -59,7 +63,12 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing set function of the BottomColor property with invalid values")
-    @ValueSource(strings = {"77BB00", "0002200000", "XXXXXXXX"})
+    @ValueSource(
+            strings = {
+                    "77BB00",
+                    "0002200000",
+                    "XXXXXXXX"}
+    )
     void bottomColorFailTest(String value) {
         Border border = new Border();
         StyleException exception = assertThrows(StyleException.class, () -> border.setBottomColor(value));
@@ -68,7 +77,8 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the BottomStyle property")
-    @EnumSource(Border.StyleValue.class) // Adds all enum values
+    @EnumSource(Border.StyleValue.class)
+        // Adds all enum values
     void bottomStyleTest(Border.StyleValue value) {
         Border border = new Border();
         assertEquals(Border.DEFAULT_BORDER_STYLE, border.getBottomStyle()); // none is default
@@ -79,7 +89,11 @@ class BorderTest {
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the DiagonalColor property")
     @NullSource // Adds null as test value
-    @ValueSource(strings = {"", "FFAA3300"})
+    @ValueSource(
+            strings = {
+                    "",
+                    "FFAA3300"}
+    )
     void diagonalColorTest(String value) {
         Border border = new Border();
         assertTrue(border.getDiagonalColor().isEmpty());
@@ -89,7 +103,12 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing set function of the DiagonalColor property with invalid values")
-    @ValueSource(strings = {"77BB00", "0002200000", "XXXXXXXX"})
+    @ValueSource(
+            strings = {
+                    "77BB00",
+                    "0002200000",
+                    "XXXXXXXX"}
+    )
     void diagonalColorFailTest(String value) {
         Border border = new Border();
         StyleException exception = assertThrows(StyleException.class, () -> border.setDiagonalColor(value));
@@ -98,7 +117,8 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the DiagonalStyle property")
-    @EnumSource(Border.StyleValue.class) // Adds all enum values
+    @EnumSource(Border.StyleValue.class)
+        // Adds all enum values
     void diagonalStyleTest(Border.StyleValue value) {
         Border border = new Border();
         assertEquals(Border.DEFAULT_BORDER_STYLE, border.getDiagonalStyle()); // none is default
@@ -109,7 +129,11 @@ class BorderTest {
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the LeftColor property")
     @NullSource // Adds null as test value
-    @ValueSource(strings = {"", "FFAA3300"})
+    @ValueSource(
+            strings = {
+                    "",
+                    "FFAA3300"}
+    )
     void leftColorTest(String value) {
         Border border = new Border();
         assertTrue(border.getLeftColor().isEmpty());
@@ -119,7 +143,12 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing set function of the LeftColor property with invalid values")
-    @ValueSource(strings = {"77BB00", "0002200000", "XXXXXXXX"})
+    @ValueSource(
+            strings = {
+                    "77BB00",
+                    "0002200000",
+                    "XXXXXXXX"}
+    )
     void leftColorFailTest(String value) {
         Border border = new Border();
         StyleException exception = assertThrows(StyleException.class, () -> border.setLeftColor(value));
@@ -128,7 +157,8 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the LeftColor property")
-    @EnumSource(Border.StyleValue.class) // Adds all enum values
+    @EnumSource(Border.StyleValue.class)
+        // Adds all enum values
     void leftStyleTest(Border.StyleValue value) {
         Border border = new Border();
         assertEquals(Border.DEFAULT_BORDER_STYLE, border.getLeftStyle()); // none is default
@@ -139,7 +169,11 @@ class BorderTest {
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the RightColor property")
     @NullSource // Adds null as test value
-    @ValueSource(strings = {"", "FFAA3300"})
+    @ValueSource(
+            strings = {
+                    "",
+                    "FFAA3300"}
+    )
     void rightColorTest(String value) {
         Border border = new Border();
         assertTrue(border.getRightColor().isEmpty());
@@ -149,7 +183,12 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing set function of the RightColor property with invalid values")
-    @ValueSource(strings = {"77BB00", "0002200000", "XXXXXXXX"})
+    @ValueSource(
+            strings = {
+                    "77BB00",
+                    "0002200000",
+                    "XXXXXXXX"}
+    )
     void rightColorFailTest(String value) {
         Border border = new Border();
         StyleException exception = assertThrows(StyleException.class, () -> border.setRightColor(value));
@@ -169,7 +208,11 @@ class BorderTest {
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the TopColor property")
     @NullSource // Adds null as test value
-    @ValueSource(strings = {"", "FFAA3300"})
+    @ValueSource(
+            strings = {
+                    "",
+                    "FFAA3300"}
+    )
     void topColorTest(String value) {
         Border border = new Border();
         assertTrue(border.getTopColor().isEmpty());
@@ -179,7 +222,12 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing set function of the TopColor property with invalid values")
-    @ValueSource(strings = {"77BB00", "0002200000", "XXXXXXXX"})
+    @ValueSource(
+            strings = {
+                    "77BB00",
+                    "0002200000",
+                    "XXXXXXXX"}
+    )
     void topColorFailTest(String value) {
         Border border = new Border();
         StyleException exception = assertThrows(StyleException.class, () -> border.setTopColor(value));
@@ -188,7 +236,8 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the TopStyle property")
-    @EnumSource(Border.StyleValue.class) // Adds all enum values
+    @EnumSource(Border.StyleValue.class)
+        // Adds all enum values
     void topStyleTest(Border.StyleValue value) {
         Border border = new Border();
         assertEquals(Border.DEFAULT_BORDER_STYLE, border.getTopStyle()); // none is default
@@ -216,7 +265,6 @@ class BorderTest {
         Border style2 = (Border) exampleStyle.copy();
         assertEquals(style2, style2);
     }
-
 
     @Test
     @DisplayName("Test of the Equals method (inequality of BottomColor)")
@@ -316,14 +364,16 @@ class BorderTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method (inequality on null or different objects)")
-    @MethodSource("differentObjects") // see helper method differentObjects()
+    @MethodSource("differentObjects")
+        // see helper method differentObjects()
     void equalsTest3(Object obj) {
         assertFalse(exampleStyle.equals(obj));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method when the origin object is null or not of the same type")
-    @MethodSource("differentOriginObjects") // see helper method differentOriginObjects()
+    @MethodSource("differentOriginObjects")
+        // see helper method differentOriginObjects()
     void equalsTest5(Object origin) {
         Border copy = (Border) exampleStyle.copy();
         assertFalse(copy.equals(origin));

@@ -146,7 +146,7 @@ public class Theme {
      *
      * @return Theme with default values according to the default theme of Office 2019 (may be deviating)
      */
-     public static Theme getDefaultTheme() {
+    public static Theme getDefaultTheme() {
         Theme theme = new Theme("default", true);
         ColorScheme colors = getDefaultColorScheme();
         theme.setColors(colors);

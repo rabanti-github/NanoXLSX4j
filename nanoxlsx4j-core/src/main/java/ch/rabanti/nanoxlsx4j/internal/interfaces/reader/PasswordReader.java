@@ -8,12 +8,12 @@
 
 package ch.rabanti.nanoxlsx4j.internal.interfaces.reader;
 
+import org.w3c.dom.Element;
 import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.enums.PasswordType;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.Password;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 import ch.rabanti.nanoxlsx4j.registry.PluginProvider;
-import org.w3c.dom.Element;
 
 /**
  * Interface, used by password readers
@@ -24,7 +24,7 @@ public interface PasswordReader extends Password, PluginProvider {
     /**
      * Method to initialize the password reader
      *
-     * @param type Target type of the password writer
+     * @param type          Target type of the password writer
      * @param readerOptions Reader options
      */
     void init(PasswordType type, ReaderOptions readerOptions);

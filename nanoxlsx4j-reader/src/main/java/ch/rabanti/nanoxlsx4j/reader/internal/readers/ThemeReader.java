@@ -34,7 +34,7 @@ import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils;
 class ThemeReader implements DocumentReader {
 
     private static final String DOCUMENT_TYPE =
-        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme";
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme";
 
     private InputStream stream;
     private Workbook workbook;
@@ -85,7 +85,8 @@ class ThemeReader implements DocumentReader {
             InputStream stream,
             Workbook workbook,
             Options readerOptions,
-            InlineReaderHandler inlinePluginHandler) {
+            InlineReaderHandler inlinePluginHandler
+    ) {
         this.stream = stream;
         this.workbook = workbook;
         this.options = readerOptions;
@@ -117,8 +118,9 @@ class ThemeReader implements DocumentReader {
             }
         } catch (Exception exception) {
             throw new UncheckedIOException(
-                "The XML entry could not be read from the input stream. Please see the cause.",
-                new IOException(exception));
+                    "The XML entry could not be read from the input stream. Please see the cause.",
+                    new IOException(exception)
+            );
         }
     }
 

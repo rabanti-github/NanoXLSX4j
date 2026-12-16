@@ -223,6 +223,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether the font is bold.
+     *
      * @return True if bold
      */
     public boolean isBold() {
@@ -231,6 +232,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets whether the font is bold.
+     *
      * @param bold Whether the font is bold
      */
     public void setBold(boolean bold) {
@@ -239,6 +241,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether the font is italic.
+     *
      * @return True if italic
      */
     public boolean isItalic() {
@@ -247,6 +250,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets whether the font is italic.
+     *
      * @param italic Whether the font is italic
      */
     public void setItalic(boolean italic) {
@@ -255,6 +259,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether the font is struck through.
+     *
      * @return True if struck through
      */
     public boolean isStrike() {
@@ -263,6 +268,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets whether the font is struck through.
+     *
      * @param strike Whether the font is struck through
      */
     public void setStrike(boolean strike) {
@@ -271,6 +277,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the underline style.
+     *
      * @return Underline style
      */
     public UnderlineValue getUnderline() {
@@ -279,6 +286,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the underline style.
+     *
      * @param underline Underline style
      */
     public void setUnderline(UnderlineValue underline) {
@@ -287,6 +295,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether the font has an outline.
+     *
      * @return True if outlined
      */
     public boolean isOutline() {
@@ -295,6 +304,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets whether the font has an outline.
+     *
      * @param outline Whether the font has an outline
      */
     public void setOutline(boolean outline) {
@@ -303,6 +313,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether the font has a shadow.
+     *
      * @return True if shadowed
      */
     public boolean isShadow() {
@@ -311,6 +322,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets whether the font has a shadow.
+     *
      * @param shadow Whether the font has a shadow
      */
     public void setShadow(boolean shadow) {
@@ -319,6 +331,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether the font is condensed.
+     *
      * @return True if condensed
      */
     public boolean isCondense() {
@@ -327,6 +340,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets whether the font is condensed.
+     *
      * @param condense Whether the font is condensed
      */
     public void setCondense(boolean condense) {
@@ -335,6 +349,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether the font is extended.
+     *
      * @return True if extended
      */
     public boolean isExtend() {
@@ -343,6 +358,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets whether the font is extended.
+     *
      * @param extend Whether the font is extended
      */
     public void setExtend(boolean extend) {
@@ -351,6 +367,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the font charset.
+     *
      * @return Font charset
      */
     public CharsetValue getCharset() {
@@ -359,6 +376,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the font charset.
+     *
      * @param charset Font charset
      */
     public void setCharset(CharsetValue charset) {
@@ -367,6 +385,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the compound font color.
+     *
      * @return Font color
      */
     public Color getColorValue() {
@@ -375,6 +394,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the compound font color.
+     *
      * @param colorValue Font color
      */
     public void setColorValue(Color colorValue) {
@@ -383,6 +403,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the font color from an RGB or ARGB value.
+     *
      * @param colorValue RGB or ARGB value
      */
     public void setColorValue(String colorValue) {
@@ -391,6 +412,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the font color from an index from 0 through 65.
+     *
      * @param colorIndex Color index
      */
     public void setColorValue(int colorIndex) {
@@ -399,6 +421,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the font color from an indexed-color enum value.
+     *
      * @param colorIndex Indexed color
      */
     public void setColorValue(IndexedColor.Value colorIndex) {
@@ -407,6 +430,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the font family.
+     *
      * @return Font family
      */
     public FontFamilyValue getFamily() {
@@ -415,6 +439,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the font family.
+     *
      * @param family Font family
      */
     public void setFamily(FontFamilyValue family) {
@@ -423,6 +448,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets whether this instance equals a default font.
+     *
      * @return True if this is a default font
      */
     public boolean isDefaultFont() {
@@ -431,6 +457,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the font name.
+     *
      * @return Font name
      */
     public String getName() {
@@ -450,6 +477,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the font scheme.
+     *
      * @return Font scheme
      */
     public SchemeValue getScheme() {
@@ -458,6 +486,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the font scheme.
+     *
      * @param scheme Font scheme
      */
     public void setScheme(SchemeValue scheme) {
@@ -466,6 +495,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the font size.
+     *
      * @return Font size
      */
     public float getSize() {
@@ -489,6 +519,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Gets the vertical text alignment.
+     *
      * @return Vertical text alignment
      */
     public VerticalTextAlignValue getVerticalAlign() {
@@ -497,6 +528,7 @@ public class Font extends AbstractStyle {
 
     /**
      * Sets the vertical text alignment.
+     *
      * @param verticalAlign Vertical text alignment
      */
     public void setVerticalAlign(VerticalTextAlignValue verticalAlign) {
@@ -568,8 +600,10 @@ public class Font extends AbstractStyle {
 
     @Override
     public int hashCode() {
-        return Objects.hash(size, bold, charset, colorValue, family, italic, name, scheme, strike, underline, outline,
-                shadow, condense, extend, verticalAlign);
+        return Objects.hash(
+                size, bold, charset, colorValue, family, italic, name, scheme, strike, underline, outline,
+                shadow, condense, extend, verticalAlign
+        );
     }
 
     @Override

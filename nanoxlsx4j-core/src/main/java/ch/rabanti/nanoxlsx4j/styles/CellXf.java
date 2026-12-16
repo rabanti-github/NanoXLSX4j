@@ -331,8 +331,10 @@ public class CellXf extends AbstractStyle {
 
     @Override
     public int hashCode() {
-        return Objects.hash(forceApplyAlignment, hidden, horizontalAlign, locked, alignment, textDirection,
-                textRotation, verticalAlign, indent);
+        return Objects.hash(
+                forceApplyAlignment, hidden, horizontalAlign, locked, alignment, textDirection,
+                textRotation, verticalAlign, indent
+        );
     }
 
     @Override

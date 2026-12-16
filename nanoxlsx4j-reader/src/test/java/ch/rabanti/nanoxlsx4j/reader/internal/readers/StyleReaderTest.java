@@ -16,12 +16,12 @@ import java.util.List;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 
-import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import ch.rabanti.nanoxlsx4j.Workbook;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 import ch.rabanti.nanoxlsx4j.reader.internal.structures.StyleReaderContainer;
 import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
@@ -294,8 +294,10 @@ class StyleReaderTest {
     void truncatedStyleFontsTest() {
         StyleReader reader = new StyleReader();
         Workbook workbook = new Workbook("sheet1");
-        var xml = ReaderXmlFixtures.truncatedXml("styleSheet", ReaderXmlFixtures.SPREADSHEET_NAMESPACE,
-                "<fonts count=\"1\"><font><name val=\"Calibri\"/>");
+        var xml = ReaderXmlFixtures.truncatedXml(
+                "styleSheet", ReaderXmlFixtures.SPREADSHEET_NAMESPACE,
+                "<fonts count=\"1\"><font><name val=\"Calibri\"/>"
+        );
         reader.init(xml, workbook, new ReaderOptions(), null);
 
         UncheckedIOException failure = assertThrows(UncheckedIOException.class, reader::execute);

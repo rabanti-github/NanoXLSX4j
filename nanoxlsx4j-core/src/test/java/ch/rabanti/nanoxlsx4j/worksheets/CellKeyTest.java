@@ -8,16 +8,16 @@
 
 package ch.rabanti.nanoxlsx4j.worksheets;
 
-import ch.rabanti.nanoxlsx4j.internal.CellKey;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import ch.rabanti.nanoxlsx4j.internal.CellKey;
 
 public class CellKeyTest {
 
@@ -100,12 +100,14 @@ public class CellKeyTest {
 
     @ParameterizedTest
     @DisplayName("GetHashCode: no collision at boundary coordinates")
-    @CsvSource({
-        "0, 0",
-        "16383, 0",
-        "0, 1048575",
-        "16383, 1048575"
-    })
+    @CsvSource(
+            {
+                    "0, 0",
+                    "16383, 0",
+                    "0, 1048575",
+                    "16383, 1048575"
+            }
+    )
     public void getHashCodeBoundaryCoordinatesStable(int col, int row) {
         CellKey key = new CellKey(col, row);
         // calling twice must return the same value (deterministic)
@@ -134,15 +136,17 @@ public class CellKeyTest {
 
     @ParameterizedTest
     @DisplayName("ToString: renders the Excel address string")
-    @CsvSource({
-        "0, 0, A1",
-        "1, 0, B1",
-        "25, 0, Z1",
-        "26, 0, AA1",
-        "0, 9, A10",
-        "2, 4, C5",
-        "16383, 1048575, XFD1048576"
-    })
+    @CsvSource(
+            {
+                    "0, 0, A1",
+                    "1, 0, B1",
+                    "25, 0, Z1",
+                    "26, 0, AA1",
+                    "0, 9, A10",
+                    "2, 4, C5",
+                    "16383, 1048575, XFD1048576"
+            }
+    )
     public void toStringReturnsExcelAddress(int col, int row, String expected) {
         CellKey key = new CellKey(col, row);
         assertEquals(expected, key.toString());

@@ -33,7 +33,7 @@ import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils;
 class SharedStringsReader implements SharedStringReader {
 
     private static final String DOCUMENT_TYPE =
-        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings";
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings";
 
     private final List<PhoneticInfo> phoneticInfo = new ArrayList<>();
     private final List<String> sharedStrings = new ArrayList<>();
@@ -92,7 +92,8 @@ class SharedStringsReader implements SharedStringReader {
             InputStream stream,
             Workbook workbook,
             Options readerOptions,
-            InlineReaderHandler inlinePluginHandler) {
+            InlineReaderHandler inlinePluginHandler
+    ) {
         this.stream = stream;
         this.workbook = workbook;
         this.options = readerOptions;
@@ -116,19 +117,20 @@ class SharedStringsReader implements SharedStringReader {
                     builder.setLength(0);
                     readSharedString(reader, builder);
                     sharedStrings.add(capturePhoneticCharacters
-                        ? processPhoneticCharacters(builder) : builder.toString());
+                            ? processPhoneticCharacters(builder) : builder.toString());
                 }
                 if (inlinePluginHandler != null) {
                     inlinePluginHandler.handle(
-                        input, workbook, PluginUUID.SHARED_STRINGS_INLINE_READER, options, null);
+                            input, workbook, PluginUUID.SHARED_STRINGS_INLINE_READER, options, null);
                 }
             } finally {
                 reader.close();
             }
         } catch (Exception exception) {
             throw new UncheckedIOException(
-                "The XML entry could not be read from the stream. Please see the cause.",
-                new IOException(exception));
+                    "The XML entry could not be read from the stream. Please see the cause.",
+                    new IOException(exception)
+            );
         }
     }
 

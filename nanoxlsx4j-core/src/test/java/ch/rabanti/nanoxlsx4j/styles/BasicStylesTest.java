@@ -13,13 +13,13 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 class BasicStylesTest {
 
@@ -137,12 +137,14 @@ class BasicStylesTest {
 
     @ParameterizedTest
     @DisplayName("Test of the ColorizedText function")
-    @CsvSource({
-            "000000, FF000000",
-            "3CDEF0, FF3CDEF0",
-            "af3cd1, FFAF3CD1",
-            "FFFFFF, FFFFFFFF"
-    })
+    @CsvSource(
+            {
+                    "000000, FF000000",
+                    "3CDEF0, FF3CDEF0",
+                    "af3cd1, FFAF3CD1",
+                    "FFFFFF, FFFFFFFF"
+            }
+    )
     void colorizedTextTest(String hexCode, String expectedHexCode) {
         Style style = BasicStyles.colorizedText(hexCode);
         assertNotNull(style);
@@ -152,19 +154,28 @@ class BasicStylesTest {
     @ParameterizedTest
     @DisplayName("Test of the failing ColorizedText function")
     @NullSource
-    @ValueSource(strings = {"", " ", "AAFF", "AAFFCC22", "XXXXVV"})
+    @ValueSource(
+            strings = {
+                    "",
+                    " ",
+                    "AAFF",
+                    "AAFFCC22",
+                    "XXXXVV"}
+    )
     void colorizedTextFailTest(String hexCode) {
         assertThrows(StyleException.class, () -> BasicStyles.colorizedText(hexCode));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the ColorizedBackground function")
-    @CsvSource({
-            "000000, FF000000",
-            "3CDEF0, FF3CDEF0",
-            "af3cd1, FFAF3CD1",
-            "FFFFFF, FFFFFFFF"
-    })
+    @CsvSource(
+            {
+                    "000000, FF000000",
+                    "3CDEF0, FF3CDEF0",
+                    "af3cd1, FFAF3CD1",
+                    "FFFFFF, FFFFFFFF"
+            }
+    )
     void colorizedBackgroundTest(String hexCode, String expectedHexCode) {
         Style style = BasicStyles.colorizedBackground(hexCode);
         assertNotNull(style);
@@ -176,14 +187,28 @@ class BasicStylesTest {
     @ParameterizedTest
     @DisplayName("Test of the failing ColorizedBackground function")
     @NullSource
-    @ValueSource(strings = {"", " ", "AAFF", "AAFFCC22", "XXXXVV"})
+    @ValueSource(
+            strings = {
+                    "",
+                    " ",
+                    "AAFF",
+                    "AAFFCC22",
+                    "XXXXVV"}
+    )
     void colorizedBackgroundFailTest(String hexCode) {
         assertThrows(StyleException.class, () -> BasicStyles.colorizedBackground(hexCode));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the Font function with name")
-    @ValueSource(strings = {"Calibri", "Arial", "Times New Roman", "Sans Serif", "Tahoma"})
+    @ValueSource(
+            strings = {
+                    "Calibri",
+                    "Arial",
+                    "Times New Roman",
+                    "Sans Serif",
+                    "Tahoma"}
+    )
     void fontTest(String name) {
         Style style = BasicStyles.font(name);
         assertEquals(name, style.getCurrentFont().getName());
@@ -194,13 +219,15 @@ class BasicStylesTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Font function with name and size")
-    @CsvSource({
-            "Calibri, 12",
-            "Arial, 1",
-            "Times New Roman, 409",
-            "Sans Serif, 50",
-            "Tahoma, 11"
-    })
+    @CsvSource(
+            {
+                    "Calibri, 12",
+                    "Arial, 1",
+                    "Times New Roman, 409",
+                    "Sans Serif, 50",
+                    "Tahoma, 11"
+            }
+    )
     void fontTest2(String name, float size) {
         Style style = BasicStyles.font(name, size);
         assertEquals(name, style.getCurrentFont().getName());
@@ -211,13 +238,15 @@ class BasicStylesTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Font function with name, size and bold state")
-    @CsvSource({
-            "Calibri, 12, false",
-            "Arial, 1, false",
-            "Times New Roman, 409, true",
-            "Sans Serif, 50, false",
-            "Tahoma, 11, true"
-    })
+    @CsvSource(
+            {
+                    "Calibri, 12, false",
+                    "Arial, 1, false",
+                    "Times New Roman, 409, true",
+                    "Sans Serif, 50, false",
+                    "Tahoma, 11, true"
+            }
+    )
     void fontTest3(String name, float size, boolean bold) {
         Style style = BasicStyles.font(name, size, bold);
         assertEquals(name, style.getCurrentFont().getName());

@@ -34,8 +34,8 @@ class PlainTextTest {
     @Test
     @DisplayName("Test of the equals method on a different object type")
     void plainTextEqualsTest2() {
-          PlainText plainText = new PlainText("test");
-          assertFalse(plainText.equals("test2"));
+        PlainText plainText = new PlainText("test");
+        assertFalse(plainText.equals("test2"));
     }
 
     @ParameterizedTest

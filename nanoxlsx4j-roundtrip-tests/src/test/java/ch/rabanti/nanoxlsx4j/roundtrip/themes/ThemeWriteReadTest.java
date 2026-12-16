@@ -61,8 +61,10 @@ class ThemeWriteReadTest {
     }
 
     @Test
-    @DisplayName("Test of the getName and setName functions of the theme's color scheme, when saving and loading a " +
-            "workbook")
+    @DisplayName(
+            "Test of the getName and setName functions of the theme's color scheme, when saving and loading a " +
+                    "workbook"
+    )
     void colorSchemeNameTest() throws IOException {
         Theme theme = new Theme("test");
         assertNotNull(theme.getColors());
@@ -154,8 +156,10 @@ class ThemeWriteReadTest {
 
     @ParameterizedTest
     @MethodSource("colorTestData")
-    @DisplayName("Test of the getFollowedHyperlink and setFollowedHyperlink functions when saving and loading a " +
-            "workbook")
+    @DisplayName(
+            "Test of the getFollowedHyperlink and setFollowedHyperlink functions when saving and loading a " +
+                    "workbook"
+    )
     void followedHyperlinkTest(Object colorValue) throws IOException {
         assertColorProperty(colorValue, ColorScheme::setFollowedHyperlink, ColorScheme::getFollowedHyperlink);
     }

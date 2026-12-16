@@ -75,12 +75,18 @@ class ReaderPluginHandlerTest {
     }
 
     @ParameterizedTest(name = "mark supported = {0}")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     @DisplayName("Each inline reader gets the complete XML from a rewindable or buffered stream")
     void inlineStreamReplayTest(boolean markSupported, @TempDir Path directory) throws IOException {
         Path file = Files.writeString(directory.resolve("worksheet.xml"), XML);
-        try (InputStream input = markSupported ? new ByteArrayInputStream(XML.getBytes(StandardCharsets.UTF_8))
-                : Files.newInputStream(file)) {
+        try (
+                InputStream input = markSupported ? new ByteArrayInputStream(XML.getBytes(StandardCharsets.UTF_8))
+                        : Files.newInputStream(file)
+        ) {
             assertEquals(markSupported, input.markSupported());
             if (markSupported) {
                 assertEquals('<', input.read());
@@ -95,7 +101,11 @@ class ReaderPluginHandlerTest {
     }
 
     @ParameterizedTest(name = "mark supported = {0}")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     @DisplayName("The inline reader handler preserves stream reset and buffering failures")
     void inlineStreamFailureTest(boolean markSupported) {
         IOException failure = new IOException("Worksheet stream failed");
@@ -116,8 +126,10 @@ class ReaderPluginHandlerTest {
             }
         };
 
-        UncheckedIOException exception = assertThrows(UncheckedIOException.class,
-                () -> ReaderPluginHandler.handleInlineQueuePlugins(input, workbook, READER_QUEUE, options, 2));
+        UncheckedIOException exception = assertThrows(
+                UncheckedIOException.class,
+                () -> ReaderPluginHandler.handleInlineQueuePlugins(input, workbook, READER_QUEUE, options, 2)
+        );
 
         assertSame(failure, exception.getCause());
         assertTrue(INVOCATIONS.isEmpty());
@@ -142,16 +154,20 @@ class ReaderPluginHandlerTest {
         }
 
         IOException failure = new IOException("ZIP entry could not be opened");
-        try (ZipFile archive = new ZipFile(file.toFile()) {
-            @Override
-            public InputStream getInputStream(ZipEntry entry) throws IOException {
-                throw failure;
-            }
-        }) {
+        try (
+                ZipFile archive = new ZipFile(file.toFile()) {
+                    @Override
+                    public InputStream getInputStream(ZipEntry entry) throws IOException {
+                        throw failure;
+                    }
+                }
+        ) {
             var replay = new ReaderPluginHandler.EntryReplay(archive, archive.getEntry(entryName));
 
-            UncheckedIOException exception = assertThrows(UncheckedIOException.class,
-                    () -> replay.handle(null, workbook, READER_QUEUE, options, 2));
+            UncheckedIOException exception = assertThrows(
+                    UncheckedIOException.class,
+                    () -> replay.handle(null, workbook, READER_QUEUE, options, 2)
+            );
 
             assertEquals("Could not replay ZIP entry " + entryName, exception.getMessage());
             assertSame(failure, exception.getCause());
@@ -188,8 +204,16 @@ class ReaderPluginHandlerTest {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "reader-handler-test-first", queueUuid = READER_QUEUE, order = 1)
-    @NanoXlsxQueuePlugin(pluginUuid = "reader-handler-test-second", queueUuid = READER_QUEUE, order = 2)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "reader-handler-test-first",
+            queueUuid = READER_QUEUE,
+            order = 1
+    )
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "reader-handler-test-second",
+            queueUuid = READER_QUEUE,
+            order = 2
+    )
     public static class RecordingReader extends RecordingPlugin implements PluginInlineReader {
         private InputStream input;
         private InlineReaderHandler handler;
@@ -220,7 +244,10 @@ class ReaderPluginHandlerTest {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "reader-handler-test-processor", queueUuid = PROCESSOR_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "reader-handler-test-processor",
+            queueUuid = PROCESSOR_QUEUE
+    )
     public static class RecordingProcessor extends RecordingPlugin implements PluginInlineReadProcessor {
         @Override
         public void init(Workbook workbook, Options options, Integer index) {

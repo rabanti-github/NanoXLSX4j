@@ -229,7 +229,10 @@ public class ReaderPluginLoaderTest extends ReaderPluginTestSupport {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = APPENDING_PROCESSOR, queueUuid = PluginUUID.READER_APPENDING_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = APPENDING_PROCESSOR,
+            queueUuid = PluginUUID.READER_APPENDING_QUEUE
+    )
     public static class AppendingReadProcessor implements PluginReadProcessor {
         private Workbook workbook;
         private Options options;
@@ -282,7 +285,10 @@ public class ReaderPluginLoaderTest extends ReaderPluginTestSupport {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "TEST_UNSUPPORTED_QUEUED_READER", queueUuid = PluginUUID.READER_APPENDING_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "TEST_UNSUPPORTED_QUEUED_READER",
+            queueUuid = PluginUUID.READER_APPENDING_QUEUE
+    )
     public static class UnsupportedQueuedReader implements PluginReader {
         private Workbook workbook;
 

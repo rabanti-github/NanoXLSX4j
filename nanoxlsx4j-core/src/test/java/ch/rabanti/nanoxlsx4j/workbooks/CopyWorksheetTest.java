@@ -6,6 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.Address;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.Column;
@@ -15,21 +19,22 @@ import ch.rabanti.nanoxlsx4j.Worksheet;
 import ch.rabanti.nanoxlsx4j.exceptions.WorksheetException;
 import ch.rabanti.nanoxlsx4j.styles.BasicStyles;
 import ch.rabanti.nanoxlsx4j.styles.Style;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 
 class CopyWorksheetTest {
 
     @ParameterizedTest
     @DisplayName("Test of the 'copyWorksheetIntoThis' function by name")
-    @CsvSource({
-        "false, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, worksheet1, worksheet2"
-    })
-    public void copyWorksheetIntoThisTest(boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName, String expectedTargetWsName) {
+    @CsvSource(
+            {
+                    "false, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, worksheet1, worksheet2"
+            }
+    )
+    public void copyWorksheetIntoThisTest(
+            boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName,
+            String expectedTargetWsName
+    ) {
         Workbook workbook1 = new Workbook(givenWorksheetName1);
         Worksheet worksheet2 = createWorksheet();
         worksheet2.setSheetName(givenSourceWsName);
@@ -39,23 +44,30 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (name) function when with disabled sanitation on duplicate worksheets")
+    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (name) function when with disabled sanitation on " +
+            "duplicate worksheets")
     public void copyWorksheetIntoThisFailTest() {
         Workbook workbook1 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
         worksheet2.setSheetName("worksheet2");
         workbook1.addWorksheet(worksheet2);
-        assertThrows(WorksheetException.class, () -> workbook1.copyWorksheetIntoThis("worksheet2", "worksheet1", false));
+        assertThrows(
+                WorksheetException.class, () -> workbook1.copyWorksheetIntoThis("worksheet2", "worksheet1", false));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the 'copyWorksheetIntoThis' function by index")
-    @CsvSource({
-        "false, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, worksheet1, worksheet2"
-    })
-    public void copyWorksheetIntoThisTest2(boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName, String expectedTargetWsName) {
+    @CsvSource(
+            {
+                    "false, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, worksheet1, worksheet2"
+            }
+    )
+    public void copyWorksheetIntoThisTest2(
+            boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName,
+            String expectedTargetWsName
+    ) {
         Workbook workbook1 = new Workbook(givenWorksheetName1);
         Worksheet worksheet2 = createWorksheet();
         worksheet2.setSheetName(givenSourceWsName);
@@ -65,7 +77,8 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (index) function when with disabled sanitation on duplicate worksheets")
+    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (index) function when with disabled sanitation on " +
+            "duplicate worksheets")
     public void copyWorksheetIntoThisFailTest2() {
         Workbook workbook1 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
@@ -76,12 +89,17 @@ class CopyWorksheetTest {
 
     @ParameterizedTest
     @DisplayName("Test of the 'copyWorksheetIntoThis' function by reference")
-    @CsvSource({
-        "false, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, worksheet1, worksheet2"
-    })
-    public void copyWorksheetIntoThisTest3(boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName, String expectedTargetWsName) {
+    @CsvSource(
+            {
+                    "false, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, worksheet1, worksheet2"
+            }
+    )
+    public void copyWorksheetIntoThisTest3(
+            boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName,
+            String expectedTargetWsName
+    ) {
         Workbook workbook1 = new Workbook(givenWorksheetName1);
         Worksheet worksheet2 = createWorksheet();
         worksheet2.setSheetName(givenSourceWsName);
@@ -91,7 +109,8 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (reference) function when with disabled sanitation on duplicate worksheets")
+    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (reference) function when with disabled sanitation on " +
+            "duplicate worksheets")
     public void copyWorksheetIntoThisFailTest3() {
         Workbook workbook1 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
@@ -100,15 +119,19 @@ class CopyWorksheetTest {
         assertThrows(WorksheetException.class, () -> workbook1.copyWorksheetIntoThis(worksheet2, "worksheet1", false));
     }
 
-
     @ParameterizedTest
     @DisplayName("Test of the 'copyWorksheetTo' function by name")
-    @CsvSource({
-        "false, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, worksheet1, worksheet2"
-    })
-    public void copyWorksheetToTest(boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName, String expectedTargetWsName) {
+    @CsvSource(
+            {
+                    "false, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, worksheet1, worksheet2"
+            }
+    )
+    public void copyWorksheetToTest(
+            boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName,
+            String expectedTargetWsName
+    ) {
         Workbook workbook1 = new Workbook(givenWorksheetName1);
         Workbook workbook2 = new Workbook(givenWorksheetName1);
         Worksheet worksheet2 = createWorksheet();
@@ -119,24 +142,33 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetTo' (name) function when with disabled sanitation on duplicate worksheets")
+    @DisplayName("Test of the failing 'copyWorksheetTo' (name) function when with disabled sanitation on duplicate " +
+            "worksheets")
     public void copyWorksheetToFailTest() {
         Workbook workbook1 = new Workbook("worksheet1");
         Workbook workbook2 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
         worksheet2.setSheetName("worksheet2");
         workbook1.addWorksheet(worksheet2);
-        assertThrows(WorksheetException.class, () -> workbook1.copyWorksheetTo("worksheet2", "worksheet1", workbook2, false));
+        assertThrows(
+                WorksheetException.class,
+                () -> workbook1.copyWorksheetTo("worksheet2", "worksheet1", workbook2, false)
+        );
     }
 
     @ParameterizedTest
     @DisplayName("Test of the 'copyWorksheetTo' function by index")
-    @CsvSource({
-        "false, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, worksheet1, worksheet2"
-    })
-    public void copyWorksheetToTest2(boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName, String expectedTargetWsName) {
+    @CsvSource(
+            {
+                    "false, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, worksheet1, worksheet2"
+            }
+    )
+    public void copyWorksheetToTest2(
+            boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName,
+            String expectedTargetWsName
+    ) {
         Workbook workbook1 = new Workbook(givenWorksheetName1);
         Workbook workbook2 = new Workbook(givenWorksheetName1);
         Worksheet worksheet2 = createWorksheet();
@@ -147,7 +179,8 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetTo' (index) function when with disabled sanitation on duplicate worksheets")
+    @DisplayName("Test of the failing 'copyWorksheetTo' (index) function when with disabled sanitation on duplicate " +
+            "worksheets")
     public void copyWorksheetToFailTest2() {
         Workbook workbook1 = new Workbook("worksheet1");
         Workbook workbook2 = new Workbook("worksheet1");
@@ -159,12 +192,17 @@ class CopyWorksheetTest {
 
     @ParameterizedTest
     @DisplayName("Test of the 'copyWorksheetTo' function by reference")
-    @CsvSource({
-        "false, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, copy, copy",
-        "true, worksheet1, worksheet2, worksheet1, worksheet2"
-    })
-    public void copyWorksheetToTest3(boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName, String expectedTargetWsName) {
+    @CsvSource(
+            {
+                    "false, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, copy, copy",
+                    "true, worksheet1, worksheet2, worksheet1, worksheet2"
+            }
+    )
+    public void copyWorksheetToTest3(
+            boolean sanitize, String givenWorksheetName1, String givenSourceWsName, String copyName,
+            String expectedTargetWsName
+    ) {
         Workbook workbook1 = new Workbook(givenWorksheetName1);
         Workbook workbook2 = new Workbook(givenWorksheetName1);
         Worksheet worksheet2 = createWorksheet();
@@ -175,14 +213,16 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetTo' (reference) function when with disabled sanitation on duplicate worksheets")
+    @DisplayName("Test of the failing 'copyWorksheetTo' (reference) function when with disabled sanitation on " +
+            "duplicate worksheets")
     public void copyWorksheetToFailTest4() {
         Workbook workbook1 = new Workbook("worksheet1");
         Workbook workbook2 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
         worksheet2.setSheetName("worksheet2");
         workbook1.addWorksheet(worksheet2);
-        assertThrows(WorksheetException.class, () -> Workbook.copyWorksheetTo(worksheet2, "worksheet1", workbook2, false));
+        assertThrows(
+                WorksheetException.class, () -> Workbook.copyWorksheetTo(worksheet2, "worksheet1", workbook2, false));
     }
 
     @Test
@@ -201,7 +241,6 @@ class CopyWorksheetTest {
         assertThrows(WorksheetException.class, () -> Workbook.copyWorksheetTo(worksheet2, "copy", workbook1));
     }
 
-
     @Test
     @DisplayName("Test of the 'copy' function within the Worksheet class")
     public void copyTest() {
@@ -212,13 +251,15 @@ class CopyWorksheetTest {
 
     @ParameterizedTest(name = "{0}")
     @DisplayName("Worksheet copy overloads sanitize duplicate names by default")
-    @CsvSource({
-        "into this workbook by name, false, worksheet3",
-        "into this workbook by index, false, worksheet3",
-        "into this workbook by reference, false, worksheet3",
-        "to another workbook by name, true, worksheet2",
-        "to another workbook by index, true, worksheet2"
-    })
+    @CsvSource(
+            {
+                    "into this workbook by name, false, worksheet3",
+                    "into this workbook by index, false, worksheet3",
+                    "into this workbook by reference, false, worksheet3",
+                    "to another workbook by name, true, worksheet2",
+                    "to another workbook by index, true, worksheet2"
+            }
+    )
     void copyWorksheetWithDefaultSanitizationTest(String overload, boolean crossWorkbook, String expectedName) {
         Workbook sourceWorkbook = new Workbook("worksheet1");
         Worksheet source = createWorksheet();
@@ -304,7 +345,8 @@ class CopyWorksheetTest {
         }
         assertEquals(w1.getSelectedCells(), w2.getSelectedCells());
         assertEquals(w1.getSheetProtectionPassword(), w2.getSheetProtectionPassword());
-        assertEquals(w1.getSheetProtectionPassword().getPasswordHash(), w2.getSheetProtectionPassword().getPasswordHash());
+        assertEquals(
+                w1.getSheetProtectionPassword().getPasswordHash(), w2.getSheetProtectionPassword().getPasswordHash());
         assertEquals(w1.getSheetProtectionValues().size(), w2.getSheetProtectionValues().size());
         for (int i = 0; i < w1.getSheetProtectionValues().size(); i++) {
             assertEquals(w1.getSheetProtectionValues().get(i), w2.getSheetProtectionValues().get(i));

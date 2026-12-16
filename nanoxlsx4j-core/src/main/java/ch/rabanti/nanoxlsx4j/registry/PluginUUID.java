@@ -98,8 +98,8 @@ public final class PluginUUID {
     /** UUID for the package relationship discovery reader when a workbook is loaded. */
     public static final String DISCOVERY_READER = "08FE5C9F-C8A3-4B46-A74F-D2BF3F083CC4";
     /**
-     * UUID for the processor that performs finalizing tasks after workbook parts and appended queue readers run.
-     * Such plug-ins do not process a stream.
+     * UUID for the processor that performs finalizing tasks after workbook parts and appended queue readers run. Such
+     * plug-ins do not process a stream.
      */
     public static final String FINALIZING_PROCESSOR = "7B6B70B7-F2E1-433A-8171-018E93DE43A0";
 // -------------------------------
@@ -129,8 +129,8 @@ public final class PluginUUID {
     /** UUID for a queued reader executed immediately after the relationship reader. */
     public static final String RELATIONSHIP_INLINE_READER = "E474D078-FBBC-49BE-B0B8-6086C07023DA";
     /**
-     * UUID for a queued processor executed immediately after the finalizing reader.
-     * Such processors do not process a stream.
+     * UUID for a queued processor executed immediately after the finalizing reader. Such processors do not process a
+     * stream.
      */
     public static final String FINALIZING_INLINE_PROCESSOR = "0DAF416F-C735-4EB1-962A-859495E034DC";
 // -------------------------------

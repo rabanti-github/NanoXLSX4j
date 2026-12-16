@@ -14,11 +14,17 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a public declaration that exists for cross-package library implementation access and is not supported API.
- * Such declarations may change without compatibility guarantees and should not be used by API consumers.
+ * Marks a public declaration that exists for cross-package library implementation access and is not supported API. Such
+ * declarations may change without compatibility guarantees and should not be used by API consumers.
  */
 @Documented
 @Retention(RetentionPolicy.CLASS)
-@Target({ElementType.TYPE, ElementType.CONSTRUCTOR, ElementType.METHOD, ElementType.FIELD})
+@Target(
+        {
+                ElementType.TYPE,
+                ElementType.CONSTRUCTOR,
+                ElementType.METHOD,
+                ElementType.FIELD}
+)
 public @interface InternalApi {
 }

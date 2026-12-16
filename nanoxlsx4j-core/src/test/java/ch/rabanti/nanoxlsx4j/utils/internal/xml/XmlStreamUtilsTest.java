@@ -52,13 +52,15 @@ class XmlStreamUtilsTest {
 
     @DisplayName("IsElement - Should return true when positioned on a matching start element (case-insensitive)")
     @ParameterizedTest
-    @CsvSource({
-            "root, root",
-            "Root, root",
-            "root, Root",
-            "ROOT, root",
-            "node, NODE"
-    })
+    @CsvSource(
+            {
+                    "root, root",
+                    "Root, root",
+                    "root, Root",
+                    "ROOT, root",
+                    "node, NODE"
+            }
+    )
     void isElementMatch(String elementName, String localName) throws XMLStreamException {
         XMLStreamReader reader = createReaderAtFirstElement("<" + elementName + "/>");
         try {
@@ -70,11 +72,13 @@ class XmlStreamUtilsTest {
 
     @DisplayName("IsElement - Should return false when the local name does not match")
     @ParameterizedTest
-    @CsvSource({
-            "root, node",
-            "child, root",
-            "element, elements"
-    })
+    @CsvSource(
+            {
+                    "root, node",
+                    "child, root",
+                    "element, elements"
+            }
+    )
     void isElementNoMatch(String elementName, String localName) throws XMLStreamException {
         XMLStreamReader reader = createReaderAtFirstElement("<" + elementName + "/>");
         try {
@@ -139,12 +143,14 @@ class XmlStreamUtilsTest {
 
     @DisplayName("ReadElementText - Should return the text content of a leaf element")
     @ParameterizedTest
-    @CsvSource({
-            "'<node>hello</node>', hello",
-            "'<node>123</node>', 123",
-            "'<node>  spaces  </node>', '  spaces  '",
-            "'<node>line1</node>', line1"
-    })
+    @CsvSource(
+            {
+                    "'<node>hello</node>', hello",
+                    "'<node>123</node>', 123",
+                    "'<node>  spaces  </node>', '  spaces  '",
+                    "'<node>line1</node>', line1"
+            }
+    )
     void readElementTextWithContent(String xml, String expected) throws XMLStreamException {
         XMLStreamReader reader = createReaderAtFirstElement(xml);
         try {

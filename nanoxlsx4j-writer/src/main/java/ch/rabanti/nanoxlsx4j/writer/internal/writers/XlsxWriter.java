@@ -30,7 +30,6 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
@@ -48,16 +47,15 @@ import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.PluginPackageRelationshi
 import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.PluginWriteProcessor;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.PluginWriter;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.SharedStringWriter;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.WriteContext;
-import ch.rabanti.nanoxlsx4j.writer.internal.structures.DocumentPath;
-import ch.rabanti.nanoxlsx4j.writer.internal.structures.PackagePartDefinition;
-import ch.rabanti.nanoxlsx4j.writer.internal.structures.PackagePartDefinition.PackagePartRelationshipDefinition;
-import ch.rabanti.nanoxlsx4j.writer.internal.structures.PackagePartDefinition.PackagePartType;
 import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
 import ch.rabanti.nanoxlsx4j.registry.PluginUUID;
 import ch.rabanti.nanoxlsx4j.styles.StyleRepository;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlElement;
+import ch.rabanti.nanoxlsx4j.writer.internal.structures.DocumentPath;
+import ch.rabanti.nanoxlsx4j.writer.internal.structures.PackagePartDefinition;
+import ch.rabanti.nanoxlsx4j.writer.internal.structures.PackagePartDefinition.PackagePartRelationshipDefinition;
+import ch.rabanti.nanoxlsx4j.writer.internal.structures.PackagePartDefinition.PackagePartType;
 
 /**
  * Coordinates writer plug-ins and assembles their XML parts into an XLSX (OPC ZIP) package.
@@ -77,11 +75,11 @@ public final class XlsxWriter implements BaseWriter {
     private static final String CONTENT_TYPES_PATH = "[Content_Types].xml";
     private static final String ROOT_RELATIONSHIPS_PATH = "_rels/.rels";
     private static final String CONTENT_TYPES_NAMESPACE =
-        "http://schemas.openxmlformats.org/package/2006/content-types";
+            "http://schemas.openxmlformats.org/package/2006/content-types";
     private static final String RELATIONSHIPS_NAMESPACE =
-        "http://schemas.openxmlformats.org/package/2006/relationships";
+            "http://schemas.openxmlformats.org/package/2006/relationships";
     private static final String RELATIONSHIPS_CONTENT_TYPE =
-        "application/vnd.openxmlformats-package.relationships+xml";
+            "application/vnd.openxmlformats-package.relationships+xml";
     private static final String XML_CONTENT_TYPE = "application/xml";
     private static final Pattern NC_NAME = Pattern.compile("[\\p{L}_][\\p{L}\\p{N}._\\-\\p{M}\\p{Pc}\u00b7]*");
 
@@ -162,7 +160,7 @@ public final class XlsxWriter implements BaseWriter {
     /**
      * Saves the workbook to a stream.
      *
-     * @param stream Writable target stream
+     * @param stream    Writable target stream
      * @param leaveOpen Whether the stream remains open after writing
      * @throws IOException If the XLSX package cannot be written
      */
@@ -177,12 +175,12 @@ public final class XlsxWriter implements BaseWriter {
         try {
             resetWritingState();
             writerProcessingData = new ch.rabanti.nanoxlsx4j.writer.internal.structures.WriterProcessingData(
-                workbook, StyleRepository.getInstance());
+                    workbook, StyleRepository.getInstance());
 
             PluginLoader.initialize();
 
             PluginWriteProcessor preparingProcessor = WriterPluginHandler.resolvePlugin(
-                PluginUUID.PREPARING_PROCESSOR, PluginWriteProcessor.class, new PreparingProcessor());
+                    PluginUUID.PREPARING_PROCESSOR, PluginWriteProcessor.class, new PreparingProcessor());
             preparingProcessor.init(this, WriterPluginHandler::handleInlineQueueProcessorPlugins);
             preparingProcessor.execute();
 
@@ -206,7 +204,7 @@ public final class XlsxWriter implements BaseWriter {
             }
         } catch (Exception exception) {
             throw new IOException(
-                "An error occurred while saving. See the cause for details: " + exception.getMessage(), exception);
+                    "An error occurred while saving. See the cause for details: " + exception.getMessage(), exception);
         }
     }
 
@@ -230,16 +228,17 @@ public final class XlsxWriter implements BaseWriter {
         executeWriter(styleWriter, getPackagePart(STYLES));
 
         sharedStringWriter = WriterPluginHandler.resolvePlugin(
-            PluginUUID.SHARED_STRINGS_WRITER,
-            SharedStringWriter.class,
-            new ch.rabanti.nanoxlsx4j.writer.internal.writers.SharedStringWriter());
+                PluginUUID.SHARED_STRINGS_WRITER,
+                SharedStringWriter.class,
+                new ch.rabanti.nanoxlsx4j.writer.internal.writers.SharedStringWriter()
+        );
         sharedStringWriter.init(this);
 
         PluginWriter worksheetPlugin = resolveWriter(PluginUUID.WORKSHEET_WRITER, new WorksheetWriter());
         if (!(worksheetPlugin instanceof ch.rabanti.nanoxlsx4j.internal.interfaces.writer.WorksheetWriter
                 worksheetWriter)) {
             throw new IOException("Worksheet writer plug-in does not implement WorksheetWriter: "
-                + worksheetPlugin.getClass().getName());
+                    + worksheetPlugin.getClass().getName());
         }
         worksheetPlugin.init(this);
         if (workbook.getWorksheets().isEmpty()) {
@@ -247,7 +246,7 @@ public final class XlsxWriter implements BaseWriter {
         } else {
             for (int index = 0; index < workbook.getWorksheets().size(); index++) {
                 writeWorksheet(
-                    worksheetPlugin, worksheetWriter, workbook.getWorksheets().get(index), index);
+                        worksheetPlugin, worksheetWriter, workbook.getWorksheets().get(index), index);
             }
         }
 
@@ -256,17 +255,20 @@ public final class XlsxWriter implements BaseWriter {
 
         if (workbook.getWorkbookMetadata() != null) {
             executeWriter(
-                resolveWriter(PluginUUID.METADATA_APP_WRITER, new MetadataAppWriter()),
-                getPackagePart(APP_PROPERTIES));
+                    resolveWriter(PluginUUID.METADATA_APP_WRITER, new MetadataAppWriter()),
+                    getPackagePart(APP_PROPERTIES)
+            );
             executeWriter(
-                resolveWriter(PluginUUID.METADATA_CORE_WRITER, new MetadataCoreWriter()),
-                getPackagePart(CORE_PROPERTIES));
+                    resolveWriter(PluginUUID.METADATA_CORE_WRITER, new MetadataCoreWriter()),
+                    getPackagePart(CORE_PROPERTIES)
+            );
         }
 
         if (workbook.getWorkbookTheme() != null) {
             executeWriter(
-                resolveWriter(PluginUUID.THEME_WRITER, new ThemeWriter()),
-                getPackagePart(THEME));
+                    resolveWriter(PluginUUID.THEME_WRITER, new ThemeWriter()),
+                    getPackagePart(THEME)
+            );
         }
     }
 
@@ -284,7 +286,8 @@ public final class XlsxWriter implements BaseWriter {
             PluginWriter plugin,
             ch.rabanti.nanoxlsx4j.internal.interfaces.writer.WorksheetWriter worksheetWriter,
             Worksheet worksheet,
-            int index) throws IOException {
+            int index
+    ) throws IOException {
         DocumentPath documentPath = worksheetPaths.get(index);
         if (documentPath == null) {
             throw new IOException("No package part was registered for worksheet index " + index);
@@ -297,83 +300,92 @@ public final class XlsxWriter implements BaseWriter {
 
     private void registerCommonPackageParts() {
         registerPackagePart(
-            PackagePartType.ROOT,
-            PackagePartDefinition.WORKBOOK_PACKAGE_PART_INDEX,
-            WORKBOOK,
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
-            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument");
+                PackagePartType.ROOT,
+                PackagePartDefinition.WORKBOOK_PACKAGE_PART_INDEX,
+                WORKBOOK,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+        );
 
         if (workbook.getWorkbookMetadata() != null) {
             int index = PackagePartDefinition.METADATA_PACKAGE_PART_START_INDEX;
             registerPackagePart(
-                PackagePartType.ROOT,
-                index,
-                CORE_PROPERTIES,
-                "application/vnd.openxmlformats-package.core-properties+xml",
-                "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties");
+                    PackagePartType.ROOT,
+                    index,
+                    CORE_PROPERTIES,
+                    "application/vnd.openxmlformats-package.core-properties+xml",
+                    "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties"
+            );
             registerPackagePart(
-                PackagePartType.ROOT,
-                index + 1000,
-                APP_PROPERTIES,
-                "application/vnd.openxmlformats-officedocument.extended-properties+xml",
-                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties");
+                    PackagePartType.ROOT,
+                    index + 1000,
+                    APP_PROPERTIES,
+                    "application/vnd.openxmlformats-officedocument.extended-properties+xml",
+                    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties"
+            );
         }
 
         int worksheetOrder = PackagePartDefinition.WORKSHEET_PACKAGE_PART_START_INDEX;
         int worksheetCount = Math.max(1, workbook.getWorksheets().size());
         for (int index = 0; index < worksheetCount; index++) {
             registerPackagePart(
-                PackagePartType.WORKSHEET,
-                worksheetOrder++,
-                "sheet" + ParserUtils.toString(index + 1) + ".xml",
-                "xl/worksheets",
-                "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
-                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet");
+                    PackagePartType.WORKSHEET,
+                    worksheetOrder++,
+                    "sheet" + ParserUtils.toString(index + 1) + ".xml",
+                    "xl/worksheets",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+                    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
+            );
         }
 
         int postWorksheetOrder = PackagePartDefinition.POST_WORkSHEET_PACKAGE_PART_START_INDEX;
         if (workbook.getWorkbookTheme() != null) {
             registerPackagePart(
-                PackagePartType.OTHER,
-                postWorksheetOrder,
-                THEME,
-                "application/vnd.openxmlformats-officedocument.theme+xml",
-                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme");
+                    PackagePartType.OTHER,
+                    postWorksheetOrder,
+                    THEME,
+                    "application/vnd.openxmlformats-officedocument.theme+xml",
+                    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+            );
             postWorksheetOrder += 1000;
         }
         registerPackagePart(
-            PackagePartType.OTHER,
-            postWorksheetOrder,
-            STYLES,
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
-            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles");
+                PackagePartType.OTHER,
+                postWorksheetOrder,
+                STYLES,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+        );
         postWorksheetOrder += 1000;
         registerPackagePart(
-            PackagePartType.OTHER,
-            postWorksheetOrder,
-            SHARED_STRINGS,
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
-            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings");
+                PackagePartType.OTHER,
+                postWorksheetOrder,
+                SHARED_STRINGS,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
+        );
         // TODO: Add the theme/media package order once embedded media is supported.
 
         workbook.getAuxiliaryData().setData(
-            PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE,
-            PluginUUID.LAST_PACKAGE_ORDER_NUMBER,
-            (Object) postWorksheetOrder,
-            false);
+                PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE,
+                PluginUUID.LAST_PACKAGE_ORDER_NUMBER,
+                (Object) postWorksheetOrder,
+                false
+        );
     }
 
     private void preparePackage() throws IOException {
         List<PackagePartDefinition> definitions = PackagePartDefinition.sort(packagePartDefinitions);
         PackagePartDefinition workbookDefinition = definitions.stream()
-            .filter(definition -> definition.getOrderNumber()
-                == PackagePartDefinition.WORKBOOK_PACKAGE_PART_INDEX)
-            .findFirst()
-            .orElseThrow(() -> new IOException("The workbook package part was not registered"));
+                .filter(definition -> definition.getOrderNumber()
+                        == PackagePartDefinition.WORKBOOK_PACKAGE_PART_INDEX)
+                .findFirst()
+                .orElseThrow(() -> new IOException("The workbook package part was not registered"));
         PackagePart workbookPart = createRootPackagePart(
-            workbookDefinition.getPath(),
-            workbookDefinition.getContentType(),
-            workbookDefinition.getRelationshipType());
+                workbookDefinition.getPath(),
+                workbookDefinition.getContentType(),
+                workbookDefinition.getRelationshipType()
+        );
 
         for (PackagePartDefinition definition : definitions) {
             if (definition == workbookDefinition) {
@@ -383,13 +395,14 @@ public final class XlsxWriter implements BaseWriter {
             String workbookRelationshipId = null;
             if (definition.getPartType() == PackagePartType.ROOT) {
                 createdPart = createRootPackagePart(
-                    definition.getPath(), definition.getContentType(), definition.getRelationshipType());
+                        definition.getPath(), definition.getContentType(), definition.getRelationshipType());
             } else {
                 PackagePartCreation result = createXlPackagePart(
-                    workbookPart,
-                    definition.getPath(),
-                    definition.getContentType(),
-                    definition.getRelationshipType());
+                        workbookPart,
+                        definition.getPath(),
+                        definition.getContentType(),
+                        definition.getRelationshipType()
+                );
                 createdPart = result.part();
                 workbookRelationshipId = result.relationshipId();
                 if (definition.getPartType() == PackagePartType.WORKSHEET) {
@@ -398,17 +411,18 @@ public final class XlsxWriter implements BaseWriter {
             }
             if (definition.getUniquePackagePartIndex() != null) {
                 PackagePart previous = queuedPackageParts.putIfAbsent(
-                    definition.getUniquePackagePartIndex(), createdPart);
+                        definition.getUniquePackagePartIndex(), createdPart);
                 if (previous != null) {
                     throw new IOException("Duplicate package part index '"
-                        + definition.getUniquePackagePartIndex() + "'");
+                            + definition.getUniquePackagePartIndex() + "'");
                 }
                 if (workbookRelationshipId != null) {
                     workbook.getAuxiliaryData().setData(
-                        PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE,
-                        PluginUUID.PACKAGE_PART_RELATIONSHIP_ID,
-                        definition.getUniquePackagePartIndex(),
-                        workbookRelationshipId);
+                            PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE,
+                            PluginUUID.PACKAGE_PART_RELATIONSHIP_ID,
+                            definition.getUniquePackagePartIndex(),
+                            workbookRelationshipId
+                    );
                 }
             }
             createPackagePartRelationships(createdPart, definition.getRelationships());
@@ -419,10 +433,11 @@ public final class XlsxWriter implements BaseWriter {
             PackagePart packagePart, List<PackagePartRelationshipDefinition> relationships) {
         for (PackagePartRelationshipDefinition relationship : relationships) {
             packagePart.relationships().add(new PackageRelationship(
-                relationship.getRelationshipId(),
-                relationship.getRelationshipType(),
-                relationship.getTarget(),
-                relationship.getTargetMode()));
+                    relationship.getRelationshipId(),
+                    relationship.getRelationshipType(),
+                    relationship.getTarget(),
+                    relationship.getTargetMode()
+            ));
         }
     }
 
@@ -430,10 +445,11 @@ public final class XlsxWriter implements BaseWriter {
             DocumentPath documentPath, String contentType, String relationshipType) throws IOException {
         PackagePart part = createPackagePart(documentPath, contentType);
         rootRelationships.add(new PackageRelationship(
-            "rId" + ParserUtils.toString(rootPackageIndex++),
-            relationshipType,
-            "/" + part.path(),
-            RelationshipInfo.TargetMode.INTERNAL));
+                "rId" + ParserUtils.toString(rootPackageIndex++),
+                relationshipType,
+                "/" + part.path(),
+                RelationshipInfo.TargetMode.INTERNAL
+        ));
         return part;
     }
 
@@ -441,14 +457,16 @@ public final class XlsxWriter implements BaseWriter {
             PackagePart parentPart,
             DocumentPath documentPath,
             String contentType,
-            String relationshipType) throws IOException {
+            String relationshipType
+    ) throws IOException {
         PackagePart part = createPackagePart(documentPath, contentType);
         String relationshipId = "rId" + ParserUtils.toString(xlPackageIndex++);
         parentPart.relationships().add(new PackageRelationship(
-            relationshipId,
-            relationshipType,
-            "/" + part.path(),
-            RelationshipInfo.TargetMode.INTERNAL));
+                relationshipId,
+                relationshipType,
+                "/" + part.path(),
+                RelationshipInfo.TargetMode.INTERNAL
+        ));
         return new PackagePartCreation(part, relationshipId);
     }
 
@@ -460,7 +478,7 @@ public final class XlsxWriter implements BaseWriter {
         PackagePart part = new PackagePart(fullPath, contentType, new ArrayList<>(), new byte[0]);
         packagePartsByPath.put(fullPath, part);
         packageParts.computeIfAbsent(documentPath.getPath(), ignored -> new HashMap<>())
-            .put(documentPath.getFilename(), part);
+                .put(documentPath.getFilename(), part);
         return part;
     }
 
@@ -470,9 +488,10 @@ public final class XlsxWriter implements BaseWriter {
             String fileNameInPackage,
             String pathInPackage,
             String contentType,
-            String relationshipType) {
+            String relationshipType
+    ) {
         packagePartDefinitions.add(new PackagePartDefinition(
-            type, orderNumber, fileNameInPackage, pathInPackage, contentType, relationshipType));
+                type, orderNumber, fileNameInPackage, pathInPackage, contentType, relationshipType));
     }
 
     private void registerPackagePart(
@@ -480,9 +499,10 @@ public final class XlsxWriter implements BaseWriter {
             int orderNumber,
             DocumentPath documentPath,
             String contentType,
-            String relationshipType) {
+            String relationshipType
+    ) {
         packagePartDefinitions.add(new PackagePartDefinition(
-            type, orderNumber, documentPath, contentType, relationshipType));
+                type, orderNumber, documentPath, contentType, relationshipType));
     }
 
     private void registerPackagePart(
@@ -492,15 +512,17 @@ public final class XlsxWriter implements BaseWriter {
             String contentType,
             String relationshipType,
             String uniquePackagePartIndex,
-            List<PluginPackageRelationship> relationships) {
+            List<PluginPackageRelationship> relationships
+    ) {
         packagePartDefinitions.add(new PackagePartDefinition(
-            type,
-            orderNumber,
-            documentPath,
-            contentType,
-            relationshipType,
-            uniquePackagePartIndex,
-            relationships));
+                type,
+                orderNumber,
+                documentPath,
+                contentType,
+                relationshipType,
+                uniquePackagePartIndex,
+                relationships
+        ));
     }
 
     private void handleQueuePlugins(String queueUuid) throws IOException {
@@ -522,14 +544,14 @@ public final class XlsxWriter implements BaseWriter {
         int maxIndex = indexedWriter.getMaxIndex();
         if (maxIndex < -1) {
             throw new IOException("Invalid maximum index in indexed writer plug-in: "
-                + indexedWriter.getClass().getName());
+                    + indexedWriter.getClass().getName());
         }
         if (maxIndex == -1) {
             return;
         }
         if (PluginUUID.WRITER_PREPENDING_QUEUE.equals(queueUuid)) {
             throw new IOException("Indexed writer plug-ins cannot be executed in the writer prepending queue: "
-                + indexedWriter.getClass().getName());
+                    + indexedWriter.getClass().getName());
         }
 
         for (int index = 0; index <= maxIndex; index++) {
@@ -541,16 +563,16 @@ public final class XlsxWriter implements BaseWriter {
             }
             if (packagePartIndex.isBlank()) {
                 throw new IOException("Blank package part index in indexed writer plug-in: "
-                    + indexedWriter.getClass().getName());
+                        + indexedWriter.getClass().getName());
             }
             PackagePart packagePart = queuedPackageParts.get(packagePartIndex);
             if (packagePart == null) {
                 throw new IOException("Unknown package part index '" + packagePartIndex
-                    + "' in indexed writer plug-in: " + indexedWriter.getClass().getName());
+                        + "' in indexed writer plug-in: " + indexedWriter.getClass().getName());
             }
             if (indexedWriter.getProperties() == null) {
                 throw new IOException("Missing XML element in indexed writer plug-in: "
-                    + indexedWriter.getClass().getName());
+                        + indexedWriter.getClass().getName());
             }
             appendXmlToPackagePart(indexedWriter.getProperties(), packagePart);
         }
@@ -568,17 +590,19 @@ public final class XlsxWriter implements BaseWriter {
             for (int index = 0; index < count; index++) {
                 validatePackageRegistryEntry(packageRegistry, index);
                 registerPackagePart(
-                    packageRegistry.getArePackagePartsRoot().get(index)
-                        ? PackagePartType.ROOT
-                        : PackagePartType.OTHER,
-                    packageRegistry.getOrderNumbers().get(index),
-                    new DocumentPath(
-                        packageRegistry.getPackagePartFileNames().get(index),
-                        packageRegistry.getPackagePartPaths().get(index)),
-                    packageRegistry.getContentTypes().get(index),
-                    packageRegistry.getRelationshipTypes().get(index),
-                    packageRegistry.getUniquePackagePartIndices().get(index),
-                    packageRegistry.getPackagePartRelationships().get(index));
+                        packageRegistry.getArePackagePartsRoot().get(index)
+                                ? PackagePartType.ROOT
+                                : PackagePartType.OTHER,
+                        packageRegistry.getOrderNumbers().get(index),
+                        new DocumentPath(
+                                packageRegistry.getPackagePartFileNames().get(index),
+                                packageRegistry.getPackagePartPaths().get(index)
+                        ),
+                        packageRegistry.getContentTypes().get(index),
+                        packageRegistry.getRelationshipTypes().get(index),
+                        packageRegistry.getUniquePackagePartIndices().get(index),
+                        packageRegistry.getPackagePartRelationships().get(index)
+                );
             }
         }
     }
@@ -593,7 +617,7 @@ public final class XlsxWriter implements BaseWriter {
                 || plugin.getUniquePackagePartIndices() == null
                 || plugin.getPackagePartRelationships() == null) {
             throw new IOException("Null collection in package registry plug-in: "
-                + plugin.getClass().getName());
+                    + plugin.getClass().getName());
         }
         int count = plugin.getOrderNumbers().size();
         if (plugin.getArePackagePartsRoot().size() != count
@@ -604,7 +628,7 @@ public final class XlsxWriter implements BaseWriter {
                 || plugin.getUniquePackagePartIndices().size() != count
                 || plugin.getPackagePartRelationships().size() != count) {
             throw new IOException("Inconsistent package registry plug-in detected: "
-                + plugin.getClass().getName());
+                    + plugin.getClass().getName());
         }
         return count;
     }
@@ -613,20 +637,20 @@ public final class XlsxWriter implements BaseWriter {
         String uniqueIndex = plugin.getUniquePackagePartIndices().get(index);
         if (uniqueIndex == null || uniqueIndex.isBlank()) {
             throw new IOException("Blank package part index in package registry plug-in: "
-                + plugin.getClass().getName());
+                    + plugin.getClass().getName());
         }
         boolean duplicate = packagePartDefinitions.stream().anyMatch(
-            definition -> uniqueIndex.equals(definition.getUniquePackagePartIndex()));
+                definition -> uniqueIndex.equals(definition.getUniquePackagePartIndex()));
         if (duplicate) {
             throw new IOException("Duplicate package part index '" + uniqueIndex
-                + "' in package registry plug-in: " + plugin.getClass().getName());
+                    + "' in package registry plug-in: " + plugin.getClass().getName());
         }
         if (isBlank(plugin.getPackagePartPaths().get(index))
                 || isBlank(plugin.getPackagePartFileNames().get(index))
                 || isBlank(plugin.getContentTypes().get(index))
                 || isBlank(plugin.getRelationshipTypes().get(index))) {
             throw new IOException("Invalid package part definition in package registry plug-in: "
-                + plugin.getClass().getName());
+                    + plugin.getClass().getName());
         }
         validatePackagePartRelationships(plugin, index);
     }
@@ -636,7 +660,7 @@ public final class XlsxWriter implements BaseWriter {
         List<PluginPackageRelationship> relationships = plugin.getPackagePartRelationships().get(index);
         if (relationships == null) {
             throw new IOException("Null package relationship collection in package registry plug-in: "
-                + plugin.getClass().getName());
+                    + plugin.getClass().getName());
         }
         Set<String> relationshipIds = new HashSet<>();
         for (PluginPackageRelationship relationship : relationships) {
@@ -647,7 +671,8 @@ public final class XlsxWriter implements BaseWriter {
     private static void validatePackagePartRelationship(
             PluginPackageRegistry plugin,
             PluginPackageRelationship relationship,
-            Set<String> relationshipIds) throws IOException {
+            Set<String> relationshipIds
+    ) throws IOException {
         String pluginName = plugin.getClass().getName();
         if (relationship == null) {
             throw new IOException("Null package relationship in package registry plug-in: " + pluginName);
@@ -658,36 +683,40 @@ public final class XlsxWriter implements BaseWriter {
         }
         if (!NC_NAME.matcher(relationshipId).matches()) {
             throw new IOException("Invalid package relationship ID '" + relationshipId
-                + "' in package registry plug-in: " + pluginName);
+                    + "' in package registry plug-in: " + pluginName);
         }
         if (!relationshipIds.add(relationshipId)) {
             throw new IOException("Duplicate package relationship ID '" + relationshipId
-                + "' in package registry plug-in: " + pluginName);
+                    + "' in package registry plug-in: " + pluginName);
         }
 
-        URI relationshipType = parseUri(relationship.getRelationshipType(),
-            "Invalid package relationship type in package registry plug-in: " + pluginName);
+        URI relationshipType = parseUri(
+                relationship.getRelationshipType(),
+                "Invalid package relationship type in package registry plug-in: " + pluginName
+        );
         if (!relationshipType.isAbsolute()) {
             throw new IOException("Invalid package relationship type in package registry plug-in: " + pluginName);
         }
-        URI target = parseUri(relationship.getTarget(),
-            "Invalid package relationship target in package registry plug-in: " + pluginName);
+        URI target = parseUri(
+                relationship.getTarget(),
+                "Invalid package relationship target in package registry plug-in: " + pluginName
+        );
         RelationshipInfo.TargetMode targetMode = relationship.getTargetMode();
         if (targetMode == null) {
             throw new IOException("Invalid package relationship target mode in package registry plug-in: "
-                + pluginName);
+                    + pluginName);
         }
         boolean rootRelativeTarget = relationship.getTarget().startsWith("/");
         if (targetMode == RelationshipInfo.TargetMode.INTERNAL
                 && relationship.getTarget().startsWith("//")) {
             throw new IOException("Network-path internal package relationship target in package registry plug-in: "
-                + pluginName);
+                    + pluginName);
         }
         if (targetMode == RelationshipInfo.TargetMode.INTERNAL
                 && target.isAbsolute()
                 && !rootRelativeTarget) {
             throw new IOException("Absolute internal package relationship target in package registry plug-in: "
-                + pluginName);
+                    + pluginName);
         }
     }
 
@@ -711,9 +740,10 @@ public final class XlsxWriter implements BaseWriter {
                 writeZipEntry(zip, part.path(), part.content());
                 if (!part.relationships().isEmpty()) {
                     writeZipEntry(
-                        zip,
-                        getRelationshipPartPath(part.path()),
-                        createRelationshipsXml(part.relationships()));
+                            zip,
+                            getRelationshipPartPath(part.path()),
+                            createRelationshipsXml(part.relationships())
+                    );
                 }
             }
         } catch (IOException | RuntimeException | Error failure) {
@@ -775,9 +805,9 @@ public final class XlsxWriter implements BaseWriter {
     private static byte[] serializeXml(XmlElement rootElement) throws IOException {
         try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
             stream.write("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-                .getBytes(StandardCharsets.UTF_8));
+                    .getBytes(StandardCharsets.UTF_8));
             XMLStreamWriter writer = XMLOutputFactory.newFactory()
-                .createXMLStreamWriter(stream, StandardCharsets.UTF_8.name());
+                    .createXMLStreamWriter(stream, StandardCharsets.UTF_8.name());
             rootElement.writeTo(writer);
             writer.flush();
             writer.close();
@@ -825,9 +855,9 @@ public final class XlsxWriter implements BaseWriter {
             return "_rels/" + partPath + ".rels";
         }
         return partPath.substring(0, separator + 1)
-            + "_rels/"
-            + partPath.substring(separator + 1)
-            + ".rels";
+                + "_rels/"
+                + partPath.substring(separator + 1)
+                + ".rels";
     }
 
     private static void validateFeatureUuid(String uuid) {
@@ -858,7 +888,8 @@ public final class XlsxWriter implements BaseWriter {
     }
 
     private record PackageRelationship(
-            String id, String type, String target, RelationshipInfo.TargetMode targetMode) {
+            String id, String type, String target, RelationshipInfo.TargetMode targetMode
+    ) {
     }
 
     private static final class PackagePart {
@@ -871,7 +902,8 @@ public final class XlsxWriter implements BaseWriter {
                 String path,
                 String contentType,
                 List<PackageRelationship> relationships,
-                byte[] content) {
+                byte[] content
+        ) {
             this.path = path;
             this.contentType = contentType;
             this.relationships = relationships;

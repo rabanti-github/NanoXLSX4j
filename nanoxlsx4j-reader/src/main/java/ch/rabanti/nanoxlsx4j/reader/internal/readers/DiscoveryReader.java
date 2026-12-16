@@ -42,9 +42,9 @@ import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils;
 class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reader.DiscoveryReader {
 
     private static final String RELATIONSHIPS_NAMESPACE =
-        "http://schemas.openxmlformats.org/package/2006/relationships";
+            "http://schemas.openxmlformats.org/package/2006/relationships";
     private static final Pattern NC_NAME = Pattern.compile(
-        "[\\p{L}_][\\p{L}\\p{N}\\p{M}._\\-\\u00B7\\u203F\\u2040]*");
+            "[\\p{L}_][\\p{L}\\p{N}\\p{M}._\\-\\u00B7\\u203F\\u2040]*");
 
     private ZipFile archive;
     private Workbook workbook;
@@ -84,16 +84,20 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
     @Override
     public void execute() {
         if (archive == null) {
-            throw discoveryException(null, null,
-                "The discovery reader was not initialized with a ZIP archive.", null, false);
+            throw discoveryException(
+                    null, null,
+                    "The discovery reader was not initialized with a ZIP archive.", null, false
+            );
         }
         if (workbook == null) {
-            throw discoveryException(null, null,
-                "The discovery reader was not initialized with a workbook.", null, false);
+            throw discoveryException(
+                    null, null,
+                    "The discovery reader was not initialized with a workbook.", null, false
+            );
         }
         RelationshipCatalog catalog = discoverRelationships();
         workbook.getAuxiliaryData().setData(
-            PluginUUID.DISCOVERY_READER, PluginUUID.DISCOVERY_CATALOG_ENTITY, catalog);
+                PluginUUID.DISCOVERY_READER, PluginUUID.DISCOVERY_CATALOG_ENTITY, catalog);
     }
 
     private RelationshipCatalog discoverRelationships() {
@@ -137,7 +141,7 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                             if (depth != 0 || !"Relationships".equals(reader.getLocalName())
                                     || !RELATIONSHIPS_NAMESPACE.equals(reader.getNamespaceURI())) {
                                 throw new IllegalArgumentException(
-                                    "The relationship part has an invalid root element.");
+                                        "The relationship part has an invalid root element.");
                             }
                             rootFound = true;
                             continue;
@@ -145,22 +149,22 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                         if (depth != 1 || !"Relationship".equals(reader.getLocalName())
                                 || !RELATIONSHIPS_NAMESPACE.equals(reader.getNamespaceURI())) {
                             throw new IllegalArgumentException(
-                                "The relationship part contains an invalid element.");
+                                    "The relationship part contains an invalid element.");
                         }
                         RelationshipInfo relationship = parseRelationship(
-                            reader, entry.getName(), sourcePartPath, partIssues);
+                                reader, entry.getName(), sourcePartPath, partIssues);
                         if (relationship == null) {
                             continue;
                         }
                         if (!relationshipIds.add(relationship.id())) {
                             String reason =
-                                "The relationship identifier is duplicated within its source part.";
+                                    "The relationship identifier is duplicated within its source part.";
                             if (isStrictValidation()) {
                                 throw createDiscoveryException(
-                                    entry.getName(), relationship.id(), reason, null);
+                                        entry.getName(), relationship.id(), reason, null);
                             }
                             partIssues.add(new RelationshipDiscoveryIssue(
-                                entry.getName(), relationship.id(), reason));
+                                    entry.getName(), relationship.id(), reason));
                             continue;
                         }
                         partRelationships.add(relationship);
@@ -175,7 +179,7 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             throw exception;
         } catch (Exception exception) {
             handlePartIssue(
-                catalog, entry.getName(), "The relationship part could not be parsed.", exception);
+                    catalog, entry.getName(), "The relationship part could not be parsed.", exception);
             return;
         }
 
@@ -186,7 +190,7 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                     throw createDiscoveryException(entry.getName(), relationship.id(), reason, null);
                 }
                 catalog.addIssue(new RelationshipDiscoveryIssue(
-                    entry.getName(), relationship.id(), reason));
+                        entry.getName(), relationship.id(), reason));
             }
         }
         for (RelationshipDiscoveryIssue issue : partIssues) {
@@ -198,7 +202,8 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             XMLStreamReader reader,
             String relationshipPartPath,
             String sourcePartPath,
-            List<RelationshipDiscoveryIssue> issues) {
+            List<RelationshipDiscoveryIssue> issues
+    ) {
         String id = reader.getAttributeValue(null, "Id");
         String type = reader.getAttributeValue(null, "Type");
         String target = reader.getAttributeValue(null, "Target");
@@ -209,8 +214,9 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         }
         if (!NC_NAME.matcher(id).matches()) {
             return handleRelationshipIssue(
-                relationshipPartPath, id,
-                "The relationship identifier is not a valid XML NCName.", issues, null);
+                    relationshipPartPath, id,
+                    "The relationship identifier is not a valid XML NCName.", issues, null
+            );
         }
 
         URI typeUri;
@@ -219,20 +225,23 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             typeUri = new URI(type);
         } catch (URISyntaxException exception) {
             return handleRelationshipIssue(
-                relationshipPartPath, id,
-                "The relationship type is not an absolute URI.", issues, exception);
+                    relationshipPartPath, id,
+                    "The relationship type is not an absolute URI.", issues, exception
+            );
         }
         if (!typeUri.isAbsolute()) {
             return handleRelationshipIssue(
-                relationshipPartPath, id,
-                "The relationship type is not an absolute URI.", issues, null);
+                    relationshipPartPath, id,
+                    "The relationship type is not an absolute URI.", issues, null
+            );
         }
         try {
             targetUri = new URI(target);
         } catch (URISyntaxException exception) {
             return handleRelationshipIssue(
-                relationshipPartPath, id,
-                "The relationship target is not a valid URI reference.", issues, exception);
+                    relationshipPartPath, id,
+                    "The relationship target is not a valid URI reference.", issues, exception
+            );
         }
 
         TargetMode targetMode;
@@ -242,8 +251,9 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             targetMode = TargetMode.EXTERNAL;
         } else {
             return handleRelationshipIssue(
-                relationshipPartPath, id,
-                "The relationship TargetMode is invalid.", issues, null);
+                    relationshipPartPath, id,
+                    "The relationship TargetMode is invalid.", issues, null
+            );
         }
 
         String resolvedTargetPath = null;
@@ -251,13 +261,15 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             boolean rootRelativeTarget = target.startsWith("/");
             if (target.startsWith("//")) {
                 return handleRelationshipIssue(
-                    relationshipPartPath, id,
-                    "An internal relationship target cannot be a network-path reference.", issues, null);
+                        relationshipPartPath, id,
+                        "An internal relationship target cannot be a network-path reference.", issues, null
+                );
             }
             if (targetUri.isAbsolute() && !rootRelativeTarget) {
                 return handleRelationshipIssue(
-                    relationshipPartPath, id,
-                    "An internal relationship target cannot be an absolute URI.", issues, null);
+                        relationshipPartPath, id,
+                        "An internal relationship target cannot be an absolute URI.", issues, null
+                );
             }
             try {
                 URI sourceUri = new URI("/" + sourcePartPath);
@@ -268,16 +280,17 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                     throw new URISyntaxException(target, "Target resolves outside the package root");
                 }
                 resolvedTargetPath = resolvedPath.startsWith("/")
-                    ? resolvedPath.substring(1) : resolvedPath;
+                        ? resolvedPath.substring(1) : resolvedPath;
             } catch (URISyntaxException exception) {
                 return handleRelationshipIssue(
-                    relationshipPartPath, id,
-                    "The relationship target is not a valid URI reference.", issues, exception);
+                        relationshipPartPath, id,
+                        "The relationship target is not a valid URI reference.", issues, exception
+                );
             }
         }
 
         return new RelationshipInfo(
-            id, type, target, targetMode, relationshipPartPath, sourcePartPath, resolvedTargetPath);
+                id, type, target, targetMode, relationshipPartPath, sourcePartPath, resolvedTargetPath);
     }
 
     private RelationshipInfo handleRelationshipIssue(
@@ -285,7 +298,8 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             String relationshipId,
             String reason,
             List<RelationshipDiscoveryIssue> issues,
-            Exception cause) {
+            Exception cause
+    ) {
         if (isStrictValidation()) {
             throw createDiscoveryException(relationshipPartPath, relationshipId, reason, cause);
         }
@@ -316,7 +330,7 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
 
     private static boolean isPotentialRelationshipPart(String path) {
         return path != null && path.toLowerCase(java.util.Locale.ROOT).endsWith(".rels")
-            && (path.startsWith("_rels/") || path.contains("/_rels/"));
+                && (path.startsWith("_rels/") || path.contains("/_rels/"));
     }
 
     private static SourcePartResult tryGetSourcePartPath(String relationshipPartPath) {
@@ -325,34 +339,42 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             if (partUri.getQuery() != null || partUri.getFragment() != null
                     || !("/" + relationshipPartPath).equals(partUri.getRawPath())) {
                 throw new URISyntaxException(
-                    relationshipPartPath, "The path does not round-trip as an OPC part URI");
+                        relationshipPartPath, "The path does not round-trip as an OPC part URI");
             }
             if (partUri.isAbsolute() || relationshipPartPath.indexOf('\\') >= 0
                     || relationshipPartPath.startsWith("/")
                     || relationshipPartPath.contains("//")
                     || relationshipPartPath.contains("/./")
                     || relationshipPartPath.contains("/../")) {
-                return new SourcePartResult(null,
-                    "The ZIP entry path is not a valid OPC relationship-part path.");
+                return new SourcePartResult(
+                        null,
+                        "The ZIP entry path is not a valid OPC relationship-part path."
+                );
             }
             if ("_rels/.rels".equals(relationshipPartPath)) {
                 return new SourcePartResult("", null);
             }
             int marker = relationshipPartPath.lastIndexOf("/_rels/");
             if (marker <= 0) {
-                return new SourcePartResult(null,
-                    "The ZIP entry path is not a valid OPC relationship-part path.");
+                return new SourcePartResult(
+                        null,
+                        "The ZIP entry path is not a valid OPC relationship-part path."
+                );
             }
             String prefix = relationshipPartPath.substring(0, marker);
             String fileName = relationshipPartPath.substring(marker + "/_rels/".length());
             if (fileName.isEmpty() || fileName.contains("/") || !fileName.endsWith(".rels")) {
-                return new SourcePartResult(null,
-                    "The ZIP entry path is not a valid OPC relationship-part path.");
+                return new SourcePartResult(
+                        null,
+                        "The ZIP entry path is not a valid OPC relationship-part path."
+                );
             }
             return new SourcePartResult(prefix + "/" + fileName.substring(0, fileName.length() - 5), null);
         } catch (Exception exception) {
-            return new SourcePartResult(null,
-                "The ZIP entry path is not a valid OPC relationship-part path: " + exception.getMessage());
+            return new SourcePartResult(
+                    null,
+                    "The ZIP entry path is not a valid OPC relationship-part path: " + exception.getMessage()
+            );
         }
     }
 
@@ -366,21 +388,22 @@ class DiscoveryReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             String relationshipId,
             String reason,
             Exception cause,
-            boolean includePartContext) {
+            boolean includePartContext
+    ) {
         String message = reason;
         if (includePartContext) {
             String relationshipContext = relationshipId == null ? "" : " (Id '" + relationshipId + "')";
             message = "The relationship part '" + relationshipPartPath + "'"
-                + relationshipContext + " is invalid. " + reason;
+                    + relationshipContext + " is invalid. " + reason;
         }
         IOException ioException = cause == null
-            ? new IOException(message) : new IOException(message, cause);
+                ? new IOException(message) : new IOException(message, cause);
         return new UncheckedIOException(message, ioException);
     }
 
     private boolean isStrictValidation() {
         return options instanceof ReaderOptions readerOptions
-            && readerOptions.getEnforceStrictValidation();
+                && readerOptions.getEnforceStrictValidation();
     }
 
     private record SourcePartResult(String path, String error) {

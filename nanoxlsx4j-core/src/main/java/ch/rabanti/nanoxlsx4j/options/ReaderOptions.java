@@ -8,15 +8,15 @@
 
 package ch.rabanti.nanoxlsx4j.options;
 
-import ch.rabanti.nanoxlsx4j.Cell;
-import ch.rabanti.nanoxlsx4j.exceptions.NotSupportedContentException;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.Options;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.TextOptions;
-
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+
+import ch.rabanti.nanoxlsx4j.Cell;
+import ch.rabanti.nanoxlsx4j.exceptions.NotSupportedContentException;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.Options;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.TextOptions;
 
 /**
  * Defines global rules applied while loading a worksheet. These options mainly override the interpretation of cell
@@ -34,8 +34,8 @@ public class ReaderOptions implements Options, TextOptions {
     public static final Locale DEFAULT_TEMPORAL_LOCALE = Locale.ROOT;
 
     /**
-     * Global conversion types to enforce during the load process. Values other than {@link GlobalType#DEFAULT}
-     * override rules defined by {@link ColumnType column types}. Formula cells are excluded from global conversion.
+     * Global conversion types to enforce during the load process. Values other than {@link GlobalType#DEFAULT} override
+     * rules defined by {@link ColumnType column types}. Formula cells are excluded from global conversion.
      */
     public enum GlobalType {
         /** No global strategy. Numbers are converted to the most suitable numeric types. */
@@ -273,9 +273,9 @@ public class ReaderOptions implements Options, TextOptions {
      * Adds a conversion rule for a column address.
      *
      * @param columnAddress column address from A to XFD
-     * @param type conversion type enforced on the column
+     * @param type          conversion type enforced on the column
      * @throws ch.rabanti.nanoxlsx4j.exceptions.RangeException if the column address is outside the supported range
-     * @throws IllegalArgumentException if a rule already exists for the resolved column
+     * @throws IllegalArgumentException                        if a rule already exists for the resolved column
      */
     public void addEnforcedColumn(String columnAddress, ColumnType type) {
         addEnforcedColumn(Cell.resolveColumn(columnAddress), type);
@@ -285,7 +285,7 @@ public class ReaderOptions implements Options, TextOptions {
      * Adds a conversion rule for a zero-based column number.
      *
      * @param columnNumber zero-based column number
-     * @param type conversion type enforced on the column
+     * @param type         conversion type enforced on the column
      * @throws IllegalArgumentException if a rule already exists for the column
      */
     public void addEnforcedColumn(int columnNumber, ColumnType type) {

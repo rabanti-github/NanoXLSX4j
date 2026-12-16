@@ -76,12 +76,15 @@ public class ReplacingWriterPluginsTest extends WriterPluginTestSupport {
 
     @ParameterizedTest
     @DisplayName("Invalid writer plug-ins fail with a diagnostic for the affected part")
-    @CsvSource({
-            "WorksheetWriterWithoutWorksheetContract, Worksheet writer plug-in does not implement WorksheetWriter",
-            "NullStyleWriter, A writer plug-in returned no XML element for package part xl/styles.xml",
-            "AddWorksheetAfterRegistration, No package part was registered for worksheet index 1",
-            "AddThemeAfterRegistration, Package part was not registered: /xl/theme/theme1.xml"
-    })
+    @CsvSource(
+            {
+                    "WorksheetWriterWithoutWorksheetContract, Worksheet writer plug-in does not implement " +
+                            "WorksheetWriter",
+                    "NullStyleWriter, A writer plug-in returned no XML element for package part xl/styles.xml",
+                    "AddWorksheetAfterRegistration, No package part was registered for worksheet index 1",
+                    "AddThemeAfterRegistration, Package part was not registered: /xl/theme/theme1.xml"
+            }
+    )
     void invalidWriterPluginTest(String pluginType, String expectedMessage) throws Exception {
         initialize(nestedPluginType(pluginType, PluginWriter.class));
         Workbook workbook = new Workbook("sheet1");
@@ -100,9 +103,12 @@ public class ReplacingWriterPluginsTest extends WriterPluginTestSupport {
         IOException failure = assertThrows(IOException.class, () -> saveWorkbook(new Workbook("sheet1")));
 
         PluginLoadingException cause = assertInstanceOf(PluginLoadingException.class, failure.getCause());
-        assertEquals("Plug-in " + IncompatibleStyleWriter.class.getName()
-                + " registered for " + PluginUUID.STYLE_WRITER + " does not implement " + PluginWriter.class.getName(),
-                cause.getMessage());
+        assertEquals(
+                "Plug-in " + IncompatibleStyleWriter.class.getName()
+                        + " registered for " + PluginUUID.STYLE_WRITER + " does not implement " +
+                        PluginWriter.class.getName(),
+                cause.getMessage()
+        );
     }
 
     @Test
@@ -140,7 +146,10 @@ public class ReplacingWriterPluginsTest extends WriterPluginTestSupport {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "TEST_LATE_WORKSHEET", queueUuid = PluginUUID.WRITER_PREPENDING_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "TEST_LATE_WORKSHEET",
+            queueUuid = PluginUUID.WRITER_PREPENDING_QUEUE
+    )
     public static class AddWorksheetAfterRegistration extends ReplaceStyleWriter {
         @Override
         public void execute() {
@@ -148,7 +157,10 @@ public class ReplacingWriterPluginsTest extends WriterPluginTestSupport {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "TEST_LATE_THEME", queueUuid = PluginUUID.WRITER_PREPENDING_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "TEST_LATE_THEME",
+            queueUuid = PluginUUID.WRITER_PREPENDING_QUEUE
+    )
     public static class AddThemeAfterRegistration extends ReplaceStyleWriter {
         @Override
         public void execute() {

@@ -12,11 +12,11 @@ import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.FormattableText;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.SortableMap;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.BaseWriter;
-import ch.rabanti.nanoxlsx4j.writer.internal.structures.SortedMap;
 import ch.rabanti.nanoxlsx4j.registry.NanoXlsxPlugin;
 import ch.rabanti.nanoxlsx4j.registry.PluginUUID;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlElement;
+import ch.rabanti.nanoxlsx4j.writer.internal.structures.SortedMap;
 
 /**
  * Generates the shared string table XML part of an XLSX file.
@@ -77,6 +77,6 @@ class SharedStringWriter implements ch.rabanti.nanoxlsx4j.internal.interfaces.wr
         }
 
         WriterPluginHandler.handleInlineQueuePlugins(
-            sst, workbook, PluginUUID.SHARED_STRINGS_INLINE_WRITER);
+                sst, workbook, PluginUUID.SHARED_STRINGS_INLINE_WRITER);
     }
 }

@@ -84,8 +84,10 @@ class AddNextCellFormulaTest {
         WorksheetTest.assertAddedCell(worksheet, 2, "D3", Cell.CellType.FORMULA, mixedStyle, "=B2", 3, 3);
     }
 
-    @DisplayName("Test of the addNextCell function for a nested cell object and active worksheet style, if the cell " +
-            "is a formula")
+    @DisplayName(
+            "Test of the addNextCell function for a nested cell object and active worksheet style, if the cell " +
+                    "is a formula"
+    )
     @Test()
     void addNextCellFormulaTest7() {
         worksheet = WorksheetTest.initWorksheet(

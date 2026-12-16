@@ -27,7 +27,7 @@ import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlElement;
 class MetadataCoreWriter implements PluginWriter {
 
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
-        DateTimeFormatter.ofPattern("yyyy-MM-dd'T'hh:mm:ss'Z'");
+            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'hh:mm:ss'Z'");
 
     private Workbook workbook;
     private XmlElement properties;
@@ -62,7 +62,7 @@ class MetadataCoreWriter implements PluginWriter {
         properties = XmlElement.createElement("coreProperties", "cp");
         properties.addNameSpaceAttribute("dc", "xmlns", "http://purl.org/dc/elements/1.1/");
         properties.addNameSpaceAttribute(
-            "cp", "xmlns", "http://schemas.openxmlformats.org/package/2006/metadata/core-properties");
+                "cp", "xmlns", "http://schemas.openxmlformats.org/package/2006/metadata/core-properties");
         properties.addNameSpaceAttribute("dcterms", "xmlns", "http://purl.org/dc/terms/");
         properties.addNameSpaceAttribute("xsi", "xmlns", "http://www.w3.org/2001/XMLSchema-instance");
 
@@ -84,6 +84,6 @@ class MetadataCoreWriter implements PluginWriter {
         properties.addChildElementWithValue("contentStatus", metadata.getContentStatus(), "cp");
 
         WriterPluginHandler.handleInlineQueuePlugins(
-            properties, workbook, PluginUUID.METADATA_CORE_INLINE_WRITER);
+                properties, workbook, PluginUUID.METADATA_CORE_INLINE_WRITER);
     }
 }

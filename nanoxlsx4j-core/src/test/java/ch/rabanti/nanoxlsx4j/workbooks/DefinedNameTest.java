@@ -114,12 +114,14 @@ public class DefinedNameTest {
 
     @ParameterizedTest(name = "{0}, worksheet scope = {1}")
     @DisplayName("Test of addDefinedNameCell overloads for coordinates and Address without a comment")
-    @CsvSource({
-        "coordinates, false",
-        "coordinates, true",
-        "Address, false",
-        "Address, true"
-    })
+    @CsvSource(
+            {
+                    "coordinates, false",
+                    "coordinates, true",
+                    "Address, false",
+                    "Address, true"
+            }
+    )
     void addDefinedNameCellWithoutCommentTest(String addressForm, boolean worksheetScoped) {
         Workbook workbook = new Workbook("Target");
         Worksheet target = workbook.getCurrentWorksheet();
@@ -172,7 +174,13 @@ public class DefinedNameTest {
 
     @ParameterizedTest(name = "{0}")
     @DisplayName("Test of worksheet-scoped addDefinedNameRange overloads without a comment")
-    @CsvSource({"range string", "endpoint addresses", "coordinates", "Range object"})
+    @CsvSource(
+            {
+                    "range string",
+                    "endpoint addresses",
+                    "coordinates",
+                    "Range object"}
+    )
     void addDefinedNameRangeWithWorksheetScopeTest(String addressForm) {
         Workbook workbook = new Workbook("Target");
         Worksheet target = workbook.getCurrentWorksheet();

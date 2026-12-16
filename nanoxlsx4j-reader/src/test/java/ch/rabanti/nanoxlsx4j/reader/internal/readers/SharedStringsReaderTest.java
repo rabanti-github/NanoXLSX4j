@@ -10,11 +10,11 @@ import java.lang.reflect.InvocationTargetException;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 
 class SharedStringsReaderTest {
     @Test
@@ -54,8 +54,10 @@ class SharedStringsReaderTest {
     @DisplayName("The shared strings reader rejects an unclosed item without adding its partial value")
     void unclosedSharedStringTest() {
         SharedStringsReader reader = new SharedStringsReader();
-        reader.init(ReaderXmlFixtures.truncatedXml("sst", ReaderXmlFixtures.SPREADSHEET_NAMESPACE, "<si><t>partial</t>"),
-                new Workbook("sheet1"), new ReaderOptions(), null);
+        reader.init(
+                ReaderXmlFixtures.truncatedXml("sst", ReaderXmlFixtures.SPREADSHEET_NAMESPACE, "<si><t>partial</t>"),
+                new Workbook("sheet1"), new ReaderOptions(), null
+        );
 
         UncheckedIOException failure = assertThrows(UncheckedIOException.class, reader::execute);
 
@@ -74,8 +76,10 @@ class SharedStringsReaderTest {
                 "<si><t>partial</t></si>", "t");
         try {
             exhaustedCursor.nextTag();
-            InvocationTargetException failure = assertThrows(InvocationTargetException.class,
-                    () -> readSharedString.invoke(new SharedStringsReader(), exhaustedCursor, new StringBuilder()));
+            InvocationTargetException failure = assertThrows(
+                    InvocationTargetException.class,
+                    () -> readSharedString.invoke(new SharedStringsReader(), exhaustedCursor, new StringBuilder())
+            );
 
             XMLStreamException cause = assertInstanceOf(XMLStreamException.class, failure.getCause());
             assertTrue(cause.getMessage().contains("Unexpected end of XML while reading a shared string item"));

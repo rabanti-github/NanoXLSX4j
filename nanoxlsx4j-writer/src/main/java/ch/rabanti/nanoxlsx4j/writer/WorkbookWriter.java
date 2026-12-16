@@ -65,7 +65,7 @@ public final class WorkbookWriter {
      * Saves a workbook to a path while preserving its configured filename.
      *
      * @param workbook workbook to save
-     * @param path destination path
+     * @param path     destination path
      * @throws IOException if the workbook cannot be written
      */
     public static void saveAs(Workbook workbook, Path path) throws IOException {
@@ -89,7 +89,7 @@ public final class WorkbookWriter {
      * Saves a workbook asynchronously to a path while preserving its configured filename.
      *
      * @param workbook workbook to save
-     * @param path destination path
+     * @param path     destination path
      * @return future for the save operation
      */
     public static CompletableFuture<Void> saveAsAsync(Workbook workbook, Path path) {
@@ -102,7 +102,7 @@ public final class WorkbookWriter {
      * Saves a workbook to a stream and closes it on success or failure.
      *
      * @param workbook workbook to save
-     * @param stream destination stream
+     * @param stream   destination stream
      * @throws IOException if the workbook cannot be written
      */
     public static void saveAsStream(Workbook workbook, OutputStream stream) throws IOException {
@@ -112,8 +112,8 @@ public final class WorkbookWriter {
     /**
      * Saves a workbook to a stream with explicit ownership.
      *
-     * @param workbook workbook to save
-     * @param stream destination stream
+     * @param workbook  workbook to save
+     * @param stream    destination stream
      * @param leaveOpen whether the caller retains ownership of the stream
      * @throws IOException if the workbook cannot be written
      */
@@ -125,7 +125,7 @@ public final class WorkbookWriter {
      * Saves a workbook asynchronously to a stream and closes it on success or failure.
      *
      * @param workbook workbook to save
-     * @param stream destination stream
+     * @param stream   destination stream
      * @return future for the save operation
      */
     public static CompletableFuture<Void> saveAsStreamAsync(Workbook workbook, OutputStream stream) {
@@ -135,8 +135,8 @@ public final class WorkbookWriter {
     /**
      * Saves a workbook asynchronously to a stream with explicit ownership.
      *
-     * @param workbook workbook to save
-     * @param stream destination stream
+     * @param workbook  workbook to save
+     * @param stream    destination stream
      * @param leaveOpen whether the caller retains ownership of the stream
      * @return future for the save operation
      */

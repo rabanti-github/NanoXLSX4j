@@ -216,24 +216,27 @@ public class MetadataTest {
 
     @ParameterizedTest
     @NullSource
-    @ValueSource(strings = {
-        "other.property=1",
-        "build.version=invalid",
-        "build.version=2147483648.1.0",
-        "build.version=100000.1.0"
-    })
+    @ValueSource(
+            strings = {
+                    "other.property=1",
+                    "build.version=invalid",
+                    "build.version=2147483648.1.0",
+                    "build.version=100000.1.0"
+            }
+    )
     @DisplayName("The default application version falls back to 3.0 for missing or invalid build version data")
     void defaultApplicationVersionFallsBackForMissingOrInvalidVersionTest(String properties)
             throws IOException, ReflectiveOperationException {
         InputStream resource = properties == null ? null
-            : new ByteArrayInputStream(properties.getBytes(StandardCharsets.ISO_8859_1));
+                : new ByteArrayInputStream(properties.getBytes(StandardCharsets.ISO_8859_1));
 
         assertEquals("3.0", loadDefaultApplicationVersion(resource));
     }
 
     @Test
     @DisplayName("The default application version falls back to 3.0 when reading version.properties fails")
-    void defaultApplicationVersionFallsBackWhenReadingVersionFailsTest() throws IOException, ReflectiveOperationException {
+    void defaultApplicationVersionFallsBackWhenReadingVersionFailsTest()
+            throws IOException, ReflectiveOperationException {
         InputStream resource = new InputStream() {
             @Override
             public int read() throws IOException {
@@ -248,7 +251,7 @@ public class MetadataTest {
     @DisplayName("The default application version converts a Maven snapshot version from version.properties")
     void defaultApplicationVersionUsesVersionResourceTest() throws IOException, ReflectiveOperationException {
         InputStream resource = new ByteArrayInputStream(
-            "build.version=2.3.4-SNAPSHOT".getBytes(StandardCharsets.ISO_8859_1));
+                "build.version=2.3.4-SNAPSHOT".getBytes(StandardCharsets.ISO_8859_1));
 
         assertEquals("2.34", loadDefaultApplicationVersion(resource));
     }
@@ -265,8 +268,10 @@ public class MetadataTest {
         Class<?> metadataClass = new SecureClassLoader(Metadata.class.getClassLoader()) {
             Class<?> defineMetadata() {
                 // Preserve the code source so JaCoCo instruments this definition too.
-                return defineClass(Metadata.class.getName(), classBytes, 0, classBytes.length,
-                    Metadata.class.getProtectionDomain().getCodeSource());
+                return defineClass(
+                        Metadata.class.getName(), classBytes, 0, classBytes.length,
+                        Metadata.class.getProtectionDomain().getCodeSource()
+                );
             }
 
             @Override

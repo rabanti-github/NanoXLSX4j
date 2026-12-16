@@ -194,7 +194,8 @@ public class Style extends AbstractStyle {
      */
     @Override
     public AbstractStyle copy() {
-        ensureComponentsPresent("The style could not be copied because one or more components are missing as references");
+        ensureComponentsPresent(
+                "The style could not be copied because one or more components are missing as references");
 
         Style copy = new Style();
         copy.currentBorder = currentBorder.copyBorder();

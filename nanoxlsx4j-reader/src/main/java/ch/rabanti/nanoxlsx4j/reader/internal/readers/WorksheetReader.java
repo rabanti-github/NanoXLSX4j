@@ -8,6 +8,10 @@
 
 package ch.rabanti.nanoxlsx4j.reader.internal.readers;
 
+import static ch.rabanti.nanoxlsx4j.utils.ParserUtils.parseFloat;
+import static ch.rabanti.nanoxlsx4j.utils.ParserUtils.parseInt;
+import static ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils.readElementText;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -34,14 +38,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 
 import org.w3c.dom.Element;
-
 import ch.rabanti.nanoxlsx4j.Address;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.Cell.CellType;
@@ -60,6 +62,8 @@ import ch.rabanti.nanoxlsx4j.internal.interfaces.Options;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.PasswordReader;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
+import ch.rabanti.nanoxlsx4j.reader.internal.structures.StyleReaderContainer;
+import ch.rabanti.nanoxlsx4j.reader.internal.structures.WorksheetDefinition;
 import ch.rabanti.nanoxlsx4j.registry.NanoXlsxPlugin;
 import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
 import ch.rabanti.nanoxlsx4j.registry.PluginUUID;
@@ -68,12 +72,6 @@ import ch.rabanti.nanoxlsx4j.styles.Style;
 import ch.rabanti.nanoxlsx4j.utils.DataUtils;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils;
-import ch.rabanti.nanoxlsx4j.reader.internal.structures.StyleReaderContainer;
-import ch.rabanti.nanoxlsx4j.reader.internal.structures.WorksheetDefinition;
-
-import static ch.rabanti.nanoxlsx4j.utils.ParserUtils.parseFloat;
-import static ch.rabanti.nanoxlsx4j.utils.ParserUtils.parseInt;
-import static ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils.readElementText;
 
 /** Reads a worksheet entry and attaches it to the workbook. */
 @NanoXlsxPlugin(pluginUuid = PluginUUID.WORKSHEET_READER)
@@ -82,7 +80,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
     private static final double MAX_OA_DATE = 2958465.999988426;
     private static final MathContext ONE_SIGNIFICANT_DIGIT = new MathContext(1, RoundingMode.HALF_EVEN);
     private static final Pattern DURATION = Pattern.compile(
-        "(-)?(?:(\\d+)\\.)?(\\d+):(\\d{1,2})(?::(\\d{1,2})(?:\\.(\\d{1,9}))?)?");
+            "(-)?(?:(\\d+)\\.)?(\\d+):(\\d{1,2})(?::(\\d{1,2})(?:\\.(\\d{1,9}))?)?");
 
     private InputStream stream;
     private Workbook workbook;
@@ -163,8 +161,9 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         try (InputStream entry = stream) {
             processStyles();
             WorksheetDefinition definition = workbook.getAuxiliaryData().getData(
-                PluginUUID.WORKBOOK_READER, PluginUUID.WORKSHEET_DEFINITION_ENTITY,
-                currentWorksheetId, WorksheetDefinition.class);
+                    PluginUUID.WORKBOOK_READER, PluginUUID.WORKSHEET_DEFINITION_ENTITY,
+                    currentWorksheetId, WorksheetDefinition.class
+            );
             if (definition == null) {
                 throw new IOException("No worksheet definition was found at index " + currentWorksheetId);
             }
@@ -172,33 +171,38 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             sheet.setHidden(definition.isHidden());
 
             // Archive-backed callbacks reopen the entry. Standalone callbacks need an in-memory replay.
-            try (InputStream input = inlinePluginHandler == null
-                    || inlinePluginHandler instanceof ReaderPluginHandler.EntryReplay ? null
-                    : new ByteArrayInputStream(entry.readAllBytes())) {
+            try (
+                    InputStream input = inlinePluginHandler == null
+                            || inlinePluginHandler instanceof ReaderPluginHandler.EntryReplay ? null
+                            : new ByteArrayInputStream(entry.readAllBytes())
+            ) {
                 readWorksheet(input == null ? entry : input, sheet);
                 Integer selected = workbook.getAuxiliaryData().getData(
-                    PluginUUID.WORKBOOK_READER, PluginUUID.SELECTED_WORKSHEET_ENTITY, Integer.class);
+                        PluginUUID.WORKBOOK_READER, PluginUUID.SELECTED_WORKSHEET_ENTITY, Integer.class);
                 workbook.addImportedWorksheet(sheet, Objects.requireNonNullElse(selected, 0) == currentWorksheetId);
                 if (inlinePluginHandler != null) {
                     if (input != null) {
                         input.reset();
                     }
                     inlinePluginHandler.handle(
-                        input == null ? entry : input, workbook,
-                        PluginUUID.WORKSHEET_INLINE_READER, options, currentWorksheetId);
+                            input == null ? entry : input, workbook,
+                            PluginUUID.WORKSHEET_INLINE_READER, options, currentWorksheetId
+                    );
                 }
             }
         } catch (NotSupportedContentException | UncheckedIOException exception) {
             throw exception;
         } catch (Exception exception) {
-            throw new UncheckedIOException("The worksheet XML entry could not be read.",
-                exception instanceof IOException io ? io : new IOException(exception));
+            throw new UncheckedIOException(
+                    "The worksheet XML entry could not be read.",
+                    exception instanceof IOException io ? io : new IOException(exception)
+            );
         }
     }
 
     private void processStyles() {
         StyleReaderContainer container = workbook.getAuxiliaryData().getData(
-            PluginUUID.STYLE_READER, PluginUUID.STYLE_ENTITY, StyleReaderContainer.class);
+                PluginUUID.STYLE_READER, PluginUUID.STYLE_ENTITY, StyleReaderContainer.class);
         if (container == styleContainer) {
             return;
         }
@@ -209,7 +213,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                 Style style = container.getStyle(i);
                 var format = style.getCurrentNumberFormat().getNumber();
                 CellType type = NumberFormat.isDateFormat(format) ? CellType.DATE
-                    : NumberFormat.isTimeFormat(format) ? CellType.TIME : CellType.NUMBER;
+                        : NumberFormat.isTimeFormat(format) ? CellType.TIME : CellType.NUMBER;
                 styles.put(Integer.toString(i), new ImportedStyle(style, type));
             }
         }
@@ -254,7 +258,8 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                             sheet.setAutoFilter(range.startAddress().column(), range.endAddress().column());
                         }
                     }
-                    default -> { }
+                    default -> {
+                    }
                 }
             }
         } finally {
@@ -276,8 +281,12 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                 }
                 String height = attribute(reader, "ht");
                 if (height != null) {
-                    sheet.setRowHeight(row, dimension(parseFloat(height), Worksheet.MIN_ROW_HEIGHT,
-                        Worksheet.MAX_ROW_HEIGHT, "row height"));
+                    sheet.setRowHeight(
+                            row, dimension(
+                                    parseFloat(height), Worksheet.MIN_ROW_HEIGHT,
+                                    Worksheet.MAX_ROW_HEIGHT, "row height"
+                            )
+                    );
                 }
             }
             while (nextChild(reader, "row")) {
@@ -307,8 +316,12 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                     sheet.setColumnDefaultStyle(column, style.style());
                 }
                 if (width != Worksheet.DEFAULT_WORKSHEET_COLUMN_WIDTH) {
-                    sheet.setColumnWidth(column, dimension(width, Worksheet.MIN_COLUMN_WIDTH,
-                        Worksheet.MAX_COLUMN_WIDTH, "column width"));
+                    sheet.setColumnWidth(
+                            column, dimension(
+                                    width, Worksheet.MIN_COLUMN_WIDTH,
+                                    Worksheet.MAX_COLUMN_WIDTH, "column width"
+                            )
+                    );
                 }
                 if (hidden) {
                     sheet.addHiddenColumn(column);
@@ -330,7 +343,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                 continue;
             }
             sheet.setViewType(Worksheet.getSheetViewTypeEnum(
-                Objects.requireNonNullElse(attribute(reader, "view"), "")));
+                    Objects.requireNonNullElse(attribute(reader, "view"), "")));
             String zoom = attribute(reader, "zoomScale");
             if (zoom != null) {
                 sheet.setZoomFactor(parseInt(zoom));
@@ -353,7 +366,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                     if (selection != null && !selection.isBlank()) {
                         for (String reference : selection.trim().split("\\s+")) {
                             sheet.addSelectedCells(new Range(
-                                reference.contains(":") ? reference : reference + ":" + reference));
+                                    reference.contains(":") ? reference : reference + ":" + reference));
                         }
                     }
                 } else if (is(reader, "pane")) {
@@ -379,12 +392,14 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         String state = attribute(reader, "state");
         Address topLeft = new Address(Objects.requireNonNullElse(attribute(reader, "topLeftCell"), "A1"));
         var pane = Worksheet.getWorksheetPaneEnum(
-            Objects.requireNonNullElse(attribute(reader, "activePane"), "")).orElse(null);
+                Objects.requireNonNullElse(attribute(reader, "activePane"), "")).orElse(null);
         if ("frozen".equalsIgnoreCase(state) || "frozenSplit".equalsIgnoreCase(state)) {
             sheet.setSplit(x == null ? null : parseInt(x), y == null ? null : parseInt(y), true, topLeft, pane);
         } else {
-            sheet.setSplit(x == null ? null : DataUtils.getPaneSplitWidth(parseFloat(x)),
-                y == null ? null : DataUtils.getPaneSplitHeight(parseFloat(y)), topLeft, pane);
+            sheet.setSplit(
+                    x == null ? null : DataUtils.getPaneSplitWidth(parseFloat(x)),
+                    y == null ? null : DataUtils.getPaneSplitHeight(parseFloat(y)), topLeft, pane
+            );
         }
     }
 
@@ -400,11 +415,13 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         for (int i = 0; i < reader.getAttributeCount(); i++) {
             String prefix = reader.getAttributePrefix(i);
             String local = reader.getAttributeLocalName(i);
-            element.setAttribute(prefix == null || prefix.isEmpty() ? local : prefix + ":" + local,
-                reader.getAttributeValue(i));
+            element.setAttribute(
+                    prefix == null || prefix.isEmpty() ? local : prefix + ":" + local,
+                    reader.getAttributeValue(i)
+            );
         }
         PasswordReader passwordReader = PluginLoader.getPlugin(
-            PluginUUID.PASSWORD_READER, PasswordReader.class, new LegacyPasswordReader());
+                PluginUUID.PASSWORD_READER, PasswordReader.class, new LegacyPasswordReader());
         passwordReader.init(PasswordType.WORKSHEET_PROTECTION, readerOptions);
         passwordReader.readXmlAttributes(element);
         if (passwordReader.passwordIsSet()) {
@@ -439,7 +456,8 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                     }
                     inlineValue = inlineText.toString();
                 }
-                default -> { }
+                default -> {
+                }
             }
         }
         Cell cell;
@@ -467,8 +485,10 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                 default -> FormulaType.NORMAL;
             };
             FormulaData formula = cell.getFormula();
-            formula.setImportedMetadata(expression, kind, formulaRange,
-                cachedType == CellType.ERROR ? formulaError(cached) : cached, cachedType);
+            formula.setImportedMetadata(
+                    expression, kind, formulaRange,
+                    cachedType == CellType.ERROR ? formulaError(cached) : cached, cachedType
+            );
         } else {
             String raw = Objects.requireNonNullElse(inlineValue, Objects.requireNonNullElse(rawValue, ""));
             Object value = switch (type) {
@@ -477,7 +497,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                 case "e" -> formulaError(raw);
                 case "b" -> convertBoolean(raw, numeric(raw));
                 case "", "n" -> style != null && style.type() != CellType.NUMBER
-                    ? readTemporalSerial(raw, style.type()) : numeric(raw);
+                        ? readTemporalSerial(raw, style.type()) : numeric(raw);
                 default -> numeric(raw);
             };
             if (value == null && !raw.isEmpty()) {
@@ -494,7 +514,6 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         }
         sheet.addCell(cell, address.column(), address.row());
     }
-
 
     private Object enforceOptions(Object value, Address address) {
         if (address.row() < readerOptions.getEnforcingStartRowNumber()) {
@@ -654,7 +673,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         }
         if (type == CellType.DATE && value instanceof Duration duration) {
             return toDate(DataUtils.FIRST_ALLOWED_EXCEL_DATE.minusDays(1)
-                .plusSeconds(duration.toSeconds() % 86_400));
+                    .plusSeconds(duration.toSeconds() % 86_400));
         }
         if (value instanceof String text) {
             Object parsed = type == CellType.DATE ? parseDate(text) : parseDuration(text);
@@ -715,13 +734,18 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
         String pattern = readerOptions.getDateTimeFormat();
         Locale locale = readerOptions.getTemporalLocale();
         if (pattern != null && !pattern.isEmpty() && locale != null) {
-            return parseDate(text, new DateTimeFormatterBuilder().appendPattern(pattern)
-                .parseDefaulting(ChronoField.ERA, 1).toFormatter(locale).withResolverStyle(ResolverStyle.STRICT));
+            return parseDate(
+                    text, new DateTimeFormatterBuilder().appendPattern(pattern)
+                            .parseDefaulting(ChronoField.ERA, 1).toFormatter(locale)
+                            .withResolverStyle(ResolverStyle.STRICT)
+            );
         }
-        for (DateTimeFormatter formatter : List.of(DateTimeFormatter.ISO_LOCAL_DATE_TIME,
+        for (DateTimeFormatter formatter : List.of(
+                DateTimeFormatter.ISO_LOCAL_DATE_TIME,
                 DateTimeFormatter.ISO_LOCAL_DATE, DateTimeFormatter.ofPattern("uuuu-M-d[ H:m[:s]]", Locale.ROOT),
                 DateTimeFormatter.ofPattern("M.d.uuuu[ H:m[:s]]", Locale.ROOT),
-                DateTimeFormatter.ofPattern("M/d/uuuu[ H:m[:s]]", Locale.ROOT))) {
+                DateTimeFormatter.ofPattern("M/d/uuuu[ H:m[:s]]", Locale.ROOT)
+        )) {
             Date date = parseDate(text.strip(), formatter.withResolverStyle(ResolverStyle.STRICT));
             if (date != null) {
                 return date;
@@ -758,10 +782,10 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                 int minutes = Integer.parseInt(match.group(4));
                 int seconds = match.group(5) == null ? 0 : Integer.parseInt(match.group(5));
                 int nanos = match.group(6) == null ? 0
-                    : Integer.parseInt((match.group(6) + "000000000").substring(0, 9));
+                        : Integer.parseInt((match.group(6) + "000000000").substring(0, 9));
                 if (days < MAX_OA_DATE && hours < 24 && minutes < 60 && seconds < 60) {
                     return Duration.ofDays(days).plusHours(hours).plusMinutes(minutes)
-                        .plusSeconds(seconds).plusNanos(nanos);
+                            .plusSeconds(seconds).plusNanos(nanos);
                 }
             }
         } catch (NumberFormatException exception) {
@@ -776,7 +800,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             long days = fields.getLong(ChronoField.DAY_OF_MONTH);
             LocalTime time = LocalTime.from(fields);
             return days >= 0 && days < MAX_OA_DATE
-                ? Duration.ofDays(days).plusNanos(time.toNanoOfDay()) : null;
+                    ? Duration.ofDays(days).plusNanos(time.toNanoOfDay()) : null;
         } catch (DateTimeParseException exception) {
             return null;
         }
@@ -784,12 +808,12 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
 
     private static DateTimeFormatter durationFormatter(String pattern, Locale locale) {
         return new DateTimeFormatterBuilder()
-            .appendPattern(pattern.replace("\\", "").replace('h', 'H'))
-            .parseDefaulting(ChronoField.HOUR_OF_DAY, 0)
-            .parseDefaulting(ChronoField.MINUTE_OF_HOUR, 0)
-            .parseDefaulting(ChronoField.SECOND_OF_MINUTE, 0)
-            .parseDefaulting(ChronoField.DAY_OF_MONTH, 0)
-            .toFormatter(locale).withResolverStyle(ResolverStyle.STRICT);
+                .appendPattern(pattern.replace("\\", "").replace('h', 'H'))
+                .parseDefaulting(ChronoField.HOUR_OF_DAY, 0)
+                .parseDefaulting(ChronoField.MINUTE_OF_HOUR, 0)
+                .parseDefaulting(ChronoField.SECOND_OF_MINUTE, 0)
+                .parseDefaulting(ChronoField.DAY_OF_MONTH, 0)
+                .toFormatter(locale).withResolverStyle(ResolverStyle.STRICT);
     }
 
     private String toText(Object value) {
@@ -802,7 +826,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
             case Date date -> {
                 String pattern = readerOptions.getDateTimeFormat();
                 yield pattern == null || pattern.isEmpty() ? asDateTime(date).toString()
-                    : DateTimeFormatter.ofPattern(pattern, Locale.ROOT).format(asDateTime(date));
+                        : DateTimeFormatter.ofPattern(pattern, Locale.ROOT).format(asDateTime(date));
             }
             case Duration duration -> {
                 String pattern = readerOptions.getTimeSpanFormat();
@@ -810,7 +834,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                     yield duration.toString();
                 }
                 LocalTime time = LocalTime.MIDNIGHT.plusNanos(duration.toNanosPart())
-                    .plusSeconds(duration.toSeconds());
+                        .plusSeconds(duration.toSeconds());
                 var fields = new TemporalAccessor() {
                     @Override
                     public boolean isSupported(TemporalField field) {
@@ -820,7 +844,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
                     @Override
                     public long getLong(TemporalField field) {
                         return field == ChronoField.DAY_OF_MONTH
-                            ? duration.toDays() : time.getLong(field);
+                                ? duration.toDays() : time.getLong(field);
                     }
                 };
                 yield durationFormatter(pattern, Locale.ROOT).format(fields);
@@ -859,7 +883,7 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
 
     private static boolean validDate(LocalDateTime date) {
         return !date.isBefore(DataUtils.FIRST_ALLOWED_EXCEL_DATE)
-            && !date.isAfter(DataUtils.LAST_ALLOWED_EXCEL_DATE);
+                && !date.isAfter(DataUtils.LAST_ALLOWED_EXCEL_DATE);
     }
 
     private static LocalDateTime asDateTime(Date date) {
@@ -873,11 +897,12 @@ class WorksheetReader implements ch.rabanti.nanoxlsx4j.internal.interfaces.reade
     private String resolveSharedString(String raw) {
         if (sharedStrings == null) {
             throw new UncheckedIOException(new IOException(
-                "The worksheet contains a shared-string cell, but no shared strings relationship was found for the workbook."));
+                    "The worksheet contains a shared-string cell, but no shared strings relationship was found for " +
+                            "the workbook."));
         }
         int index = ParserUtils.tryParseInt(raw).orElse(-1);
         return index >= 0 && index < sharedStrings.size()
-            ? Objects.requireNonNullElse(sharedStrings.get(index), raw) : raw;
+                ? Objects.requireNonNullElse(sharedStrings.get(index), raw) : raw;
     }
 
     private static FormulaError formulaError(String raw) {

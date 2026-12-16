@@ -28,9 +28,9 @@ import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils;
 class MetadataCoreReader implements DocumentReader {
 
     private static final String DOCUMENT_TYPE =
-        "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties";
+            "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties";
     private static final String READ_ERROR_MESSAGE =
-        "The XML entry could not be read from the input stream. Please see the cause.";
+            "The XML entry could not be read from the input stream. Please see the cause.";
 
     private InputStream stream;
     private Workbook workbook;
@@ -81,7 +81,8 @@ class MetadataCoreReader implements DocumentReader {
             InputStream stream,
             Workbook workbook,
             Options readerOptions,
-            InlineReaderHandler inlinePluginHandler) {
+            InlineReaderHandler inlinePluginHandler
+    ) {
         this.stream = stream;
         this.workbook = workbook;
         this.options = readerOptions;
@@ -114,7 +115,7 @@ class MetadataCoreReader implements DocumentReader {
                 }
                 if (inlinePluginHandler != null) {
                     inlinePluginHandler.handle(
-                        input, workbook, PluginUUID.METADATA_CORE_INLINE_READER, options, null);
+                            input, workbook, PluginUUID.METADATA_CORE_INLINE_READER, options, null);
                 }
             } finally {
                 reader.close();

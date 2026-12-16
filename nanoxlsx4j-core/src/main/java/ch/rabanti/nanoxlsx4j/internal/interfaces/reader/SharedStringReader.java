@@ -8,9 +8,9 @@
 
 package ch.rabanti.nanoxlsx4j.internal.interfaces.reader;
 
-import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
-
 import java.util.List;
+
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 
 /**
  * Interface, used by shared string readers

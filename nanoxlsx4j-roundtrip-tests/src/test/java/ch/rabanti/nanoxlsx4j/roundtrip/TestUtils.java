@@ -9,8 +9,8 @@ import java.util.zip.ZipInputStream;
 
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.Workbook;
-import ch.rabanti.nanoxlsx4j.styles.Style;
 import ch.rabanti.nanoxlsx4j.reader.WorkbookReader;
+import ch.rabanti.nanoxlsx4j.styles.Style;
 import ch.rabanti.nanoxlsx4j.writer.WorkbookWriter;
 
 public final class TestUtils {
@@ -31,7 +31,7 @@ public final class TestUtils {
 
     public static String readZipEntry(byte[] archive, String name) throws IOException {
         try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(archive))) {
-            for (ZipEntry entry; (entry = zip.getNextEntry()) != null;) {
+            for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
                 if (name.equals(entry.getName())) {
                     return new String(zip.readAllBytes(), StandardCharsets.UTF_8);
                 }

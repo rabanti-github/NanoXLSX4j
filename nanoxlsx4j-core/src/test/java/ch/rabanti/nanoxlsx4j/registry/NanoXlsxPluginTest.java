@@ -10,7 +10,6 @@ package ch.rabanti.nanoxlsx4j.registry;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -57,7 +56,10 @@ class NanoXlsxPluginTest {
     private static class ReplacementPlugin {
     }
 
-    @NanoXlsxPlugin(pluginUuid = "UUID-123", order = 10)
+    @NanoXlsxPlugin(
+            pluginUuid = "UUID-123",
+            order = 10
+    )
     private static class OrderedReplacementPlugin {
     }
 }

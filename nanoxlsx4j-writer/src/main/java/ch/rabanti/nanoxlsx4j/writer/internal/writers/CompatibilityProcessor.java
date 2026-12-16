@@ -71,9 +71,9 @@ class CompatibilityProcessor implements PluginWriteProcessor {
         boolean externalLinksExist = writeContext.getWorkbook().getFeatures().containsExternalLink();
         if (externalLinksExist && !writeContext.ssFeaturePrepared(PluginUUID.WRITE_EXTERNAL_LINK_FEATURE)) {
             throw new NotSupportedContentException(
-                "The workbook contains external links in defined names or cell formulas, but no compatible writer "
-                    + "plug-in is capable to write such links. Note: Consider adding the package "
-                    + "NanoXLSX.Compatibility. ");
+                    "The workbook contains external links in defined names or cell formulas, but no compatible writer "
+                            + "plug-in is capable to write such links. Note: Consider adding the package "
+                            + "NanoXLSX.Compatibility. ");
         }
     }
 }

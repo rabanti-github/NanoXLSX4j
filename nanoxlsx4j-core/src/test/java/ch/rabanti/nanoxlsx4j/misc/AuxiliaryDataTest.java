@@ -512,6 +512,7 @@ class AuxiliaryDataTest {
 
         /**
          * Helper method to map a test value
+         *
          * @param value Value to map
          * @return Mapped value in the expected type
          */

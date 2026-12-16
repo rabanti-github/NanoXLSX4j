@@ -39,9 +39,10 @@ public class SortedMap implements SortableMap {
 
     /**
      * Gets the keys of the map as Iterable
+     *
      * @return Iterable of keys
      */
-    public Iterable<FormattableText> getKeys(){
+    public Iterable<FormattableText> getKeys() {
         return keys;
     }
 

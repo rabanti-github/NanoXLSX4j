@@ -8,34 +8,38 @@
 
 package ch.rabanti.nanoxlsx4j.misc;
 
-import ch.rabanti.nanoxlsx4j.LegacyPassword;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import ch.rabanti.nanoxlsx4j.LegacyPassword;
 
 public class LegacyPasswordTest {
 
     @ParameterizedTest
     @DisplayName("Test of the generateLegacyPasswordHash function (legacy)")
-    @CsvSource(value = {
-            "x|CEBA",
-            "Test@1-2,3!|F767",
-            "' '|CE0A",
-            "''|''",
-            "NULL|''"
-    }, delimiter = '|', nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "x|CEBA",
+                    "Test@1-2,3!|F767",
+                    "' '|CE0A",
+                    "''|''",
+                    "NULL|''"
+            },
+            delimiter = '|',
+            nullValues = "NULL"
+    )
     public void generatePasswordHashTest(String givenPassword, String expectedHash) {
         String hash = LegacyPassword.generateLegacyPasswordHash(givenPassword);
         assertEquals(expectedHash, hash);
@@ -52,10 +56,12 @@ public class LegacyPasswordTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getType and setType methods (legacy)")
-    @CsvSource({
-            "WORKBOOK_PROTECTION, WORKSHEET_PROTECTION",
-            "WORKSHEET_PROTECTION, WORKBOOK_PROTECTION"
-    })
+    @CsvSource(
+            {
+                    "WORKBOOK_PROTECTION, WORKSHEET_PROTECTION",
+                    "WORKSHEET_PROTECTION, WORKBOOK_PROTECTION"
+            }
+    )
     public void passwordTypeTest(LegacyPassword.PasswordType initialType, LegacyPassword.PasswordType type) {
         LegacyPassword password = new LegacyPassword(initialType);
         assertEquals(initialType, password.getType());
@@ -65,7 +71,14 @@ public class LegacyPasswordTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getPasswordHash and setPasswordHash methods (legacy)")
-    @CsvSource(value = {"CEBA", "''", "NULL", "0000"}, nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "CEBA",
+                    "''",
+                    "NULL",
+                    "0000"},
+            nullValues = "NULL"
+    )
     public void passwordHashTest(String passwordHash) {
         LegacyPassword password = new LegacyPassword(LegacyPassword.PasswordType.WORKBOOK_PROTECTION);
         assertNull(password.getPasswordHash());
@@ -75,14 +88,18 @@ public class LegacyPasswordTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getPassword and setPassword functions (legacy)")
-    @CsvSource(value = {
-            "test|test",
-            "0123|0123",
-            "#@éü|#@éü",
-            "' '|' '",
-            "NULL|NULL",
-            "''|NULL"
-    }, delimiter = '|', nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "test|test",
+                    "0123|0123",
+                    "#@éü|#@éü",
+                    "' '|' '",
+                    "NULL|NULL",
+                    "''|NULL"
+            },
+            delimiter = '|',
+            nullValues = "NULL"
+    )
     public void getAndSetPasswordTest(String givenPassword, String expectedPassword) {
         LegacyPassword password = new LegacyPassword(LegacyPassword.PasswordType.WORKBOOK_PROTECTION);
         assertNull(password.getPassword());
@@ -92,13 +109,17 @@ public class LegacyPasswordTest {
 
     @ParameterizedTest
     @DisplayName("Test of the unsetPassword function (legacy)")
-    @CsvSource(value = {
-            "CEBA|true",
-            "''|false",
-            "#@éü|true",
-            "NULL|false",
-            "0000|true"
-    }, delimiter = '|', nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "CEBA|true",
+                    "''|false",
+                    "#@éü|true",
+                    "NULL|false",
+                    "0000|true"
+            },
+            delimiter = '|',
+            nullValues = "NULL"
+    )
     public void unsetPasswordTest(String plainText, boolean expectedPasswordSet) {
         LegacyPassword password = new LegacyPassword(LegacyPassword.PasswordType.WORKBOOK_PROTECTION);
         assertNull(password.getPasswordHash());
@@ -121,13 +142,17 @@ public class LegacyPasswordTest {
 
     @ParameterizedTest
     @DisplayName("Test of the passwordIsSet function (legacy)")
-    @CsvSource(value = {
-            "CEBA|true",
-            "''|false",
-            "#@éü|true",
-            "NULL|false",
-            "0000|true"
-    }, delimiter = '|', nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "CEBA|true",
+                    "''|false",
+                    "#@éü|true",
+                    "NULL|false",
+                    "0000|true"
+            },
+            delimiter = '|',
+            nullValues = "NULL"
+    )
     public void passwordIsSetTest(String passwordHash, boolean expectedPasswordSet) {
         LegacyPassword password = new LegacyPassword(LegacyPassword.PasswordType.WORKBOOK_PROTECTION);
         password.setPasswordHash(passwordHash);
@@ -136,7 +161,15 @@ public class LegacyPasswordTest {
 
     @ParameterizedTest
     @DisplayName("Test of the copyFromTest function (legacy)")
-    @CsvSource(value = {"CEBA", "''", "#@éü", "NULL", "0000"}, nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "CEBA",
+                    "''",
+                    "#@éü",
+                    "NULL",
+                    "0000"},
+            nullValues = "NULL"
+    )
     public void copyFromTest(String plainText) {
         LegacyPassword source = new LegacyPassword(LegacyPassword.PasswordType.WORKSHEET_PROTECTION);
         source.setPassword(plainText);

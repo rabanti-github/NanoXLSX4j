@@ -16,26 +16,30 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 class AppendAnnotationTest {
 
     @ParameterizedTest
     @DisplayName("Test of the AppendAttribute, applied to a dummy class")
-    @CsvSource({
-            "appendProperty, true, false, false",
-            "appendPropertyNonIgnore, true, false, false",
-            "ignoreProperty, true, true, false",
-            "nestedProperty, true, false, true",
-            "nonNestedProperty, true, false, false",
-            "undefinedProperty, false, false, false"
-    })
-    void appendAttributeTest1(String propertyName, boolean expectedAttribute, boolean expectedIgnore,
-            boolean expectedNested) {
+    @CsvSource(
+            {
+                    "appendProperty, true, false, false",
+                    "appendPropertyNonIgnore, true, false, false",
+                    "ignoreProperty, true, true, false",
+                    "nestedProperty, true, false, true",
+                    "nonNestedProperty, true, false, false",
+                    "undefinedProperty, false, false, false"
+            }
+    )
+    void appendAttributeTest1(
+            String propertyName, boolean expectedAttribute, boolean expectedIgnore,
+            boolean expectedNested
+    ) {
         Field[] fields = DummyClass.class.getDeclaredFields();
         boolean propertyFound = false;
         for (Field field : fields) {

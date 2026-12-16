@@ -39,7 +39,7 @@ public final class WorkbookReader {
      * Loads an XLSX file using the supplied reader options.
      *
      * @param filename path to the XLSX file
-     * @param options reader options, or {@code null} for defaults
+     * @param options  reader options, or {@code null} for defaults
      * @return loaded workbook with its filename set
      * @throws IOException if the workbook cannot be read
      */
@@ -61,7 +61,7 @@ public final class WorkbookReader {
     /**
      * Loads an XLSX stream using the supplied reader options. The reader closes the stream on success or failure.
      *
-     * @param stream stream containing the XLSX archive
+     * @param stream  stream containing the XLSX archive
      * @param options reader options, or {@code null} for defaults
      * @return loaded workbook
      * @throws IOException if the workbook cannot be read
@@ -84,9 +84,9 @@ public final class WorkbookReader {
      * Loads an XLSX file asynchronously.
      *
      * @param filename path to the XLSX file
-     * @param options reader options, or {@code null} for defaults
-     * @return future for the workbook with its filename set, or an exceptional result with
-     *         {@link UncheckedIOException} for an I/O failure
+     * @param options  reader options, or {@code null} for defaults
+     * @return future for the workbook with its filename set, or an exceptional result with {@link UncheckedIOException}
+     * for an I/O failure
      */
     public static CompletableFuture<Workbook> loadAsync(String filename, ReaderOptions options) {
         return XlsxReader.loadAsync(Objects.requireNonNull(filename, "filename"), options);
@@ -105,7 +105,7 @@ public final class WorkbookReader {
     /**
      * Loads an XLSX stream asynchronously. The reader takes ownership and closes the stream when loading finishes.
      *
-     * @param stream stream containing the XLSX archive
+     * @param stream  stream containing the XLSX archive
      * @param options reader options, or {@code null} for defaults
      * @return future for the workbook, or an exceptional result with {@link UncheckedIOException} for an I/O failure
      */

@@ -6,8 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.BaseColor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -15,6 +13,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.BaseColor;
 
 class SystemColorTest {
 
@@ -30,38 +30,40 @@ class SystemColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getter of the StringValue property")
-    @CsvSource({
-            "ACTIVE_BORDER, activeBorder",
-            "ACTIVE_CAPTION, activeCaption",
-            "APP_WORKSPACE, appWorkspace",
-            "BACKGROUND, background",
-            "BUTTON_FACE, btnFace",
-            "BUTTON_HIGHLIGHT, btnHighlight",
-            "BUTTON_SHADOW, btnShadow",
-            "BUTTON_TEXT, btnText",
-            "CAPTION_TEXT, captionText",
-            "GRADIENT_ACTIVE_CAPTION, gradientActiveCaption",
-            "GRADIENT_INACTIVE_CAPTION, gradientInactiveCaption",
-            "GRAY_TEXT, grayText",
-            "HIGHLIGHT, highlight",
-            "HIGHLIGHT_TEXT, highlightText",
-            "HOT_LIGHT, hotLight",
-            "INACTIVE_BORDER, inactiveBorder",
-            "INACTIVE_CAPTION, inactiveCaption",
-            "INACTIVE_CAPTION_TEXT, inactiveCaptionText",
-            "INFO_BACKGROUND, infoBk",
-            "INFO_TEXT, infoText",
-            "MENU, menu",
-            "MENU_BAR, menuBar",
-            "MENU_HIGHLIGHT, menuHighlight",
-            "MENU_TEXT, menuText",
-            "SCROLL_BAR, scrollBar",
-            "THREE_DIMENSIONAL_DARK_SHADOW, 3dDkShadow",
-            "THREE_DIMENSIONAL_LIGHT, 3dLight",
-            "WINDOW, window",
-            "WINDOW_FRAME, windowFrame",
-            "WINDOW_TEXT, windowText"
-    })
+    @CsvSource(
+            {
+                    "ACTIVE_BORDER, activeBorder",
+                    "ACTIVE_CAPTION, activeCaption",
+                    "APP_WORKSPACE, appWorkspace",
+                    "BACKGROUND, background",
+                    "BUTTON_FACE, btnFace",
+                    "BUTTON_HIGHLIGHT, btnHighlight",
+                    "BUTTON_SHADOW, btnShadow",
+                    "BUTTON_TEXT, btnText",
+                    "CAPTION_TEXT, captionText",
+                    "GRADIENT_ACTIVE_CAPTION, gradientActiveCaption",
+                    "GRADIENT_INACTIVE_CAPTION, gradientInactiveCaption",
+                    "GRAY_TEXT, grayText",
+                    "HIGHLIGHT, highlight",
+                    "HIGHLIGHT_TEXT, highlightText",
+                    "HOT_LIGHT, hotLight",
+                    "INACTIVE_BORDER, inactiveBorder",
+                    "INACTIVE_CAPTION, inactiveCaption",
+                    "INACTIVE_CAPTION_TEXT, inactiveCaptionText",
+                    "INFO_BACKGROUND, infoBk",
+                    "INFO_TEXT, infoText",
+                    "MENU, menu",
+                    "MENU_BAR, menuBar",
+                    "MENU_HIGHLIGHT, menuHighlight",
+                    "MENU_TEXT, menuText",
+                    "SCROLL_BAR, scrollBar",
+                    "THREE_DIMENSIONAL_DARK_SHADOW, 3dDkShadow",
+                    "THREE_DIMENSIONAL_LIGHT, 3dLight",
+                    "WINDOW, window",
+                    "WINDOW_FRAME, windowFrame",
+                    "WINDOW_TEXT, windowText"
+            }
+    )
     void stringValueTest(SystemColor.Value givenValue, String xmlValue) {
         SystemColor color = new SystemColor();
         assertEquals(SystemColor.Value.WINDOW_TEXT, color.getColorValue());
@@ -79,7 +81,15 @@ class SystemColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getter and setter of the LastColor property on valid values")
-    @ValueSource(strings = {"FFFFFF", "000000", "ABCDEF", "123456", "abcdef", "ffaabb"})
+    @ValueSource(
+            strings = {
+                    "FFFFFF",
+                    "000000",
+                    "ABCDEF",
+                    "123456",
+                    "abcdef",
+                    "ffaabb"}
+    )
     void lastColorTest(String srgbValue) {
         SystemColor color = new SystemColor();
         assertEquals("000000", color.getLastColor());
@@ -90,8 +100,19 @@ class SystemColorTest {
     @ParameterizedTest
     @DisplayName("Test of the failing getter and setter of the LastColor property on invalid values")
     @NullSource
-    @ValueSource(strings = {"-1", "0", "", "XABBCC", "AAAAA", "AAAAAAA", "AAAAAAAA", "01234",
-            "#001122", "-aabbcc"})
+    @ValueSource(
+            strings = {
+                    "-1",
+                    "0",
+                    "",
+                    "XABBCC",
+                    "AAAAA",
+                    "AAAAAAA",
+                    "AAAAAAAA",
+                    "01234",
+                    "#001122",
+                    "-aabbcc"}
+    )
     void lastColorFailTest(String srgbValue) {
         SystemColor color = new SystemColor();
         assertEquals("000000", color.getLastColor());
@@ -100,38 +121,40 @@ class SystemColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the constructor with the color value as argument")
-    @CsvSource({
-            "ACTIVE_BORDER, AABBCC",
-            "ACTIVE_CAPTION, FFFFFF",
-            "APP_WORKSPACE, 000000",
-            "BACKGROUND, 999999",
-            "BUTTON_FACE, A3F4C5",
-            "BUTTON_HIGHLIGHT, aaaaaa",
-            "BUTTON_SHADOW, ffffff",
-            "BUTTON_TEXT, 012345",
-            "CAPTION_TEXT, A9A9A9",
-            "GRADIENT_ACTIVE_CAPTION, A1c4F9",
-            "GRADIENT_INACTIVE_CAPTION, 000001",
-            "GRAY_TEXT, 100000",
-            "HIGHLIGHT, ABCDEF",
-            "HIGHLIGHT_TEXT, aabbcc",
-            "HOT_LIGHT, ffffff",
-            "INACTIVE_BORDER, 010101",
-            "INACTIVE_CAPTION, a4a4a4",
-            "INACTIVE_CAPTION_TEXT, CCCCCC",
-            "INFO_BACKGROUND, BbBbBb",
-            "INFO_TEXT, 898900",
-            "MENU, cccccc",
-            "MENU_BAR, 0A0B0C",
-            "MENU_HIGHLIGHT, 777777",
-            "MENU_TEXT, 70A9f7",
-            "SCROLL_BAR, 4cff33",
-            "THREE_DIMENSIONAL_DARK_SHADOW, 00000A",
-            "THREE_DIMENSIONAL_LIGHT, FFFFFE",
-            "WINDOW, eeeeef",
-            "WINDOW_FRAME, 65CC78",
-            "WINDOW_TEXT, AD44FF"
-    })
+    @CsvSource(
+            {
+                    "ACTIVE_BORDER, AABBCC",
+                    "ACTIVE_CAPTION, FFFFFF",
+                    "APP_WORKSPACE, 000000",
+                    "BACKGROUND, 999999",
+                    "BUTTON_FACE, A3F4C5",
+                    "BUTTON_HIGHLIGHT, aaaaaa",
+                    "BUTTON_SHADOW, ffffff",
+                    "BUTTON_TEXT, 012345",
+                    "CAPTION_TEXT, A9A9A9",
+                    "GRADIENT_ACTIVE_CAPTION, A1c4F9",
+                    "GRADIENT_INACTIVE_CAPTION, 000001",
+                    "GRAY_TEXT, 100000",
+                    "HIGHLIGHT, ABCDEF",
+                    "HIGHLIGHT_TEXT, aabbcc",
+                    "HOT_LIGHT, ffffff",
+                    "INACTIVE_BORDER, 010101",
+                    "INACTIVE_CAPTION, a4a4a4",
+                    "INACTIVE_CAPTION_TEXT, CCCCCC",
+                    "INFO_BACKGROUND, BbBbBb",
+                    "INFO_TEXT, 898900",
+                    "MENU, cccccc",
+                    "MENU_BAR, 0A0B0C",
+                    "MENU_HIGHLIGHT, 777777",
+                    "MENU_TEXT, 70A9f7",
+                    "SCROLL_BAR, 4cff33",
+                    "THREE_DIMENSIONAL_DARK_SHADOW, 00000A",
+                    "THREE_DIMENSIONAL_LIGHT, FFFFFE",
+                    "WINDOW, eeeeef",
+                    "WINDOW_FRAME, 65CC78",
+                    "WINDOW_TEXT, AD44FF"
+            }
+    )
     void constructorTest2(SystemColor.Value value, String lastColor) {
         SystemColor color = new SystemColor(value, lastColor);
         assertEquals(value, color.getColorValue());
@@ -140,19 +163,22 @@ class SystemColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing constructor with arguments (color value and last color) on invalid values")
-    @CsvSource(value = {
-            "INACTIVE_CAPTION_TEXT, -1",
-            "WINDOW_TEXT, 0",
-            "GRAY_TEXT, ''",
-            "ACTIVE_BORDER, NULL",
-            "HIGHLIGHT_TEXT, XABBCC",
-            "BACKGROUND, AAAAA",
-            "BUTTON_SHADOW, AAAAAAA",
-            "CAPTION_TEXT, AAAAAAAA",
-            "BUTTON_HIGHLIGHT, 01234",
-            "ACTIVE_CAPTION, #001122",
-            "BUTTON_FACE, -aabbcc"
-    }, nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "INACTIVE_CAPTION_TEXT, -1",
+                    "WINDOW_TEXT, 0",
+                    "GRAY_TEXT, ''",
+                    "ACTIVE_BORDER, NULL",
+                    "HIGHLIGHT_TEXT, XABBCC",
+                    "BACKGROUND, AAAAA",
+                    "BUTTON_SHADOW, AAAAAAA",
+                    "CAPTION_TEXT, AAAAAAAA",
+                    "BUTTON_HIGHLIGHT, 01234",
+                    "ACTIVE_CAPTION, #001122",
+                    "BUTTON_FACE, -aabbcc"
+            },
+            nullValues = "NULL"
+    )
     void constructorFailTest(SystemColor.Value value, String srgbValue) {
         assertThrows(StyleException.class, () -> new SystemColor(value, srgbValue));
     }

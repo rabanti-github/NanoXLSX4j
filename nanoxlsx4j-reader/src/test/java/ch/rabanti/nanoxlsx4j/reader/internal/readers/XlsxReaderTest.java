@@ -16,13 +16,13 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import ch.rabanti.nanoxlsx4j.exceptions.NotSupportedContentException;
-import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.NotSupportedContentException;
+import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 
 class XlsxReaderTest {
     @Test
@@ -65,7 +65,11 @@ class XlsxReaderTest {
     }
 
     @ParameterizedTest
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     @DisplayName("Asynchronous loading preserves a runtime exception or error and closes the source")
     void asyncLoadFailureTest(boolean throwError) {
         var runtimeFailure = new NotSupportedContentException("Unsupported input");
@@ -130,7 +134,11 @@ class XlsxReaderTest {
     }
 
     @ParameterizedTest
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     @DisplayName("Closing an unread reader releases the source once even if closing fails")
     void closeUnreadStreamTest(boolean failOnClose) throws Exception {
         IOException closeFailure = new IOException("Input stream close failed");

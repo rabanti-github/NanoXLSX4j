@@ -2,9 +2,9 @@ package ch.rabanti.nanoxlsx4j.writer.internal.writers;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-import ch.rabanti.nanoxlsx4j.Workbook;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import ch.rabanti.nanoxlsx4j.Workbook;
 
 class XlsxWriterTest {
     @Test

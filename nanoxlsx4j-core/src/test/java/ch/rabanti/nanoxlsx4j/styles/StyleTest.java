@@ -16,11 +16,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
 
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 class StyleTest {
 
@@ -139,11 +139,13 @@ class StyleTest {
 
     @ParameterizedTest
     @DisplayName("Test of the constructor for internal styles")
-    @CsvSource({
-            "test, 0, false",
-            "test2, 777, false",
-            "test3, -17, true"
-    })
+    @CsvSource(
+            {
+                    "test, 0, false",
+                    "test2, 777, false",
+                    "test3, -17, true"
+            }
+    )
     void constructorTest3(String name, int forceOrder, boolean isInternal) {
         Style style = new Style(name, forceOrder, isInternal);
         assertNotNull(style.getCurrentBorder());

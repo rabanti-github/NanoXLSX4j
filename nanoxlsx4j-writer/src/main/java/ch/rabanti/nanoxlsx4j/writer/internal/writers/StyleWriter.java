@@ -65,7 +65,9 @@ class StyleWriter implements PluginWriter {
         styles = baseWriter.getWriterProcessingData().getStyleManager();
         workbook = baseWriter.getWorkbook();
         colorWriter = WriterPluginHandler.resolvePlugin(
-            PluginUUID.COLOR_WRITER, ColorWriter.class, new ch.rabanti.nanoxlsx4j.writer.internal.writers.ColorWriter());
+                PluginUUID.COLOR_WRITER, ColorWriter.class,
+                new ch.rabanti.nanoxlsx4j.writer.internal.writers.ColorWriter()
+        );
     }
 
     @Override
@@ -74,7 +76,7 @@ class StyleWriter implements PluginWriter {
         styleSheet.addDefaultXmlNameSpace("http://schemas.openxmlformats.org/spreadsheetml/2006/main");
         styleSheet.addNameSpaceAttribute("mc", "xmlns", "http://schemas.openxmlformats.org/markup-compatibility/2006");
         styleSheet.addNameSpaceAttribute(
-            "x14ac", "xmlns", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
+                "x14ac", "xmlns", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
         styleSheet.addAttribute("Ignorable", "x14ac", "mc");
 
         int numberFormatCount = styles.getNumberFormatStyleNumber();
@@ -85,7 +87,7 @@ class StyleWriter implements PluginWriter {
 
         if (numberFormatCount > 0) {
             XmlElement numberFormats = XmlElement.createElementWithAttribute(
-                "numFmts", "count", ParserUtils.toString(numberFormatCount));
+                    "numFmts", "count", ParserUtils.toString(numberFormatCount));
             numberFormats.addChildElements(getNumberFormatElements());
             styleSheet.addChildElement(numberFormats);
         }
@@ -100,12 +102,12 @@ class StyleWriter implements PluginWriter {
         styleSheet.addChildElement(fills);
 
         XmlElement borders = XmlElement.createElementWithAttribute(
-            "borders", "count", ParserUtils.toString(borderCount));
+                "borders", "count", ParserUtils.toString(borderCount));
         borders.addChildElements(getBorderElements());
         styleSheet.addChildElement(borders);
 
         XmlElement cellXfs = XmlElement.createElementWithAttribute(
-            "cellXfs", "count", ParserUtils.toString(styleCount));
+                "cellXfs", "count", ParserUtils.toString(styleCount));
         cellXfs.addChildElements(getCellXfElements());
         styleSheet.addChildElement(cellXfs);
 
@@ -118,7 +120,7 @@ class StyleWriter implements PluginWriter {
         }
 
         WriterPluginHandler.handleInlineQueuePlugins(
-            styleSheet, workbook, PluginUUID.STYLE_INLINE_WRITER);
+                styleSheet, workbook, PluginUUID.STYLE_INLINE_WRITER);
     }
 
     private List<XmlElement> getBorderElements() {
@@ -189,7 +191,7 @@ class StyleWriter implements PluginWriter {
             }
             if (item.getVerticalAlign() != Font.VerticalTextAlignValue.NONE) {
                 font.addChildElementWithAttribute(
-                    "vertAlign", "val", Font.getVerticalTextAlignName(item.getVerticalAlign()));
+                        "vertAlign", "val", Font.getVerticalTextAlignName(item.getVerticalAlign()));
             }
             font.addChildElementWithAttribute("sz", "val", ParserUtils.toString(item.getSize()));
             if (item.getColorValue() != null && item.getColorValue().isDefined()) {
@@ -224,7 +226,7 @@ class StyleWriter implements PluginWriter {
                 } else if (fill.getForegroundColor().getType() == Color.ColorType.RGB
                         || fill.getForegroundColor().getType() == Color.ColorType.THEME) {
                     patternFill.addChildElement(createColorElement(
-                        "bgColor", Color.createIndexed(IndexedColor.DEFAULT_INDEXED_COLOR)));
+                            "bgColor", Color.createIndexed(IndexedColor.DEFAULT_INDEXED_COLOR)));
                 }
             } else if (fill.getPatternFill() != Fill.PatternValue.NONE) {
                 patternFill.addChildElement(createColorElement("fgColor", fill.getForegroundColor()));
@@ -250,10 +252,10 @@ class StyleWriter implements PluginWriter {
             }
             if (ParserUtils.isNullOrEmpty(item.getCustomFormatCode())) {
                 throw new FormatException("The number format style component with the ID "
-                    + ParserUtils.toString(item.getCustomFormatId()) + " cannot be null or empty");
+                        + ParserUtils.toString(item.getCustomFormatId()) + " cannot be null or empty");
             }
             XmlElement element = XmlElement.createElementWithAttribute(
-                "numFmt", "formatCode", XmlUtils.sanitizeXmlValue(item.getCustomFormatCode()));
+                    "numFmt", "formatCode", XmlUtils.sanitizeXmlValue(item.getCustomFormatCode()));
             element.addAttribute("numFmtId", ParserUtils.toString(item.getCustomFormatId()));
             elements.add(element);
         }
@@ -272,15 +274,21 @@ class StyleWriter implements PluginWriter {
 
             NumberFormat numberFormat = style.getCurrentNumberFormat();
             int numberFormatId = numberFormat.isCustomFormat()
-                ? numberFormat.getCustomFormatId()
-                : numberFormat.getNumber().getValue();
+                    ? numberFormat.getCustomFormatId()
+                    : numberFormat.getNumber().getValue();
             cellXf.addAttribute("numFmtId", ParserUtils.toString(numberFormatId));
-            cellXf.addAttribute("borderId", ParserUtils.toString(
-                style.getCurrentBorder().getInternalId().orElseThrow()));
-            cellXf.addAttribute("fillId", ParserUtils.toString(
-                style.getCurrentFill().getInternalId().orElseThrow()));
-            cellXf.addAttribute("fontId", ParserUtils.toString(
-                style.getCurrentFont().getInternalId().orElseThrow()));
+            cellXf.addAttribute(
+                    "borderId", ParserUtils.toString(
+                            style.getCurrentBorder().getInternalId().orElseThrow())
+            );
+            cellXf.addAttribute(
+                    "fillId", ParserUtils.toString(
+                            style.getCurrentFill().getInternalId().orElseThrow())
+            );
+            cellXf.addAttribute(
+                    "fontId", ParserUtils.toString(
+                            style.getCurrentFont().getInternalId().orElseThrow())
+            );
 
             if (!style.getCurrentFont().isDefaultFont()) {
                 cellXf.addAttribute("applyFont", "1");
@@ -363,11 +371,11 @@ class StyleWriter implements PluginWriter {
                 continue;
             }
             SrgbColor srgbColor = color.getType() == Color.ColorType.RGB
-                ? color.getRgbColor()
-                : color.getIndexedColor().getSrgbColor();
+                    ? color.getRgbColor()
+                    : color.getIndexedColor().getSrgbColor();
             String defaultColor = SrgbColor.DEFAULT_SRGB_COLOR.startsWith("#")
-                ? SrgbColor.DEFAULT_SRGB_COLOR.substring(1)
-                : SrgbColor.DEFAULT_SRGB_COLOR;
+                    ? SrgbColor.DEFAULT_SRGB_COLOR.substring(1)
+                    : SrgbColor.DEFAULT_SRGB_COLOR;
             if (!defaultColor.equals(srgbColor.getStringValue())) {
                 colors.add(srgbColor.getStringValue());
             }

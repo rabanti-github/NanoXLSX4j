@@ -8,13 +8,13 @@
 
 package ch.rabanti.nanoxlsx4j;
 
-import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 
 /**
  * Class representing the metadata of a workbook.
@@ -25,7 +25,7 @@ public class Metadata {
     private static final String VERSION_PROPERTY = "build.version";
     private static final String FALLBACK_VERSION = "3.0";
     private static final Pattern MAVEN_VERSION_PATTERN =
-        Pattern.compile("^(\\d+)(?:\\.(\\d+))?(?:\\.(\\d+))?(?:[-+].*)?$");
+            Pattern.compile("^(\\d+)(?:\\.(\\d+))?(?:\\.(\\d+))?(?:[-+].*)?$");
 
     /** Default application name, if not otherwise specified. */
     public static final String DEFAULT_APPLICATION_NAME = "NanoXLSX4j";
@@ -83,8 +83,8 @@ public class Metadata {
      *
      * @param applicationVersion application version in the format {@code xxxxx.yyyyy}
      * @throws FormatException if the version is malformed
-     * @apiNote Allowed values are {@code null}, empty, and values from {@code 0.0} to {@code 99999.99999}, with at
-     * most five characters on either side of the period.
+     * @apiNote Allowed values are {@code null}, empty, and values from {@code 0.0} to {@code 99999.99999}, with at most
+     * five characters on either side of the period.
      */
     public void setApplicationVersion(String applicationVersion) {
         this.applicationVersion = applicationVersion;
@@ -274,9 +274,9 @@ public class Metadata {
     /**
      * Converts a four-part version to the metadata-compatible format.
      *
-     * @param major major number from 0 to 99999
-     * @param minor minor number
-     * @param build build number
+     * @param major    major number from 0 to 99999
+     * @param minor    minor number
+     * @param build    build number
      * @param revision revision number
      * @return formatted version number, such as {@code 1.0} or {@code 55.987}
      * @throws FormatException if the major number exceeds 99999 or any number is negative
@@ -306,13 +306,13 @@ public class Metadata {
 
         String[] parts = applicationVersion.split("\\.");
         boolean valid = parts.length == 2
-            && parts[0].length() >= 1
-            && parts[0].length() <= 5
-            && parts[1].length() >= 1
-            && parts[1].length() <= 5;
+                && parts[0].length() >= 1
+                && parts[0].length() <= 5
+                && parts[1].length() >= 1
+                && parts[1].length() <= 5;
         if (!valid) {
             throw new FormatException("The format of the version in the metadata is wrong (" + applicationVersion
-                + "). Should be in the format and a range from '0.0' to '99999.99999'");
+                    + "). Should be in the format and a range from '0.0' to '99999.99999'");
         }
     }
 

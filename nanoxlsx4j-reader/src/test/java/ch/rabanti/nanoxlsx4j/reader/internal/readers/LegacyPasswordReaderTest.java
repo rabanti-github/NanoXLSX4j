@@ -9,13 +9,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 
-import ch.rabanti.nanoxlsx4j.enums.PasswordType;
-import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
+import ch.rabanti.nanoxlsx4j.enums.PasswordType;
+import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 
 class LegacyPasswordReaderTest {
 

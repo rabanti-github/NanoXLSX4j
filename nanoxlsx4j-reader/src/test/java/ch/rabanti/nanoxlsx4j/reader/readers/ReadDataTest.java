@@ -127,7 +127,8 @@ class ReadDataTest {
     @Test
     @DisplayName("Test of the reader functionality on missing docProps documents (should not crash)")
     void readMissingDocPropsTest() throws IOException {
-        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(ReaderFixtures.open("missing_docProps.xlsx"));
+        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(
+                ReaderFixtures.open("missing_docProps.xlsx"));
         assertEquals(1, workbook.getWorksheets().size());
         assertNotNull(workbook.getWorkbookMetadata());
     }
@@ -170,7 +171,8 @@ class ReadDataTest {
     @Test
     @DisplayName("Test of reading inline and shared strings from embedded resource")
     void readInlineAndSharedStringsTest() throws IOException {
-        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(ReaderFixtures.open("inline_shared_strings.xlsx"));
+        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(
+                ReaderFixtures.open("inline_shared_strings.xlsx"));
         Worksheet worksheet = workbook.getCurrentWorksheet();
         assertEquals(Cell.CellType.STRING, worksheet.getCells().get("A1").getDataType());
         assertEquals("InlineString", worksheet.getCells().get("A1").getValue());

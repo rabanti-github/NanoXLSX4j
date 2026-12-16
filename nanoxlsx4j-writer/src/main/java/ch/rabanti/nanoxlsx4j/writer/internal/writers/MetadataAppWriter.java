@@ -62,7 +62,8 @@ class MetadataAppWriter implements PluginWriter {
     public void execute() {
         properties = XmlElement.createElement("Properties");
         properties.addDefaultXmlNameSpace("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties");
-        properties.addNameSpaceAttribute("vt", "xmlns", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
+        properties.addNameSpaceAttribute(
+                "vt", "xmlns", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
         Metadata md = workbook.getWorkbookMetadata();
         properties.addChildElementWithValue("TotalTime", "0");
         properties.addChildElementWithValue("Application", md.getApplication());
@@ -77,6 +78,6 @@ class MetadataAppWriter implements PluginWriter {
         properties.addChildElementWithValue("AppVersion", md.getApplicationVersion());
 
         WriterPluginHandler.handleInlineQueuePlugins(
-            properties, workbook, PluginUUID.METADATA_APP_INLINE_WRITER);
+                properties, workbook, PluginUUID.METADATA_APP_INLINE_WRITER);
     }
 }

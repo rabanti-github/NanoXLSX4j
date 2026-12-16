@@ -83,9 +83,8 @@ public class DataUtils {
      * Method to convert a date or date and time into the internal Excel time format (OAdate)
      *
      * <p>Remarks: Excel assumes wrongly that the year 1900 is a leap year. There is a gap of 1.0 between 1900-02-28
-     * and
-     * 1900-03-01. This method corrects all dates from the first valid date (1900-01-01) to 1900-03-01. However, Excel
-     * displays the minimum valid date as 1900-01-00, although 0 is not a valid description for a day of month. In
+     * and 1900-03-01. This method corrects all dates from the first valid date (1900-01-01) to 1900-03-01. However,
+     * Excel displays the minimum valid date as 1900-01-00, although 0 is not a valid description for a day of month. In
      * conformance to the OAdate specifications, the maximum valid date is 9999-12-31 23:59:59 (plus 999
      * milliseconds).<br /> See also: <a
      * href="https://docs.microsoft.com/en-us/dotnet/api/system.datetime.tooadate?view=netcore-3.1">
@@ -107,9 +106,8 @@ public class DataUtils {
      * Method to convert a date or date and time into the internal Excel time format (OAdate)
      *
      * <p>Remarks: Excel assumes wrongly that the year 1900 is a leap year. There is a gap of 1.0 between 1900-02-28
-     * and
-     * 1900-03-01. This method corrects all dates from the first valid date (1900-01-01) to 1900-03-01. However, Excel
-     * displays the minimum valid date as 1900-01-00, although 0 is not a valid description for a day of month. In
+     * and 1900-03-01. This method corrects all dates from the first valid date (1900-01-01) to 1900-03-01. However,
+     * Excel displays the minimum valid date as 1900-01-00, although 0 is not a valid description for a day of month. In
      * conformance to the OAdate specifications, the maximum valid date is 9999-12-31 23:59:59 (plus 999
      * milliseconds).<br /> See also: <a
      * href="https://docs.microsoft.com/en-us/dotnet/api/system.datetime.tooadate?view=netcore-3.1">
@@ -130,9 +128,8 @@ public class DataUtils {
      * Method to convert a date or date and time into the internal Excel time format (OAdate)
      *
      * <p>Remarks: Excel assumes wrongly that the year 1900 is a leap year. There is a gap of 1.0 between 1900-02-28
-     * and
-     * 1900-03-01. This method corrects all dates from the first valid date (1900-01-01) to 1900-03-01. However, Excel
-     * displays the minimum valid date as 1900-01-00, although 0 is not a valid description for a day of month. In
+     * and 1900-03-01. This method corrects all dates from the first valid date (1900-01-01) to 1900-03-01. However,
+     * Excel displays the minimum valid date as 1900-01-00, although 0 is not a valid description for a day of month. In
      * conformance to the OAdate specifications, the maximum valid date is 9999-12-31 23:59:59 (plus 999
      * milliseconds).<br /> See also: <a
      * href="https://docs.microsoft.com/en-us/dotnet/api/system.datetime.tooadate?view=netcore-3.1">
@@ -204,9 +201,8 @@ public class DataUtils {
      * will throw a FormatException
      *
      * <p>Remarks: Numbers that represents dates before 1900-03-01 (number of days since 1900-01-01 = 60) are
-     * automatically modified.
-     * Until 1900-03-01 is 1.0 added to the number to get the same date, as displayed in Excel.The reason for this is a
-     * bug in Excel. See also: <a
+     * automatically modified. Until 1900-03-01 is 1.0 added to the number to get the same date, as displayed in
+     * Excel.The reason for this is a bug in Excel. See also: <a
      * href="https://docs.microsoft.com/en-us/office/troubleshoot/excel/wrongly-assumes-1900-is-leap-year">
      * https://docs.microsoft.com/en-us/office/troubleshoot/excel/wrongly-assumes-1900-is-leap-year</a>
      * </p>

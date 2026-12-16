@@ -332,7 +332,8 @@ public class WriterPluginLoaderTest extends WriterPluginTestSupport {
 
         IOException exception = assertThrows(IOException.class, () -> saveWorkbook(new Workbook()));
 
-        assertTrue(exception.getMessage().contains("Duplicate package part path 'xl/styles.xml'"), exception::getMessage);
+        assertTrue(
+                exception.getMessage().contains("Duplicate package part path 'xl/styles.xml'"), exception::getMessage);
     }
 
     @Test
@@ -347,13 +348,15 @@ public class WriterPluginLoaderTest extends WriterPluginTestSupport {
 
     @ParameterizedTest
     @DisplayName("Package paths must have a filename and contain valid path segments")
-    @CsvSource({
-            "/, /",
-            "xl/, part.xml/",
-            "xl//custom/, part.xml",
-            "xl/./, part.xml",
-            "xl/../, part.xml"
-    })
+    @CsvSource(
+            {
+                    "/, /",
+                    "xl/, part.xml/",
+                    "xl//custom/, part.xml",
+                    "xl/./, part.xml",
+                    "xl/../, part.xml"
+            }
+    )
     void invalidPackagePartPathTest(String path, String filename) throws Exception {
         Workbook workbook = new Workbook();
         workbook.getAuxiliaryData().setData(PathRegistry.PLUGIN_ID, 0, path, true);
@@ -379,14 +382,20 @@ public class WriterPluginLoaderTest extends WriterPluginTestSupport {
         assertEquals(EXTERNAL_RELATIONSHIP_TARGET, relationship.getAttribute("Target"));
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "TEST_DUPLICATE_PATH_REGISTRY", queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "TEST_DUPLICATE_PATH_REGISTRY",
+            queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE
+    )
     public static class DuplicatePathRegistry extends PackageRegistryBase {
         public DuplicatePathRegistry() {
             addDefinition(POST_WORKSHEET + 5000, "xl/", "styles.xml", "duplicate-path");
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "TEST_CHANGING_KEY_REGISTRY", queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "TEST_CHANGING_KEY_REGISTRY",
+            queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE
+    )
     public static class ChangingKeyRegistry extends PackageRegistryBase {
         private final List<String> keys = new AbstractList<>() {
             private boolean secondKeyRead;
@@ -417,25 +426,36 @@ public class WriterPluginLoaderTest extends WriterPluginTestSupport {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = PathRegistry.PLUGIN_ID, queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = PathRegistry.PLUGIN_ID,
+            queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE
+    )
     public static class PathRegistry extends PackageRegistryBase {
         private static final String PLUGIN_ID = "TEST_INVALID_PACKAGE_PATH_REGISTRY";
 
         @Override
         public void execute() {
             var data = getWorkbook().getAuxiliaryData();
-            addDefinition(POST_WORKSHEET + 1, data.getData(PLUGIN_ID, 0, String.class),
-                    data.getData(PLUGIN_ID, 1, String.class), "path-test");
+            addDefinition(
+                    POST_WORKSHEET + 1, data.getData(PLUGIN_ID, 0, String.class),
+                    data.getData(PLUGIN_ID, 1, String.class), "path-test"
+            );
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "TEST_ROOT_LEVEL_RELATIONSHIP_REGISTRY",
-            queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "TEST_ROOT_LEVEL_RELATIONSHIP_REGISTRY",
+            queueUuid = PluginUUID.WRITER_PACKAGE_REGISTRY_QUEUE
+    )
     public static class RootLevelRelationshipRegistry extends PackageRegistryBase {
         public RootLevelRelationshipRegistry() {
-            addDefinition(99, "/", "rootTest.xml", ROOT_KEY, true, List.of(
-                    new Relationship(EXTERNAL_RELATIONSHIP_ID, EXTERNAL_RELATIONSHIP_TYPE,
-                            EXTERNAL_RELATIONSHIP_TARGET, TargetMode.EXTERNAL)));
+            addDefinition(
+                    99, "/", "rootTest.xml", ROOT_KEY, true, List.of(
+                            new Relationship(
+                                    EXTERNAL_RELATIONSHIP_ID, EXTERNAL_RELATIONSHIP_TYPE,
+                                    EXTERNAL_RELATIONSHIP_TARGET, TargetMode.EXTERNAL
+                            ))
+            );
         }
     }
 

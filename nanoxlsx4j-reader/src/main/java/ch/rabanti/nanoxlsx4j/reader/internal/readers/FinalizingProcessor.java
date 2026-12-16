@@ -84,22 +84,24 @@ class FinalizingProcessor implements PluginReadProcessor {
         finalizeDefinedNames();
         if (inlinePluginHandler != null) {
             inlinePluginHandler.handle(
-                workbook, PluginUUID.FINALIZING_INLINE_PROCESSOR, options, null);
+                    workbook, PluginUUID.FINALIZING_INLINE_PROCESSOR, options, null);
         }
     }
 
     private void finalizeDefinedNames() {
         List<WorksheetDefinition> worksheetDefinitions = workbook.getAuxiliaryData().getDataList(
-            PluginUUID.WORKBOOK_READER,
-            PluginUUID.WORKSHEET_DEFINITION_ENTITY,
-            WorksheetDefinition.class);
+                PluginUUID.WORKBOOK_READER,
+                PluginUUID.WORKSHEET_DEFINITION_ENTITY,
+                WorksheetDefinition.class
+        );
         if (workbook.getWorksheets().size() < worksheetDefinitions.size()) {
             return;
         }
         List<DefinedNameDefinition> definitions = workbook.getAuxiliaryData().getDataList(
-            PluginUUID.WORKBOOK_READER,
-            PluginUUID.DEFINED_NAME_ENTITY,
-            DefinedNameDefinition.class);
+                PluginUUID.WORKBOOK_READER,
+                PluginUUID.DEFINED_NAME_ENTITY,
+                DefinedNameDefinition.class
+        );
         for (DefinedNameDefinition definition : definitions) {
             Worksheet localSheet = null;
             Integer localSheetId = definition.getLocalSheetId();
@@ -109,7 +111,7 @@ class FinalizingProcessor implements PluginReadProcessor {
                 localSheet = workbook.getWorksheets().get(localSheetId);
             }
             DefinedName resolved = DefinedName.resolveDefinedName(
-                definition.getName(), definition.getReference(), workbook, localSheet, definition.getComment());
+                    definition.getName(), definition.getReference(), workbook, localSheet, definition.getComment());
             workbook.addDefinedName(resolved);
         }
         retagReferenceCells();
@@ -131,11 +133,14 @@ class FinalizingProcessor implements PluginReadProcessor {
                     definedName = workbook.getDefinedName(formula.getExpression(), null);
                 }
                 if (definedName != null) {
-                    referenceCells.put(cell.getCellAddress(), new ReferenceCellSnapshot(
-                        definedName,
-                        cell.getCellStyle(),
-                        formula.getCachedValue(),
-                        formula.getCachedValueType()));
+                    referenceCells.put(
+                            cell.getCellAddress(), new ReferenceCellSnapshot(
+                                    definedName,
+                                    cell.getCellStyle(),
+                                    formula.getCachedValue(),
+                                    formula.getCachedValueType()
+                            )
+                    );
                 }
             }
             if (referenceCells.isEmpty()) {
@@ -150,10 +155,10 @@ class FinalizingProcessor implements PluginReadProcessor {
                 List<Address> addresses;
                 if (snapshot.style() == null) {
                     addresses = worksheet.addCellReference(
-                        snapshot.definedName(), entry.getKey(), snapshot.cachedValue());
+                            snapshot.definedName(), entry.getKey(), snapshot.cachedValue());
                 } else {
                     addresses = worksheet.addCellReference(
-                        snapshot.definedName(), entry.getKey(), snapshot.style(), snapshot.cachedValue());
+                            snapshot.definedName(), entry.getKey(), snapshot.style(), snapshot.cachedValue());
                 }
                 FormulaData restoredFormula = worksheet.getCells().get(entry.getKey()).getFormula();
                 restoredFormula.setCachedValue(snapshot.cachedValue());
@@ -169,6 +174,7 @@ class FinalizingProcessor implements PluginReadProcessor {
             DefinedName definedName,
             Style style,
             Object cachedValue,
-            Cell.CellType cachedValueType) {
+            Cell.CellType cachedValueType
+    ) {
     }
 }

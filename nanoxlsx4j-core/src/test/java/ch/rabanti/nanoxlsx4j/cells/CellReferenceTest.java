@@ -8,6 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.Address;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.CorePackageTestAccess;
@@ -15,10 +19,6 @@ import ch.rabanti.nanoxlsx4j.DefinedName;
 import ch.rabanti.nanoxlsx4j.FormulaData;
 import ch.rabanti.nanoxlsx4j.Range;
 import ch.rabanti.nanoxlsx4j.Workbook;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
 import ch.rabanti.nanoxlsx4j.exceptions.RangeException;
 import ch.rabanti.nanoxlsx4j.exceptions.WorksheetException;
@@ -30,16 +30,26 @@ class CellReferenceTest {
 
     @ParameterizedTest
     @DisplayName("Test of all addCellReference overloads")
-    @CsvSource({
-        "0, , NUMBER", // row, column
-        "1, , NUMBER", // row, column, style
-        "2, , NUMBER", // address
-        "3, , NUMBER", // address, style
-        "0, 7, NUMBER", // row, column
-        "1, true, BOOL", // row, column, style
-        "2, test, STRING", // address
-        "3, 0.5, NUMBER" // address, style
-    })
+    @CsvSource(
+            {
+                    "0, , NUMBER",
+                    // row, column
+                    "1, , NUMBER",
+                    // row, column, style
+                    "2, , NUMBER",
+                    // address
+                    "3, , NUMBER",
+                    // address, style
+                    "0, 7, NUMBER",
+                    // row, column
+                    "1, true, BOOL",
+                    // row, column, style
+                    "2, test, STRING",
+                    // address
+                    "3, 0.5, NUMBER"
+                    // address, style
+            }
+    )
     void addCellReferenceOverloadTest(int overload, String rawCachedValue, Cell.CellType expectedType) {
         Workbook workbook = new Workbook("Sheet1");
         DefinedName name = workbook.addDefinedNameFormula("FormulaName", "SUM(A1:A2)");
@@ -208,7 +218,13 @@ class CellReferenceTest {
 
     @ParameterizedTest
     @DisplayName("Test of addCellReference overloads with an omitted cached value")
-    @CsvSource({"0", "1", "2", "3"})
+    @CsvSource(
+            {
+                    "0",
+                    "1",
+                    "2",
+                    "3"}
+    )
     void addCellReferenceWithoutCachedValueTest(int overload) {
         Workbook workbook = new Workbook("Sheet1");
         DefinedName name = workbook.addDefinedNameFormula("FormulaName", "SUM(A1:A2)");

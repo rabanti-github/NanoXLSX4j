@@ -50,7 +50,7 @@ import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils;
 class StyleReader implements DocumentReader {
 
     private static final String DOCUMENT_TYPE =
-        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles";
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles";
 
     private InputStream stream;
     private StyleReaderContainer styleReaderContainer;
@@ -104,7 +104,8 @@ class StyleReader implements DocumentReader {
             InputStream stream,
             Workbook workbook,
             Options readerOptions,
-            InlineReaderHandler inlinePluginHandler) {
+            InlineReaderHandler inlinePluginHandler
+    ) {
         this.stream = stream;
         this.workbook = workbook;
         setOptions(readerOptions);
@@ -144,11 +145,12 @@ class StyleReader implements DocumentReader {
                 }
             }
             workbook.getAuxiliaryData().setData(
-                PluginUUID.STYLE_READER, PluginUUID.STYLE_ENTITY, styleReaderContainer);
+                    PluginUUID.STYLE_READER, PluginUUID.STYLE_ENTITY, styleReaderContainer);
         } catch (Exception exception) {
             throw new UncheckedIOException(
-                "The XML entry could not be read from the input stream. Please see the cause.",
-                new IOException(exception));
+                    "The XML entry could not be read from the input stream. Please see the cause.",
+                    new IOException(exception)
+            );
         }
     }
 
@@ -168,7 +170,7 @@ class StyleReader implements DocumentReader {
             if (code == null || code.isEmpty()) {
                 if (readerOptions != null && readerOptions.getEnforceStrictValidation()) {
                     throw new FormatException(
-                        "A format code cannot be null or empty, but was read so in the styles");
+                            "A format code cannot be null or empty, but was read so in the styles");
                 }
                 continue;
             }
@@ -322,7 +324,7 @@ class StyleReader implements DocumentReader {
                     font.setUnderline(value == null ? Font.UnderlineValue.SINGLE : Font.getUnderlineEnum(value));
                 }
                 case "vertalign" -> font.setVerticalAlign(
-                    Font.getVerticalTextAlignEnum(reader.getAttributeValue(null, "val")));
+                        Font.getVerticalTextAlignEnum(reader.getAttributeValue(null, "val")));
                 case "sz" -> font.setSize(ParserUtils.parseFloat(reader.getAttributeValue(null, "val")));
                 case "color" -> {
                     value = reader.getAttributeValue(null, "theme");

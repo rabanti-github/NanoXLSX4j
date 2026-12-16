@@ -371,7 +371,7 @@ public class ParserUtils {
      * Tries to parse a double using the specified invariant number style.
      *
      * @param rawValue Raw double value
-     * @param style Permitted number syntax
+     * @param style    Permitted number syntax
      * @return Parsed double, or an empty optional if parsing failed
      */
     public static Optional<Double> tryParseDouble(String rawValue, DoubleParseStyle style) {

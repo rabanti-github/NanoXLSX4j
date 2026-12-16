@@ -13,8 +13,8 @@ import ch.rabanti.nanoxlsx4j.utils.Validators;
 /**
  * Factory for commonly used styles.
  * <p>
- * Every method returns a new style. Callers can therefore alter or combine the result without changing styles
- * returned by later calls.
+ * Every method returns a new style. Callers can therefore alter or combine the result without changing styles returned
+ * by later calls.
  */
 public final class BasicStyles {
 
@@ -189,8 +189,8 @@ public final class BasicStyles {
     /**
      * Creates a style with the requested font properties.
      * <p>
-     * NanoXLSX4j cannot validate whether a font is installed or whether it supplies bold and italic variants. Excel
-     * may use a fallback font when the requested font is unavailable.
+     * NanoXLSX4j cannot validate whether a font is installed or whether it supplies bold and italic variants. Excel may
+     * use a fallback font when the requested font is unavailable.
      *
      * @param fontName font name
      * @param fontSize font size in points; values outside the supported range are clamped by {@link Font}

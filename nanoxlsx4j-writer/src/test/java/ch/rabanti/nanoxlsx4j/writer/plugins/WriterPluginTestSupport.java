@@ -15,12 +15,12 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
 import ch.rabanti.nanoxlsx4j.registry.PluginProvider;
 import ch.rabanti.nanoxlsx4j.writer.WorkbookWriter;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 
 abstract class WriterPluginTestSupport {
     @BeforeEach
@@ -57,7 +57,7 @@ abstract class WriterPluginTestSupport {
     static Map<String, String> readZipEntries(byte[] bytes) throws IOException {
         Map<String, String> entries = new LinkedHashMap<>();
         try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(bytes))) {
-            for (ZipEntry entry; (entry = zip.getNextEntry()) != null;) {
+            for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
                 entries.put(entry.getName(), new String(zip.readAllBytes(), StandardCharsets.UTF_8));
             }
         }

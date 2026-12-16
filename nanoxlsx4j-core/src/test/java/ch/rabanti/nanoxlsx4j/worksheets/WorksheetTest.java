@@ -1650,11 +1650,14 @@ public class WorksheetTest {
             {
                     "A1:A1,A1:A1,A1:A1",
                     "B2:B2,A2:A2,A2:B2",
-                    "A2:B2,A2:A2,A2:B2",  // merged
+                    "A2:B2,A2:A2,A2:B2",
+                    // merged
                     "A2:C4,F1:F2,'A2:C4,F1:F2'",
                     "A2:C4,B3:D3,'A2:C4,D3:D3'",
-                    "B2:C2,A1:D4,A1:D4",  // merged
-                    "A2:C4,B3:D5,'A2:A4,B2:C5,D3:D5'" // merged by columns
+                    "B2:C2,A1:D4,A1:D4",
+                    // merged
+                    "A2:C4,B3:D5,'A2:A4,B2:C5,D3:D5'"
+                    // merged by columns
             }
     )
     void addSelectedCellsTest5(
@@ -2139,7 +2142,7 @@ public class WorksheetTest {
         worksheet.addCell(cell1.getValue(), "A1");
 
         Cell result = worksheet.firstCellByValue(notMatchingValue).orElse(null);
-        
+
         assertNull(result, "Result should be null when the value is not found");
     }
 

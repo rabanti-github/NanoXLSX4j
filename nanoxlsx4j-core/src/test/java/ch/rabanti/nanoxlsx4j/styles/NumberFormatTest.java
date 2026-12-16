@@ -16,8 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -27,6 +25,8 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 class NumberFormatTest {
 
@@ -41,7 +41,8 @@ class NumberFormatTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the FormatNumber property")
-    @EnumSource(NumberFormat.FormatNumber.class) // adds all enum values
+    @EnumSource(NumberFormat.FormatNumber.class)
+        // adds all enum values
     void formatNumberTest(NumberFormat.FormatNumber number) {
         NumberFormat numberFormat = new NumberFormat();
         assertEquals(NumberFormat.DEFAULT_NUMBER, numberFormat.getNumber()); // default is none
@@ -51,7 +52,11 @@ class NumberFormatTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the CustomFormatCode property")
-    @ValueSource(strings = {"//", "#.###"})
+    @ValueSource(
+            strings = {
+                    "//",
+                    "#.###"}
+    )
     void customFormatCodeTest(String value) {
         NumberFormat numberFormat = new NumberFormat();
         assertEquals("", numberFormat.getCustomFormatCode());
@@ -71,7 +76,11 @@ class NumberFormatTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the CustomFormatID property")
-    @ValueSource(ints = {164, 200})
+    @ValueSource(
+            ints = {
+                    164,
+                    200}
+    )
     void customFormatIDTest(int value) {
         NumberFormat numberFormat = new NumberFormat();
         assertEquals(164, numberFormat.getCustomFormatId());
@@ -81,7 +90,12 @@ class NumberFormatTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing set function of the CustomFormatID property (invalid values)")
-    @ValueSource(ints = {163, 0, -100})
+    @ValueSource(
+            ints = {
+                    163,
+                    0,
+                    -100}
+    )
     void customFormatIDFailTest(int value) {
         NumberFormat numberFormat = new NumberFormat();
         StyleException exception = assertThrows(StyleException.class, () -> numberFormat.setCustomFormatId(value));
@@ -90,11 +104,13 @@ class NumberFormatTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get function of the IsCustomFormat property")
-    @CsvSource({
-            "NONE, false",
-            "FORMAT_10, false",
-            "CUSTOM, true"
-    })
+    @CsvSource(
+            {
+                    "NONE, false",
+                    "FORMAT_10, false",
+                    "CUSTOM, true"
+            }
+    )
     void isCustomFormatTest(NumberFormat.FormatNumber number, boolean expectedResult) {
         NumberFormat numberFormat = new NumberFormat();
         assertFalse(numberFormat.isCustomFormat());
@@ -104,100 +120,108 @@ class NumberFormatTest {
 
     @ParameterizedTest
     @DisplayName("Test of the IsDateFormat method")
-    @CsvSource({
-            "NONE, false",
-            "FORMAT_1, false",
-            "FORMAT_2, false",
-            "FORMAT_3, false",
-            "FORMAT_4, false",
-            "FORMAT_5, false",
-            "FORMAT_6, false",
-            "FORMAT_7, false",
-            "FORMAT_8, false",
-            "FORMAT_9, false",
-            "FORMAT_10, false",
-            "FORMAT_11, false",
-            "FORMAT_12, false",
-            "FORMAT_13, false",
-            "FORMAT_14, true",
-            "FORMAT_15, true",
-            "FORMAT_16, true",
-            "FORMAT_17, true",
-            "FORMAT_18, false",
-            "FORMAT_19, false",
-            "FORMAT_20, false",
-            "FORMAT_21, false",
-            "FORMAT_22, true",
-            "FORMAT_37, false",
-            "FORMAT_38, false",
-            "FORMAT_39, false",
-            "FORMAT_40, false",
-            "FORMAT_45, false",
-            "FORMAT_46, false",
-            "FORMAT_47, false",
-            "FORMAT_48, false",
-            "FORMAT_49, false",
-            "CUSTOM, false"
-    })
+    @CsvSource(
+            {
+                    "NONE, false",
+                    "FORMAT_1, false",
+                    "FORMAT_2, false",
+                    "FORMAT_3, false",
+                    "FORMAT_4, false",
+                    "FORMAT_5, false",
+                    "FORMAT_6, false",
+                    "FORMAT_7, false",
+                    "FORMAT_8, false",
+                    "FORMAT_9, false",
+                    "FORMAT_10, false",
+                    "FORMAT_11, false",
+                    "FORMAT_12, false",
+                    "FORMAT_13, false",
+                    "FORMAT_14, true",
+                    "FORMAT_15, true",
+                    "FORMAT_16, true",
+                    "FORMAT_17, true",
+                    "FORMAT_18, false",
+                    "FORMAT_19, false",
+                    "FORMAT_20, false",
+                    "FORMAT_21, false",
+                    "FORMAT_22, true",
+                    "FORMAT_37, false",
+                    "FORMAT_38, false",
+                    "FORMAT_39, false",
+                    "FORMAT_40, false",
+                    "FORMAT_45, false",
+                    "FORMAT_46, false",
+                    "FORMAT_47, false",
+                    "FORMAT_48, false",
+                    "FORMAT_49, false",
+                    "CUSTOM, false"
+            }
+    )
     void isDateFormatTest(NumberFormat.FormatNumber number, boolean expectedDate) {
         assertEquals(expectedDate, NumberFormat.isDateFormat(number));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the IsTimeFormat method")
-    @CsvSource({
-            "NONE, false",
-            "FORMAT_1, false",
-            "FORMAT_2, false",
-            "FORMAT_3, false",
-            "FORMAT_4, false",
-            "FORMAT_5, false",
-            "FORMAT_6, false",
-            "FORMAT_7, false",
-            "FORMAT_8, false",
-            "FORMAT_9, false",
-            "FORMAT_10, false",
-            "FORMAT_11, false",
-            "FORMAT_12, false",
-            "FORMAT_13, false",
-            "FORMAT_14, false",
-            "FORMAT_15, false",
-            "FORMAT_16, false",
-            "FORMAT_17, false",
-            "FORMAT_18, true",
-            "FORMAT_19, true",
-            "FORMAT_20, true",
-            "FORMAT_21, true",
-            "FORMAT_22, false",
-            "FORMAT_37, false",
-            "FORMAT_38, false",
-            "FORMAT_39, false",
-            "FORMAT_40, false",
-            "FORMAT_45, true",
-            "FORMAT_46, true",
-            "FORMAT_47, true",
-            "FORMAT_48, false",
-            "FORMAT_49, false",
-            "CUSTOM, false"
-    })
+    @CsvSource(
+            {
+                    "NONE, false",
+                    "FORMAT_1, false",
+                    "FORMAT_2, false",
+                    "FORMAT_3, false",
+                    "FORMAT_4, false",
+                    "FORMAT_5, false",
+                    "FORMAT_6, false",
+                    "FORMAT_7, false",
+                    "FORMAT_8, false",
+                    "FORMAT_9, false",
+                    "FORMAT_10, false",
+                    "FORMAT_11, false",
+                    "FORMAT_12, false",
+                    "FORMAT_13, false",
+                    "FORMAT_14, false",
+                    "FORMAT_15, false",
+                    "FORMAT_16, false",
+                    "FORMAT_17, false",
+                    "FORMAT_18, true",
+                    "FORMAT_19, true",
+                    "FORMAT_20, true",
+                    "FORMAT_21, true",
+                    "FORMAT_22, false",
+                    "FORMAT_37, false",
+                    "FORMAT_38, false",
+                    "FORMAT_39, false",
+                    "FORMAT_40, false",
+                    "FORMAT_45, true",
+                    "FORMAT_46, true",
+                    "FORMAT_47, true",
+                    "FORMAT_48, false",
+                    "FORMAT_49, false",
+                    "CUSTOM, false"
+            }
+    )
     void isTimeFormatTest(NumberFormat.FormatNumber number, boolean expectedTime) {
         assertEquals(expectedTime, NumberFormat.isTimeFormat(number));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the TryParseFormatNumber method")
-    @CsvSource({
-            "0, DEFINED_FORMAT, NONE",
-            "-1, INVALID, NONE",
-            "22, DEFINED_FORMAT, FORMAT_22",
-            "23, UNDEFINED, NONE",
-            "163, UNDEFINED, NONE",
-            "164, DEFINED_FORMAT, CUSTOM",
-            "165, CUSTOM_FORMAT, CUSTOM",
-            "700, CUSTOM_FORMAT, CUSTOM"
-    })
-    void tryParseFormatNumberTest(int givenNumber, NumberFormat.FormatRange expectedRange,
-            NumberFormat.FormatNumber expectedFormatNumber) {
+    @CsvSource(
+            {
+                    "0, DEFINED_FORMAT, NONE",
+                    "-1, INVALID, NONE",
+                    "22, DEFINED_FORMAT, FORMAT_22",
+                    "23, UNDEFINED, NONE",
+                    "163, UNDEFINED, NONE",
+                    "164, DEFINED_FORMAT, CUSTOM",
+                    "165, CUSTOM_FORMAT, CUSTOM",
+                    "700, CUSTOM_FORMAT, CUSTOM"
+            }
+    )
+    void tryParseFormatNumberTest(
+            int givenNumber, NumberFormat.FormatRange expectedRange,
+            NumberFormat.FormatNumber expectedFormatNumber
+    ) {
         NumberFormat.NumberFormatEvaluation evaluation = NumberFormat.tryParseFormatNumber(givenNumber);
         assertEquals(expectedRange, evaluation.range());
         assertEquals(expectedFormatNumber, evaluation.formatNumber());
@@ -243,14 +267,16 @@ class NumberFormatTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method (inequality on null or different objects)")
-    @MethodSource("differentObjects") // see helper method differentObjects()
+    @MethodSource("differentObjects")
+        // see helper method differentObjects()
     void equalsTest3(Object obj) {
         assertFalse(exampleStyle.equals(obj));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method when the origin object is null or not of the same type")
-    @MethodSource("differentOriginObjects") // see helper method differentOriginObjects()
+    @MethodSource("differentOriginObjects")
+        // see helper method differentOriginObjects()
     void equalsTest5(Object origin) {
         NumberFormat copy = (NumberFormat) exampleStyle.copy();
         assertFalse(copy.equals(origin));

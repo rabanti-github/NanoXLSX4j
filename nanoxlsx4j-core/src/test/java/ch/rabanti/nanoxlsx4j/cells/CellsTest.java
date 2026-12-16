@@ -1,5 +1,15 @@
 package ch.rabanti.nanoxlsx4j.cells;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -7,6 +17,15 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import ch.rabanti.nanoxlsx4j.Address;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.Cell.AddressScope;
@@ -21,25 +40,6 @@ import ch.rabanti.nanoxlsx4j.styles.BasicStyles;
 import ch.rabanti.nanoxlsx4j.styles.CellXf.HorizontalAlignValue;
 import ch.rabanti.nanoxlsx4j.styles.Style;
 import ch.rabanti.nanoxlsx4j.styles.StyleRepository;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.NullSource;
-import org.junit.jupiter.params.provider.ValueSource;
-
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CellsTest {
 
@@ -85,8 +85,10 @@ public class CellsTest {
     @ParameterizedTest
     @DisplayName("Test of the constructor with value, type and address string")
     @MethodSource("cellConstructorAddressStringData")
-    void cellConstructorTest3(Object givenValue, Object expectedValue, CellType givenType, CellType expectedType,
-            String givenAddress, String expectedAddress) {
+    void cellConstructorTest3(
+            Object givenValue, Object expectedValue, CellType givenType, CellType expectedType,
+            String givenAddress, String expectedAddress
+    ) {
         Cell cell = new Cell(givenValue, givenType, givenAddress);
         assertEquals(expectedType, cell.getDataType());
         assertEquals(expectedValue, cell.getValue());
@@ -97,8 +99,10 @@ public class CellsTest {
     @ParameterizedTest
     @DisplayName("Test of the constructor with value, type and address object or row and column")
     @MethodSource("cellConstructorCoordinatesData")
-    void cellConstructorTest4(Object givenValue, Object expectedValue, CellType givenType, CellType expectedType,
-            int givenColumn, int givenRow, String expectedAddress) {
+    void cellConstructorTest4(
+            Object givenValue, Object expectedValue, CellType givenType, CellType expectedType,
+            int givenColumn, int givenRow, String expectedAddress
+    ) {
         Address address = new Address(givenColumn, givenRow);
         Cell cell = new Cell(givenValue, givenType, address);
         Cell cell2 = new Cell(givenValue, givenType, givenColumn, givenRow);
@@ -115,15 +119,19 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the setCellAddress method")
-    @CsvSource({
-        "A1, 0, 0, DEFAULT",
-        "J100, 9, 99, DEFAULT",
-        "$B2, 1, 1, FIXED_COLUMN",
-        "B$2, 1, 1, FIXED_ROW",
-        "$B$2, 1, 1, FIXED_ROW_AND_COLUMN"
-    })
-    void setAddressStringPropertyTest(String givenAddress, int expectedColumn, int expectedRow,
-            AddressType expectedType) {
+    @CsvSource(
+            {
+                    "A1, 0, 0, DEFAULT",
+                    "J100, 9, 99, DEFAULT",
+                    "$B2, 1, 1, FIXED_COLUMN",
+                    "B$2, 1, 1, FIXED_ROW",
+                    "$B$2, 1, 1, FIXED_ROW_AND_COLUMN"
+            }
+    )
+    void setAddressStringPropertyTest(
+            String givenAddress, int expectedColumn, int expectedRow,
+            AddressType expectedType
+    ) {
         Cell cell = new Cell();
         cell.setCellAddress(givenAddress);
 
@@ -134,13 +142,15 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getCellAddress method")
-    @CsvSource({
-        "0, 0, DEFAULT, A1",
-        "9, 99, DEFAULT, J100",
-        "1, 1, FIXED_COLUMN, $B2",
-        "1, 1, FIXED_ROW, B$2",
-        "1, 1, FIXED_ROW_AND_COLUMN, $B$2"
-    })
+    @CsvSource(
+            {
+                    "0, 0, DEFAULT, A1",
+                    "9, 99, DEFAULT, J100",
+                    "1, 1, FIXED_COLUMN, $B2",
+                    "1, 1, FIXED_ROW, B$2",
+                    "1, 1, FIXED_ROW_AND_COLUMN, $B$2"
+            }
+    )
     void getAddressStringPropertyTest(int givenColumn, int givenRow, AddressType givenType, String expectedAddress) {
         Cell cell = new Cell();
         cell.setCellAddressType(givenType);
@@ -152,13 +162,15 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of setCellAddress2 and the column number, row number and address type getters")
-    @CsvSource({
-        "A1, 0, 0, DEFAULT",
-        "XFD1048576, 16383, 1048575, DEFAULT",
-        "$B2, 1, 1, FIXED_COLUMN",
-        "B$2, 1, 1, FIXED_ROW",
-        "$B$2, 1, 1, FIXED_ROW_AND_COLUMN"
-    })
+    @CsvSource(
+            {
+                    "A1, 0, 0, DEFAULT",
+                    "XFD1048576, 16383, 1048575, DEFAULT",
+                    "$B2, 1, 1, FIXED_COLUMN",
+                    "B$2, 1, 1, FIXED_ROW",
+                    "$B$2, 1, 1, FIXED_ROW_AND_COLUMN"
+            }
+    )
     void setAddressPropertyTest(String givenAddress, int expectedColumn, int expectedRow, AddressType expectedType) {
         Cell cell = new Cell();
         cell.setCellAddress2(new Address(givenAddress));
@@ -170,13 +182,15 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of getCellAddress2 and the column number, row number and address type setters")
-    @CsvSource({
-        "0, 0, DEFAULT, A1",
-        "16383, 1048575, DEFAULT, XFD1048576",
-        "1, 1, FIXED_COLUMN, $B2",
-        "1, 1, FIXED_ROW, B$2",
-        "1, 1, FIXED_ROW_AND_COLUMN, $B$2"
-    })
+    @CsvSource(
+            {
+                    "0, 0, DEFAULT, A1",
+                    "16383, 1048575, DEFAULT, XFD1048576",
+                    "1, 1, FIXED_COLUMN, $B2",
+                    "1, 1, FIXED_ROW, B$2",
+                    "1, 1, FIXED_ROW_AND_COLUMN, $B$2"
+            }
+    )
     void getAddressPropertyTest(int givenColumn, int givenRow, AddressType givenType, String expectedAddress) {
         Cell cell = new Cell();
         cell.setColumnNumber(givenColumn);
@@ -267,14 +281,16 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the compareTo method (simplified use cases)")
-    @CsvSource({
-        "A1, A1, 0",
-        "A1, A2, -1",
-        "A1, B1, -1",
-        "A2, A1, 1",
-        "B1, A1, 1",
-        "A1, , -1"
-    })
+    @CsvSource(
+            {
+                    "A1, A1, 0",
+                    "A1, A2, -1",
+                    "A1, B1, -1",
+                    "A2, A1, 1",
+                    "B1, A1, 1",
+                    "A1, , -1"
+            }
+    )
     void compareToTest(String cell1Address, String cell2Address, int expectedResult) {
         Cell cell1 = new Cell("Test", CellType.DEFAULT, cell1Address);
         Cell cell2 = cell2Address == null ? null : new Cell("Test", CellType.DEFAULT, cell2Address);
@@ -293,9 +309,11 @@ public class CellsTest {
         assertCellEquals("", "", " ", address);
         assertCellEquals(true, true, false, address);
         assertCellEquals(false, false, true, address);
-        assertCellEquals(Date.from(Instant.parse("2020-10-09T08:07:06Z")),
+        assertCellEquals(
                 Date.from(Instant.parse("2020-10-09T08:07:06Z")),
-                Date.from(Instant.parse("2020-10-09T08:07:05Z")), address);
+                Date.from(Instant.parse("2020-10-09T08:07:06Z")),
+                Date.from(Instant.parse("2020-10-09T08:07:05Z")), address
+        );
     }
 
     @Test
@@ -319,7 +337,8 @@ public class CellsTest {
     }
 
     @Test
-    @DisplayName("Test failing of the equals method when the address of the other cell is different (simplified use cases)")
+    @DisplayName("Test failing of the equals method when the address of the other cell is different (simplified use " +
+            "cases)")
     void equalsFailTest2() {
         Cell cell1 = new Cell("test", CellType.DEFAULT, "A1");
         cell1.setStyle(BasicStyles.getBoldItalic());
@@ -330,7 +349,8 @@ public class CellsTest {
     }
 
     @Test
-    @DisplayName("Test failing of the equals method when the style of the other cell is different (simplified use cases)")
+    @DisplayName("Test failing of the equals method when the style of the other cell is different (simplified use " +
+            "cases)")
     void equalsFailTest3() {
         Cell cell1 = new Cell("test", CellType.DEFAULT, "A1");
         cell1.setStyle(BasicStyles.getBoldItalic());
@@ -341,7 +361,8 @@ public class CellsTest {
     }
 
     @Test
-    @DisplayName("Test of the equals method when two identical cells occur in different workbooks and worksheets (simplified use cases)")
+    @DisplayName("Test of the equals method when two identical cells occur in different workbooks and worksheets " +
+            "(simplified use cases)")
     void equalsFailTest4() {
         Workbook workbook1 = new Workbook(true);
         Workbook workbook2 = new Workbook(true);
@@ -392,7 +413,13 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the setCellLockedState method")
-    @CsvSource({"true, true", "true, false", "false, true", "false, false"})
+    @CsvSource(
+            {
+                    "true, true",
+                    "true, false",
+                    "false, true",
+                    "false, false"}
+    )
     void setCellLockedStateTest(boolean isLocked, boolean isHidden) {
         Cell cell = new Cell("test", CellType.DEFAULT, "A1");
 
@@ -404,7 +431,13 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the setCellLockedState method when a cell style already exists")
-    @CsvSource({"true, true", "true, false", "false, true", "false, false"})
+    @CsvSource(
+            {
+                    "true, true",
+                    "true, false",
+                    "false, true",
+                    "false, false"}
+    )
     void setCellLockedStateTest2(boolean isLocked, boolean isHidden) {
         Style style = new Style();
         style.getCurrentFont().setItalic(true);
@@ -422,56 +455,67 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getCellRange method with string as range")
-    @CsvSource(delimiter = '|', value = {
-        "A1:A1 | A1",
-        "A1:A4 | A1,A2,A3,A4",
-        "A1:B3 | A1,A2,A3,B1,B2,B3",
-        "B3:A2 | A2,A3,B2,B3"
-    })
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                    "A1:A1 | A1",
+                    "A1:A4 | A1,A2,A3,A4",
+                    "A1:B3 | A1,A2,A3,B1,B2,B3",
+                    "B3:A2 | A2,A3,B2,B3"
+            }
+    )
     void getCellRangeTest(String range, String expectedAddresses) {
         assertCellRange(expectedAddresses, Cell.getCellRange(range));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the getCellRange method with start and end address strings")
-    @CsvSource(delimiter = '|', value = {
-        "A1 | A1 | A1",
-        "A1 | A4 | A1,A2,A3,A4",
-        "A1 | B3 | A1,A2,A3,B1,B2,B3",
-        "B3 | A2 | A2,A3,B2,B3"
-    })
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                    "A1 | A1 | A1",
+                    "A1 | A4 | A1,A2,A3,A4",
+                    "A1 | B3 | A1,A2,A3,B1,B2,B3",
+                    "B3 | A2 | A2,A3,B2,B3"
+            }
+    )
     void getCellRangeTest2(String startAddress, String endAddress, String expectedAddresses) {
         assertCellRange(expectedAddresses, Cell.getCellRange(startAddress, endAddress));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the getCellRange method with start/end row and column numbers as range")
-    @CsvSource(delimiter = '|', value = {
-        "0 | 0 | 0 | 0 | A1",
-        "0 | 0 | 0 | 3 | A1,A2,A3,A4",
-        "0 | 0 | 1 | 2 | A1,A2,A3,B1,B2,B3",
-        "1 | 2 | 0 | 1 | A2,A3,B2,B3"
-    })
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                    "0 | 0 | 0 | 0 | A1",
+                    "0 | 0 | 0 | 3 | A1,A2,A3,A4",
+                    "0 | 0 | 1 | 2 | A1,A2,A3,B1,B2,B3",
+                    "1 | 2 | 0 | 1 | A2,A3,B2,B3"
+            }
+    )
     void getCellRangeTest3(int startColumn, int startRow, int endColumn, int endRow, String expectedAddresses) {
         assertCellRange(expectedAddresses, Cell.getCellRange(startColumn, startRow, endColumn, endRow));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the resolveCellAddress method")
-    @CsvSource({
-        "0, 0, DEFAULT, A1",
-        "0, 0, FIXED_COLUMN, $A1",
-        "0, 0, FIXED_ROW, A$1",
-        "0, 0, FIXED_ROW_AND_COLUMN, $A$1",
-        "5, 99, DEFAULT, F100",
-        "5, 99, FIXED_COLUMN, $F100",
-        "5, 99, FIXED_ROW, F$100",
-        "5, 99, FIXED_ROW_AND_COLUMN, $F$100",
-        "16383, 1048575, DEFAULT, XFD1048576",
-        "16383, 1048575, FIXED_COLUMN, $XFD1048576",
-        "16383, 1048575, FIXED_ROW, XFD$1048576",
-        "16383, 1048575, FIXED_ROW_AND_COLUMN, $XFD$1048576"
-    })
+    @CsvSource(
+            {
+                    "0, 0, DEFAULT, A1",
+                    "0, 0, FIXED_COLUMN, $A1",
+                    "0, 0, FIXED_ROW, A$1",
+                    "0, 0, FIXED_ROW_AND_COLUMN, $A$1",
+                    "5, 99, DEFAULT, F100",
+                    "5, 99, FIXED_COLUMN, $F100",
+                    "5, 99, FIXED_ROW, F$100",
+                    "5, 99, FIXED_ROW_AND_COLUMN, $F$100",
+                    "16383, 1048575, DEFAULT, XFD1048576",
+                    "16383, 1048575, FIXED_COLUMN, $XFD1048576",
+                    "16383, 1048575, FIXED_ROW, XFD$1048576",
+                    "16383, 1048575, FIXED_ROW_AND_COLUMN, $XFD$1048576"
+            }
+    )
     public void resolveCellAddressTest(int column, int row, AddressType type, String expectedAddress) {
         String address = Cell.resolveCellAddress(column, row, type);
         assertEquals(expectedAddress, address);
@@ -479,11 +523,13 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the resolveCellAddress method overload")
-    @CsvSource({
-        "0, 0, A1",
-        "5, 99, F100",
-        "16383, 1048575, XFD1048576"
-    })
+    @CsvSource(
+            {
+                    "0, 0, A1",
+                    "5, 99, F100",
+                    "16383, 1048575, XFD1048576"
+            }
+    )
     public void resolveCellAddressOverloadTest(int column, int row, String expectedAddress) {
         String address = Cell.resolveCellAddress(column, row);
         assertEquals(expectedAddress, address);
@@ -491,19 +537,22 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the resolveCellCoordinate method with string as parameter")
-    @CsvSource({
-        "$A$1, 0, 0, FIXED_ROW_AND_COLUMN",
-        "A$1, 0, 0, FIXED_ROW",
-        "F100, 5, 99, DEFAULT",
-        "$F100, 5, 99, FIXED_COLUMN",
-        "F$100, 5, 99, FIXED_ROW",
-        "$F$100, 5, 99, FIXED_ROW_AND_COLUMN",
-        "XFD1048576, 16383, 1048575, DEFAULT",
-        "$XFD1048576, 16383, 1048575, FIXED_COLUMN",
-        "XFD$1048576, 16383, 1048575, FIXED_ROW",
-        "$XFD$1048576, 16383, 1048575, FIXED_ROW_AND_COLUMN"
-    })
-    void resolveCellCoordinateTest(String addressString, int expectedColumn, int expectedRow, AddressType expectedType) {
+    @CsvSource(
+            {
+                    "$A$1, 0, 0, FIXED_ROW_AND_COLUMN",
+                    "A$1, 0, 0, FIXED_ROW",
+                    "F100, 5, 99, DEFAULT",
+                    "$F100, 5, 99, FIXED_COLUMN",
+                    "F$100, 5, 99, FIXED_ROW",
+                    "$F$100, 5, 99, FIXED_ROW_AND_COLUMN",
+                    "XFD1048576, 16383, 1048575, DEFAULT",
+                    "$XFD1048576, 16383, 1048575, FIXED_COLUMN",
+                    "XFD$1048576, 16383, 1048575, FIXED_ROW",
+                    "$XFD$1048576, 16383, 1048575, FIXED_ROW_AND_COLUMN"
+            }
+    )
+    void resolveCellCoordinateTest(
+            String addressString, int expectedColumn, int expectedRow, AddressType expectedType) {
         Address address = Cell.resolveCellCoordinate(addressString);
 
         assertEquals(expectedColumn, address.column());
@@ -513,13 +562,15 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the resolveCellRange method")
-    @CsvSource({
-        "a1:a1, A1, A1",
-        "C3:C4, C3, C4",
-        "$a1:Z$10, $A1, Z$10",
-        "$R$9:a2, A2, $R$9",
-        "A1, A1, A1"
-    })
+    @CsvSource(
+            {
+                    "a1:a1, A1, A1",
+                    "C3:C4, C3, C4",
+                    "$a1:Z$10, $A1, Z$10",
+                    "$R$9:a2, A2, $R$9",
+                    "A1, A1, A1"
+            }
+    )
     void resolveCellRangeTest(String rangeString, String expectedStartAddress, String expectedEndAddress) {
         Range range = Cell.resolveCellRange(rangeString);
 
@@ -530,14 +581,23 @@ public class CellsTest {
     @ParameterizedTest
     @DisplayName("Test of the failing resolveCellRange method")
     @NullSource
-    @ValueSource(strings = {"", "A2:B3:C4"})
+    @ValueSource(
+            strings = {
+                    "",
+                    "A2:B3:C4"}
+    )
     void resolveCellRangeFailTest(String range) {
         assertThrows(FormatException.class, () -> Cell.resolveCellRange(range));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the resolveColumn method")
-    @CsvSource({"A, 0", "c, 2", "XFD, 16383"})
+    @CsvSource(
+            {
+                    "A, 0",
+                    "c, 2",
+                    "XFD, 16383"}
+    )
     void resolveColumnTest(String address, int expectedColumn) {
         assertEquals(expectedColumn, Cell.resolveColumn(address));
     }
@@ -552,11 +612,13 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the ResolveColumnAddress method")
-    @CsvSource({
-        "0, A",
-        "2, C",
-        "16383, XFD"
-    })
+    @CsvSource(
+            {
+                    "0, A",
+                    "2, C",
+                    "16383, XFD"
+            }
+    )
     public void resolveColumnAddressTest(int columnNumber, String expectedAddress) {
         String address = Cell.resolveColumnAddress(columnNumber);
         assertEquals(expectedAddress, address);
@@ -564,7 +626,7 @@ public class CellsTest {
 
     @Test()
     @DisplayName("Test of the failing ResolveColumnAddress method")
-    public void resolveColumnAddressFailingTest(){
+    public void resolveColumnAddressFailingTest() {
         Exception ex = assertThrows(RangeException.class, () -> Cell.resolveColumnAddress(-1));
         assertEquals(RangeException.class, ex.getClass());
         ex = assertThrows(RangeException.class, () -> Cell.resolveColumnAddress(16384));
@@ -573,14 +635,16 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the validateColumnNumber method")
-    @CsvSource({
-        "-1, false",
-        "0, true",
-        "1, true",
-        "16382, true",
-        "16383, true",
-        "16384, false"
-    })
+    @CsvSource(
+            {
+                    "-1, false",
+                    "0, true",
+                    "1, true",
+                    "16382, true",
+                    "16383, true",
+                    "16384, false"
+            }
+    )
     public void validateColumnNumberTest(int column, boolean valid) {
         if (valid) {
             assertDoesNotThrow(() -> Cell.validateColumnNumber(column));
@@ -591,14 +655,16 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the validateRowNumber method")
-    @CsvSource({
-        "-1, false",
-        "0, true",
-        "1, true",
-        "1048574, true",
-        "1048575, true",
-        "1048576, false"
-    })
+    @CsvSource(
+            {
+                    "-1, false",
+                    "0, true",
+                    "1, true",
+                    "1048574, true",
+                    "1048575, true",
+                    "1048576, false"
+            }
+    )
     public void validateRowNumberTest(int row, boolean valid) {
         if (valid) {
             assertDoesNotThrow(() -> Cell.validateRowNumber(row));
@@ -609,21 +675,23 @@ public class CellsTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getAddressScope method")
-    @CsvSource({
-        "A1, SINGLE_ADDRESS",
-        "$A$1, SINGLE_ADDRESS",
-        "A1:B2, RANGE",
-        "$A$1:$C5, RANGE",
-        "A0, INVALID",
-        "ZZZZZZZZZZZZZZZZZ0, INVALID",
-        "A1:C0, INVALID",
-        "A1:ZZZZZZZZZZZZ0, INVALID",
-        "ZZZZZZZZZZ1:C1, INVALID",
-        "ZZZZZZZZZZZZZZ:ZZZZZZZZZZZZZ, INVALID",
-        ":Z5, INVALID",
-        "A2:, INVALID",
-        ":, INVALID"
-    })
+    @CsvSource(
+            {
+                    "A1, SINGLE_ADDRESS",
+                    "$A$1, SINGLE_ADDRESS",
+                    "A1:B2, RANGE",
+                    "$A$1:$C5, RANGE",
+                    "A0, INVALID",
+                    "ZZZZZZZZZZZZZZZZZ0, INVALID",
+                    "A1:C0, INVALID",
+                    "A1:ZZZZZZZZZZZZ0, INVALID",
+                    "ZZZZZZZZZZ1:C1, INVALID",
+                    "ZZZZZZZZZZZZZZ:ZZZZZZZZZZZZZ, INVALID",
+                    ":Z5, INVALID",
+                    "A2:, INVALID",
+                    ":, INVALID"
+            }
+    )
     void addressScopeTest(String addressString, AddressScope expectedScope) {
         assertEquals(expectedScope, Cell.getAddressScope(addressString));
     }
@@ -631,8 +699,10 @@ public class CellsTest {
     @ParameterizedTest
     @DisplayName("Test of the hashCode method of cells")
     @MethodSource("cellGetHashCodeData")
-    void cellGetHashCodeTest(String address1, String address2, Object value1, Object value2,
-            CellType type1, CellType type2, boolean expectedEquality) {
+    void cellGetHashCodeTest(
+            String address1, String address2, Object value1, Object value2,
+            CellType type1, CellType type2, boolean expectedEquality
+    ) {
         Cell cell1 = new Cell(value1, type1, address1);
         Cell cell2 = new Cell(value2, type2, address2);
 

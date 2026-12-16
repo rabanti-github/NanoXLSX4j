@@ -22,9 +22,9 @@ import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 
-import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 
 /**

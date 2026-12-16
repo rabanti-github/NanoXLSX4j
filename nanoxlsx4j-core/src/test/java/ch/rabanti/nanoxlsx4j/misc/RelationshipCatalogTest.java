@@ -8,40 +8,42 @@
 
 package ch.rabanti.nanoxlsx4j.misc;
 
-import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipCatalog;
-import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipDiscoveryIssue;
-import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipInfo;
-import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipInfo.TargetMode;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
-import java.util.Locale;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Locale;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipCatalog;
+import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipDiscoveryIssue;
+import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipInfo;
+import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipInfo.TargetMode;
+
 public class RelationshipCatalogTest {
 
     private static final String WORKSHEET_TYPE =
-        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet";
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet";
 
     @Test
     @DisplayName("Relationship IDs are scoped to their source part")
     public void sourceScopedRelationshipIdTest() {
         RelationshipCatalog catalog = new RelationshipCatalog();
         RelationshipInfo workbookRelationship = createRelationship(
-            "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet1.xml");
+                "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet1.xml");
         RelationshipInfo worksheetRelationship = createRelationship(
-            "rId1", "http://example.org/drawing", "xl/worksheets/sheet1.xml", "xl/drawings/drawing1.xml");
+                "rId1", "http://example.org/drawing", "xl/worksheets/sheet1.xml", "xl/drawings/drawing1.xml");
 
         assertTrue(catalog.tryAdd(workbookRelationship));
         assertTrue(catalog.tryAdd(worksheetRelationship));
         assertEquals(2, catalog.getRelationships().size());
         assertSame(workbookRelationship, catalog.getBySourceAndId("xl/workbook.xml", "rId1"));
-        assertSame(worksheetRelationship,
-            catalog.getBySourceAndId("xl/worksheets/sheet1.xml", "rId1"));
+        assertSame(
+                worksheetRelationship,
+                catalog.getBySourceAndId("xl/worksheets/sheet1.xml", "rId1")
+        );
     }
 
     @Test
@@ -49,9 +51,9 @@ public class RelationshipCatalogTest {
     public void duplicateRelationshipIdTest() {
         RelationshipCatalog catalog = new RelationshipCatalog();
         RelationshipInfo first = createRelationship(
-            "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet1.xml");
+                "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet1.xml");
         RelationshipInfo duplicate = createRelationship(
-            "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet2.xml");
+                "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet2.xml");
 
         assertTrue(catalog.tryAdd(first));
         assertFalse(catalog.tryAdd(duplicate));
@@ -64,7 +66,7 @@ public class RelationshipCatalogTest {
     public void exactDocumentTypeLookupTest() {
         RelationshipCatalog catalog = new RelationshipCatalog();
         RelationshipInfo relationship = createRelationship(
-            "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet1.xml");
+                "rId1", WORKSHEET_TYPE, "xl/workbook.xml", "xl/worksheets/sheet1.xml");
         catalog.tryAdd(relationship);
 
         assertEquals(1, catalog.getByType(WORKSHEET_TYPE).size());
@@ -78,7 +80,7 @@ public class RelationshipCatalogTest {
         assertTrue(catalog.isComplete());
 
         RelationshipDiscoveryIssue issue = new RelationshipDiscoveryIssue(
-            "xl/_rels/workbook.xml.rels", "rId1", "Duplicate relationship identifier");
+                "xl/_rels/workbook.xml.rels", "rId1", "Duplicate relationship identifier");
         catalog.addIssue(issue);
 
         assertFalse(catalog.isComplete());
@@ -89,12 +91,13 @@ public class RelationshipCatalogTest {
     private static RelationshipInfo createRelationship(
             String id, String type, String sourcePartPath, String targetPath) {
         return new RelationshipInfo(
-            id,
-            type,
-            targetPath,
-            TargetMode.INTERNAL,
-            "xl/_rels/workbook.xml.rels",
-            sourcePartPath,
-            targetPath);
+                id,
+                type,
+                targetPath,
+                TargetMode.INTERNAL,
+                "xl/_rels/workbook.xml.rels",
+                sourcePartPath,
+                targetPath
+        );
     }
 }

@@ -55,7 +55,7 @@ class WorkbookWriter implements PluginWriter {
         workbookModel = baseWriter.getWorkbook();
         Password passwordInstance = workbookModel.getWorkbookProtectionPassword();
         passwordWriter = WriterPluginHandler.resolvePlugin(
-            PluginUUID.PASSWORD_WRITER, PasswordWriter.class, new LegacyPasswordWriter());
+                PluginUUID.PASSWORD_WRITER, PasswordWriter.class, new LegacyPasswordWriter());
         passwordWriter.init(PasswordType.WORKBOOK_PROTECTION, passwordInstance.getPasswordHash());
     }
 
@@ -65,7 +65,7 @@ class WorkbookWriter implements PluginWriter {
         workbook = XmlElement.createElement("workbook");
         workbook.addDefaultXmlNameSpace("http://schemas.openxmlformats.org/spreadsheetml/2006/main");
         workbook.addNameSpaceAttribute(
-            "r", "xmlns", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
+                "r", "xmlns", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
         XmlElement workbookProperties = workbook.addChildElement("workbookPr");
         if (currentWorkbook.getWorkbookTheme() != null) {
@@ -82,7 +82,7 @@ class WorkbookWriter implements PluginWriter {
                 workbookView.addAttribute("visibility", "hidden");
             } else {
                 workbookView.addAttribute(
-                    "activeTab", ParserUtils.toString(currentWorkbook.getSelectedWorksheet()));
+                        "activeTab", ParserUtils.toString(currentWorkbook.getSelectedWorksheet()));
             }
         }
 
@@ -91,7 +91,7 @@ class WorkbookWriter implements PluginWriter {
         if (!currentWorkbook.getWorksheets().isEmpty()) {
             for (Worksheet worksheet : currentWorkbook.getWorksheets()) {
                 XmlElement sheet = sheets.addChildElementWithAttribute(
-                    "sheet", "id", "rId" + ParserUtils.toString(worksheet.getSheetId()), "", "r");
+                        "sheet", "id", "rId" + ParserUtils.toString(worksheet.getSheetId()), "", "r");
                 sheet.addAttribute("sheetId", ParserUtils.toString(worksheet.getSheetId()));
                 sheet.addAttribute("name", XmlUtils.sanitizeXmlValue(worksheet.getSheetName()));
                 if (worksheet.isHidden()) {
@@ -108,7 +108,7 @@ class WorkbookWriter implements PluginWriter {
         workbook.addChildElement(getDefinedNamesElement());
 
         WriterPluginHandler.handleInlineQueuePlugins(
-            workbook, workbookModel, PluginUUID.WORKBOOK_INLINE_WRITER);
+                workbook, workbookModel, PluginUUID.WORKBOOK_INLINE_WRITER);
     }
 
     private XmlElement getDefinedNamesElement() {
@@ -120,7 +120,7 @@ class WorkbookWriter implements PluginWriter {
         XmlElement definedNames = XmlElement.createElement("definedNames");
         for (DefinedName item : names) {
             XmlElement definedName = definedNames.addChildElementWithValue(
-                "definedName", XmlUtils.sanitizeXmlValue(getDefinedNameText(item)));
+                    "definedName", XmlUtils.sanitizeXmlValue(getDefinedNameText(item)));
             definedName.addAttribute("name", XmlUtils.sanitizeXmlValue(item.getName()));
             if (item.getLocalSheet() != null) {
                 int index = workbookModel.getWorksheets().indexOf(item.getLocalSheet());

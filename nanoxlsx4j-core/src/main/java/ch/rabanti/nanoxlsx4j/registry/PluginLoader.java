@@ -36,9 +36,9 @@ public final class PluginLoader {
 
     private static final AtomicReference<PluginRegistry> REGISTRY = new AtomicReference<>();
     private static final Comparator<PluginDefinition> QUEUE_ORDER = Comparator
-        .comparingInt(PluginDefinition::order)
-        .thenComparing(PluginDefinition::pluginUuid)
-        .thenComparing(definition -> definition.type().getName());
+            .comparingInt(PluginDefinition::order)
+            .thenComparing(PluginDefinition::pluginUuid)
+            .thenComparing(definition -> definition.type().getName());
 
     private PluginLoader() {
     }
@@ -68,10 +68,10 @@ public final class PluginLoader {
     /**
      * Gets a new replacement plug-in instance, or the supplied fallback if no replacement was registered.
      *
-     * @param pluginUuid UUID of the replacement point
+     * @param pluginUuid    UUID of the replacement point
      * @param requestedType Required plug-in type
-     * @param fallback Fallback instance
-     * @param <T> Required plug-in type
+     * @param fallback      Fallback instance
+     * @param <T>           Required plug-in type
      * @return New replacement instance or fallback
      */
     @InternalApi
@@ -86,7 +86,7 @@ public final class PluginLoader {
         }
         if (!requestedType.isAssignableFrom(definition.type())) {
             throw new PluginLoadingException("Plug-in " + definition.type().getName()
-                + " registered for " + pluginUuid + " does not implement " + requestedType.getName());
+                    + " registered for " + pluginUuid + " does not implement " + requestedType.getName());
         }
         return requestedType.cast(createInstance(definition));
     }
@@ -108,9 +108,9 @@ public final class PluginLoader {
     /**
      * Gets newly created compatible plug-ins in deterministic queue order.
      *
-     * @param queueUuid Queue UUID
+     * @param queueUuid     Queue UUID
      * @param requestedType Required plug-in type
-     * @param <T> Required plug-in type
+     * @param <T>           Required plug-in type
      * @return Immutable list of UUID and plug-in instance pairs
      */
     @InternalApi
@@ -173,13 +173,13 @@ public final class PluginLoader {
             NanoXlsxQueuePlugin[] queueAnnotations = pluginType.getAnnotationsByType(NanoXlsxQueuePlugin.class);
             if (replacement == null && queueAnnotations.length == 0) {
                 throw new PluginLoadingException("Plug-in provider " + pluginType.getName()
-                    + " has no NanoXLSX4j plug-in annotation");
+                        + " has no NanoXLSX4j plug-in annotation");
             }
 
             if (replacement != null) {
                 validateUuid(replacement.pluginUuid(), "pluginUuid", pluginType);
                 PluginDefinition candidate = new PluginDefinition(
-                    replacement.pluginUuid(), replacement.order(), pluginType);
+                        replacement.pluginUuid(), replacement.order(), pluginType);
                 replacements.merge(replacement.pluginUuid(), candidate, PluginLoader::preferredReplacement);
             }
 
@@ -187,11 +187,11 @@ public final class PluginLoader {
                 validateUuid(queueAnnotation.pluginUuid(), "pluginUuid", pluginType);
                 validateUuid(queueAnnotation.queueUuid(), "queueUuid", pluginType);
                 QueueDefinitionKey key = new QueueDefinitionKey(
-                    queueAnnotation.queueUuid(), queueAnnotation.pluginUuid(), pluginType);
+                        queueAnnotation.queueUuid(), queueAnnotation.pluginUuid(), pluginType);
                 if (queueDefinitions.add(key)) {
                     queues.computeIfAbsent(queueAnnotation.queueUuid(), ignored -> new ArrayList<>())
-                        .add(new PluginDefinition(
-                            queueAnnotation.pluginUuid(), queueAnnotation.order(), pluginType));
+                            .add(new PluginDefinition(
+                                    queueAnnotation.pluginUuid(), queueAnnotation.order(), pluginType));
                 }
             }
         }
@@ -222,22 +222,24 @@ public final class PluginLoader {
         int modifiers = pluginType.getModifiers();
         if (!Modifier.isPublic(modifiers) || Modifier.isAbstract(modifiers) || pluginType.isInterface()) {
             throw new PluginLoadingException("Plug-in provider must be a public concrete class: "
-                + pluginType.getName());
+                    + pluginType.getName());
         }
         if (!PluginProvider.class.isAssignableFrom(pluginType)) {
             throw new PluginLoadingException(
-                "Plug-in provider does not implement PluginProvider: " + pluginType.getName());
+                    "Plug-in provider does not implement PluginProvider: " + pluginType.getName());
         }
 
         try {
             Constructor<? extends PluginProvider> constructor = pluginType.getConstructor();
             if (!Modifier.isPublic(constructor.getModifiers())) {
                 throw new PluginLoadingException("Plug-in provider must have a public no-argument constructor: "
-                    + pluginType.getName());
+                        + pluginType.getName());
             }
         } catch (NoSuchMethodException | SecurityException exception) {
-            throw new PluginLoadingException("Plug-in provider must have a public no-argument constructor: "
-                + pluginType.getName(), exception);
+            throw new PluginLoadingException(
+                    "Plug-in provider must have a public no-argument constructor: "
+                            + pluginType.getName(), exception
+            );
         }
     }
 
@@ -245,7 +247,7 @@ public final class PluginLoader {
             String uuid, String elementName, Class<? extends PluginProvider> pluginType) {
         if (uuid.isBlank()) {
             throw new PluginLoadingException("Annotation element " + elementName + " must not be blank on "
-                + pluginType.getName());
+                    + pluginType.getName());
         }
     }
 
@@ -253,8 +255,10 @@ public final class PluginLoader {
         try {
             return definition.type().getConstructor().newInstance();
         } catch (ReflectiveOperationException | LinkageError exception) {
-            throw new PluginLoadingException("Failed to instantiate plug-in " + definition.type().getName(),
-                exception);
+            throw new PluginLoadingException(
+                    "Failed to instantiate plug-in " + definition.type().getName(),
+                    exception
+            );
         }
     }
 
@@ -270,8 +274,8 @@ public final class PluginLoader {
      * UUID and instance of a resolved queue plug-in.
      *
      * @param pluginUuid Plug-in UUID
-     * @param plugin Newly created plug-in instance
-     * @param <T> Plug-in type
+     * @param plugin     Newly created plug-in instance
+     * @param <T>        Plug-in type
      */
     @InternalApi
     public record QueuePlugin<T extends PluginProvider>(String pluginUuid, T plugin) {
@@ -281,11 +285,13 @@ public final class PluginLoader {
     }
 
     private record QueueDefinitionKey(
-            String queueUuid, String pluginUuid, Class<? extends PluginProvider> type) {
+            String queueUuid, String pluginUuid, Class<? extends PluginProvider> type
+    ) {
     }
 
     private record PluginRegistry(
             Map<String, PluginDefinition> replacements,
-            Map<String, List<PluginDefinition>> queues) {
+            Map<String, List<PluginDefinition>> queues
+    ) {
     }
 }

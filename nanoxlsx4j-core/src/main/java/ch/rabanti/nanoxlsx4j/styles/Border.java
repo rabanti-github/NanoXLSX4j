@@ -226,8 +226,10 @@ public class Border extends AbstractStyle {
 
     @Override
     public int hashCode() {
-        return Objects.hash(bottomColor, bottomStyle, diagonalColor, diagonalDown, diagonalUp, diagonalStyle,
-                leftColor, leftStyle, rightColor, rightStyle, topColor, topStyle);
+        return Objects.hash(
+                bottomColor, bottomStyle, diagonalColor, diagonalDown, diagonalUp, diagonalStyle,
+                leftColor, leftStyle, rightColor, rightStyle, topColor, topStyle
+        );
     }
 
     @Override

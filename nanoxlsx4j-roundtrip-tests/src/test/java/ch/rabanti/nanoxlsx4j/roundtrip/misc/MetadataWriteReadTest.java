@@ -6,11 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.IOException;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import ch.rabanti.nanoxlsx4j.Metadata;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.roundtrip.TestUtils;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 
 class MetadataWriteReadTest {
     @Test
@@ -23,7 +23,8 @@ class MetadataWriteReadTest {
     }
 
     @Test
-    @DisplayName("Test of the 'getApplicationVersion' and 'setApplicationVersion' functions when writing and reading a workbook")
+    @DisplayName("Test of the 'getApplicationVersion' and 'setApplicationVersion' functions when writing and reading " +
+            "a workbook")
     void readApplicationVersionTest() throws IOException {
         Workbook workbook = new Workbook();
         workbook.getWorkbookMetadata().setApplicationVersion("3.456");

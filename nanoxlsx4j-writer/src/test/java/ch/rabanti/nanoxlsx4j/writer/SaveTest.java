@@ -317,7 +317,12 @@ class SaveTest {
 
     @ParameterizedTest
     @DisplayName("ZIP cleanup preserves the write failure and suppresses a distinct cleanup failure")
-    @CsvSource({"success, 0", "same failure, 0", "distinct failure, 1"})
+    @CsvSource(
+            {
+                    "success, 0",
+                    "same failure, 0",
+                    "distinct failure, 1"}
+    )
     void saveAsStreamZipCleanupFailureTest(String cleanupResult, int expectedSuppressedCount) {
         Workbook workbook = new Workbook("sheet1");
         IOException writeFailure = new IOException("ZIP write failed");
@@ -348,8 +353,10 @@ class SaveTest {
             }
         };
 
-        IOException failure = assertThrows(IOException.class,
-                () -> WorkbookWriter.saveAsStream(workbook, stream, true));
+        IOException failure = assertThrows(
+                IOException.class,
+                () -> WorkbookWriter.saveAsStream(workbook, stream, true)
+        );
 
         assertSame(writeFailure, failure.getCause());
         Throwable[] suppressed = writeFailure.getSuppressed();

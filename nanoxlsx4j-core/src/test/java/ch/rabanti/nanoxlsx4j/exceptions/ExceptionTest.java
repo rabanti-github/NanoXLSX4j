@@ -8,18 +8,18 @@
 
 package ch.rabanti.nanoxlsx4j.exceptions;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 public class ExceptionTest {
 
@@ -163,7 +163,7 @@ public class ExceptionTest {
     }
 
     public static <TException extends Exception> void assertExceptionSerialization(TException originalException)
-        throws java.io.IOException, ClassNotFoundException {
+            throws java.io.IOException, ClassNotFoundException {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         try (ObjectOutputStream objectOutput = new ObjectOutputStream(output)) {
             objectOutput.writeObject(originalException);

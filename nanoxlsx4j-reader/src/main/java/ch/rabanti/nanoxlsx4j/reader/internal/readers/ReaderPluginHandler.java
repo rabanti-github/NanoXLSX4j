@@ -37,7 +37,7 @@ final class ReaderPluginHandler {
             return;
         }
         List<PluginLoader.QueuePlugin<PluginInlineReader>> queuePlugins =
-            PluginLoader.getQueuePlugins(queueUuid, PluginInlineReader.class);
+                PluginLoader.getQueuePlugins(queueUuid, PluginInlineReader.class);
         if (queuePlugins.isEmpty()) {
             return;
         }
@@ -70,8 +70,10 @@ final class ReaderPluginHandler {
     record EntryReplay(ZipFile archive, ZipEntry entry) implements InlineReaderHandler {
 
         @Override
-        public void handle(InputStream ignored, Workbook workbook, String queueUuid,
-                           Options options, Integer index) {
+        public void handle(
+                InputStream ignored, Workbook workbook, String queueUuid,
+                Options options, Integer index
+        ) {
             for (var queued : PluginLoader.getQueuePlugins(queueUuid, PluginInlineReader.class)) {
                 try (InputStream input = archive.getInputStream(entry)) {
                     PluginInlineReader reader = queued.plugin();

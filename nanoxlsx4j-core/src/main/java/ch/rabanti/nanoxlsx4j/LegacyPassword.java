@@ -8,21 +8,20 @@
 
 package ch.rabanti.nanoxlsx4j;
 
-import ch.rabanti.nanoxlsx4j.internal.interfaces.Password;
-import ch.rabanti.nanoxlsx4j.utils.Comparators;
-import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
-
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
+
+import ch.rabanti.nanoxlsx4j.internal.interfaces.Password;
+import ch.rabanti.nanoxlsx4j.utils.Comparators;
+import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 
 /**
  * Represents a legacy password based on Excel's proprietary hashing algorithm.
  *
  * <p>The retained character buffer is cleared on replacement and when unset. This is best-effort memory hygiene,
- * not encrypted storage or protection against memory inspection. Input and returned strings cannot be cleared
- * by this instance. Call {@link #unsetPassword()} when the password is no longer needed. Instances are not
- * thread-safe.</p>
+ * not encrypted storage or protection against memory inspection. Input and returned strings cannot be cleared by this
+ * instance. Call {@link #unsetPassword()} when the password is no longer needed. Instances are not thread-safe.</p>
  */
 public class LegacyPassword implements Password {
 

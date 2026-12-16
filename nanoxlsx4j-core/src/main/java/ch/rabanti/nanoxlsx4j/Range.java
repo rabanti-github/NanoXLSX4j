@@ -108,7 +108,8 @@ public record Range(Address startAddress, Address endAddress) {
     /**
      * Gets a list of all addresses between the start and end address
      *
-     * <p>Remarks: Use this function with caution. Very big ranges may result to hundred of Millions or even Billions of
+     * <p>Remarks: Use this function with caution. Very big ranges may result to hundred of Millions or even Billions
+     * of
      * cells. This may lead to an extremely high memory consumptions or even a crash of the application</p>
      *
      * @return List of Addresses
@@ -158,8 +159,7 @@ public record Range(Address startAddress, Address endAddress) {
      *
      * @return Copy of this range
      */
-    Range copy()
-    {
+    Range copy() {
         return new Range(this.startAddress.copy(), this.endAddress.copy());
     }
 }

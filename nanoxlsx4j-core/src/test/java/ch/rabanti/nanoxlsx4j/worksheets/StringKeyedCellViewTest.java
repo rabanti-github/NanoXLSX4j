@@ -123,7 +123,13 @@ public class StringKeyedCellViewTest {
 
     @ParameterizedTest
     @DisplayName("Test of lookup with lowercase and absolute cell addresses")
-    @ValueSource(strings = {"c5", "$C5", "C$5", "$c$5"})
+    @ValueSource(
+            strings = {
+                    "c5",
+                    "$C5",
+                    "C$5",
+                    "$c$5"}
+    )
     public void lookupAddressVariants(String address) {
         StringKeyedCellView view = buildView(new CellEntry(2, 4, "hello"));
         Cell cell = view.get("C5");
@@ -211,19 +217,28 @@ public class StringKeyedCellViewTest {
         Cell replacement = new Cell();
 
         assertThrows(UnsupportedOperationException.class, () -> view.putAll(Map.of()));
-        assertThrows(UnsupportedOperationException.class, () -> view.replaceAll((key, old) -> fail("replaceAll callback")));
+        assertThrows(
+                UnsupportedOperationException.class, () -> view.replaceAll((key, old) -> fail("replaceAll callback")));
         assertThrows(UnsupportedOperationException.class, () -> view.putIfAbsent("A1", replacement));
         assertThrows(UnsupportedOperationException.class, () -> view.remove("B1", cell));
         assertThrows(UnsupportedOperationException.class, () -> view.replace("B1", cell, replacement));
         assertThrows(UnsupportedOperationException.class, () -> view.replace("B1", replacement));
-        assertThrows(UnsupportedOperationException.class,
-                () -> view.computeIfAbsent("B1", key -> fail("computeIfAbsent callback")));
-        assertThrows(UnsupportedOperationException.class,
-                () -> view.computeIfPresent("A1", (key, old) -> fail("computeIfPresent callback")));
-        assertThrows(UnsupportedOperationException.class,
-                () -> view.compute("A1", (key, old) -> fail("compute callback")));
-        assertThrows(UnsupportedOperationException.class,
-                () -> view.merge("A1", replacement, (old, incoming) -> fail("merge callback")));
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> view.computeIfAbsent("B1", key -> fail("computeIfAbsent callback"))
+        );
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> view.computeIfPresent("A1", (key, old) -> fail("computeIfPresent callback"))
+        );
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> view.compute("A1", (key, old) -> fail("compute callback"))
+        );
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> view.merge("A1", replacement, (old, incoming) -> fail("merge callback"))
+        );
         assertEquals(Map.of("A1", cell), view);
     }
 

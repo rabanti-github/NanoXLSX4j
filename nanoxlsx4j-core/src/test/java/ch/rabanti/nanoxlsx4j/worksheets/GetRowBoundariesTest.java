@@ -50,8 +50,10 @@ class GetRowBoundariesTest {
                     "HEIGHT",
                     "HIDDEN"}
     )
-    @DisplayName("Test of the getLastRowNumber function with defined rows on an empty worksheet, where the row " +
-            "definition has gaps")
+    @DisplayName(
+            "Test of the getLastRowNumber function with defined rows on an empty worksheet, where the row " +
+                    "definition has gaps"
+    )
     void getLastRowNumberTest3(RowProperty rowProperty) {
         Worksheet worksheet = new Worksheet();
         if (rowProperty == RowProperty.HIDDEN) {
@@ -121,8 +123,10 @@ class GetRowBoundariesTest {
                     "F7,6",
                     "A1,4"}
     )
-    @DisplayName("Test of the getLastRowNumber function with an explicitly defined, empty cell besides other row " +
-            "definitions")
+    @DisplayName(
+            "Test of the getLastRowNumber function with an explicitly defined, empty cell besides other row " +
+                    "definitions"
+    )
     void getLastRowNumberTest6(String emptyCellAddress, int expectedFirstRow) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenRow(3);
@@ -170,8 +174,10 @@ class GetRowBoundariesTest {
                     "HEIGHT",
                     "HIDDEN"}
     )
-    @DisplayName("Test of the getLastDataRowNumber function with defined rows where cells are defined below the last " +
-            "row")
+    @DisplayName(
+            "Test of the getLastDataRowNumber function with defined rows where cells are defined below the last " +
+                    "row"
+    )
     void getLastDataRowNumberTest3(RowProperty rowProperty) {
         Worksheet worksheet = new Worksheet();
         if (rowProperty == RowProperty.HIDDEN) {
@@ -196,8 +202,10 @@ class GetRowBoundariesTest {
                     "HEIGHT",
                     "HIDDEN"}
     )
-    @DisplayName("Test of the getLastDataRowNumber function with defined rows where cells are defined above the last " +
-            "row")
+    @DisplayName(
+            "Test of the getLastDataRowNumber function with defined rows where cells are defined above the last " +
+                    "row"
+    )
     void getLastDataRowNumberTest4(RowProperty rowProperty) {
         Worksheet worksheet = new Worksheet();
         if (rowProperty == RowProperty.HIDDEN) {
@@ -253,8 +261,10 @@ class GetRowBoundariesTest {
                     "HEIGHT",
                     "HIDDEN"}
     )
-    @DisplayName("Test of the getFirstRowNumber function with defined rows on an empty worksheet, where the row " +
-            "definition has gaps")
+    @DisplayName(
+            "Test of the getFirstRowNumber function with defined rows on an empty worksheet, where the row " +
+                    "definition has gaps"
+    )
     void getFirstRowNumberTest3(RowProperty rowProperty) {
         Worksheet worksheet = new Worksheet();
         if (rowProperty == RowProperty.HIDDEN) {
@@ -324,8 +334,10 @@ class GetRowBoundariesTest {
                     "F5,4",
                     "A1,0"}
     )
-    @DisplayName("Test of the getFirstRowNumber function with an explicitly defined, empty cell besides other row " +
-            "definitions")
+    @DisplayName(
+            "Test of the getFirstRowNumber function with an explicitly defined, empty cell besides other row " +
+                    "definitions"
+    )
     void getFirstRowNumberTest6(String emptyCellAddress, int expectedFirstRow) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(3);
@@ -373,8 +385,10 @@ class GetRowBoundariesTest {
                     "HEIGHT",
                     "HIDDEN"}
     )
-    @DisplayName("Test of the getFirstDataRowNumber function with defined rows where cells are defined below the last" +
-            " row")
+    @DisplayName(
+            "Test of the getFirstDataRowNumber function with defined rows where cells are defined below the last" +
+                    " row"
+    )
     void getFirstDataRowNumberTest3(RowProperty rowProperty) {
         Worksheet worksheet = new Worksheet();
         if (rowProperty == RowProperty.HIDDEN) {
@@ -399,8 +413,10 @@ class GetRowBoundariesTest {
                     "HEIGHT",
                     "HIDDEN"}
     )
-    @DisplayName("Test of the getFirstDataRowNumber function with defined rows where cells are defined above the last" +
-            " row")
+    @DisplayName(
+            "Test of the getFirstDataRowNumber function with defined rows where cells are defined above the last" +
+                    " row"
+    )
     void getFirstDataRowNumberTest4(RowProperty rowProperty) {
         Worksheet worksheet = new Worksheet();
         if (rowProperty == RowProperty.HIDDEN) {
@@ -424,8 +440,10 @@ class GetRowBoundariesTest {
                     "F5",
                     "A1"}
     )
-    @DisplayName("Test of the getFirstDataRowNumber and getLastDataRowNumber functions with an explicitly defined, " +
-            "empty cell besides other row definitions")
+    @DisplayName(
+            "Test of the getFirstDataRowNumber and getLastDataRowNumber functions with an explicitly defined, " +
+                    "empty cell besides other row definitions"
+    )
     void getFirstOrLastDataRowNumberTest(String emptyCellAddress) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenRow(3);
@@ -457,8 +475,10 @@ class GetRowBoundariesTest {
                     "F5",
                     "A1"}
     )
-    @DisplayName("Test of the getFirstDataRowNumber and getLastDataRowNumber functions with an explicitly defined, " +
-            "cell with empty string besides other row definitions")
+    @DisplayName(
+            "Test of the getFirstDataRowNumber and getLastDataRowNumber functions with an explicitly defined, " +
+                    "cell with empty string besides other row definitions"
+    )
     void getFirstOrLastDataRowNumberTest3(String emptyCellAddress) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenRow(3);

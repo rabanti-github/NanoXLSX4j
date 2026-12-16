@@ -6,11 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.IOException;
 
-import ch.rabanti.nanoxlsx4j.reader.WorkbookReader;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.Workbook;
+import ch.rabanti.nanoxlsx4j.reader.WorkbookReader;
 import ch.rabanti.nanoxlsx4j.styles.Border;
 import ch.rabanti.nanoxlsx4j.styles.CellXf;
 import ch.rabanti.nanoxlsx4j.styles.Fill;
@@ -73,7 +73,8 @@ class ReadFallbacksTest {
         // The file contains 5 complex styles (and 1 default style), assigned to 5 cells. In the CellXF
         // section is for each style one particular reference ID (e.g. fontId) omitted. This should not
         // lead to a crash
-        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(ReaderFixtures.open("omitted_style_refs.xlsx"));
+        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(
+                ReaderFixtures.open("omitted_style_refs.xlsx"));
         assertNotNull(workbook.getWorksheet(0).getCells().get("A1").getCellStyle());
         assertNotNull(workbook.getWorksheet(0).getCells().get("A2").getCellStyle());
         assertNotNull(workbook.getWorksheet(0).getCells().get("A3").getCellStyle());
@@ -84,7 +85,8 @@ class ReadFallbacksTest {
     @Test
     @DisplayName("Test of the reader handling when a theme color is malformed/unknown")
     void unknownThemeColorTest() throws IOException {
-        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(ReaderFixtures.open("malformed_theme_color.xlsx"));
+        Workbook workbook = ch.rabanti.nanoxlsx4j.reader.WorkbookReader.load(
+                ReaderFixtures.open("malformed_theme_color.xlsx"));
         assertNotNull(workbook);
         assertNull(workbook.getWorkbookTheme().getColors().getDark1());
     }

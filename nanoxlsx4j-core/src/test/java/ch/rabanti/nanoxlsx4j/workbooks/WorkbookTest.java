@@ -657,8 +657,10 @@ class WorkbookTest {
         Color color = Color.createIndexed(3);
         workbook.addMruColor(color);
         assertEquals(1, workbook.getMruColors().size());
-        assertEquals(IndexedColor.Value.BRIGHT_GREEN_3,
-            workbook.getMruColors().getFirst().getIndexedColor().getColorValue());
+        assertEquals(
+                IndexedColor.Value.BRIGHT_GREEN_3,
+                workbook.getMruColors().getFirst().getIndexedColor().getColorValue()
+        );
     }
 
     @Test

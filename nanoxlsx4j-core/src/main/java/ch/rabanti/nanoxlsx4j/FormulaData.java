@@ -186,8 +186,10 @@ public class FormulaData implements Comparable<FormulaData> {
 
     /** Restores formula metadata read from a worksheet entry. */
     @InternalApi
-    public void setImportedMetadata(String expression, FormulaType type, String range,
-                                    Object cachedValue, Cell.CellType cachedValueType) {
+    public void setImportedMetadata(
+            String expression, FormulaType type, String range,
+            Object cachedValue, Cell.CellType cachedValueType
+    ) {
         setExpression(expression);
         setType(type);
         setFormulaRange(range);

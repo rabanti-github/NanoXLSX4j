@@ -347,7 +347,8 @@ class ReadDataTest {
         worksheet.addCellFormula("TABLE(D2,D3)", "D1");
         worksheet.getCells().get("D1").getFormula().setImportedMetadata(
                 "TABLE(D2,D3)", FormulaData.FormulaType.DATA_TABLE, "D1:D3", FormulaError.DIVISION_BY_ZERO,
-                Cell.CellType.ERROR);
+                Cell.CellType.ERROR
+        );
 
         worksheet.addCellFormula("SUM(E2:E3)", "E1");
         FormulaData linkedFormula = worksheet.getCells().get("E1").getFormula();
@@ -358,16 +359,26 @@ class ReadDataTest {
         Workbook givenWorkbook = TestUtils.writeAndReadWorkbook(workbook);
         Worksheet givenWorksheet = givenWorkbook.getCurrentWorksheet();
 
-        assertFormulaData(givenWorksheet.getCells().get("A1"), "SUM(A2:A3)", FormulaData.FormulaType.NORMAL,
-                null, "3", Cell.CellType.NUMBER);
-        assertFormulaData(givenWorksheet.getCells().get("B1"), "SUM(B2:B3)", FormulaData.FormulaType.ARRAY,
-                "B1:B3", "4", Cell.CellType.NUMBER);
-        assertFormulaData(givenWorksheet.getCells().get("C1"), "C2", FormulaData.FormulaType.SHARED,
-                "C1:C3", "1", Cell.CellType.BOOL);
-        assertFormulaData(givenWorksheet.getCells().get("D1"), "TABLE(D2,D3)", FormulaData.FormulaType.DATA_TABLE,
-                "D1:D3", FormulaError.DIVISION_BY_ZERO, Cell.CellType.ERROR);
-        assertFormulaData(givenWorksheet.getCells().get("E1"), null, FormulaData.FormulaType.NORMAL,
-                null, "linked value", Cell.CellType.STRING);
+        assertFormulaData(
+                givenWorksheet.getCells().get("A1"), "SUM(A2:A3)", FormulaData.FormulaType.NORMAL,
+                null, "3", Cell.CellType.NUMBER
+        );
+        assertFormulaData(
+                givenWorksheet.getCells().get("B1"), "SUM(B2:B3)", FormulaData.FormulaType.ARRAY,
+                "B1:B3", "4", Cell.CellType.NUMBER
+        );
+        assertFormulaData(
+                givenWorksheet.getCells().get("C1"), "C2", FormulaData.FormulaType.SHARED,
+                "C1:C3", "1", Cell.CellType.BOOL
+        );
+        assertFormulaData(
+                givenWorksheet.getCells().get("D1"), "TABLE(D2,D3)", FormulaData.FormulaType.DATA_TABLE,
+                "D1:D3", FormulaError.DIVISION_BY_ZERO, Cell.CellType.ERROR
+        );
+        assertFormulaData(
+                givenWorksheet.getCells().get("E1"), null, FormulaData.FormulaType.NORMAL,
+                null, "linked value", Cell.CellType.STRING
+        );
         assertEquals("linked value", givenWorksheet.getCells().get("E1").getValue());
     }
 
@@ -382,8 +393,10 @@ class ReadDataTest {
 
         Cell cell = TestUtils.writeAndReadWorkbook(workbook).getCurrentWorksheet().getCells().get("A1");
 
-        assertFormulaData(cell, "1/0", FormulaData.FormulaType.NORMAL, null, FormulaError.UNKNOWN_ERROR,
-                Cell.CellType.ERROR);
+        assertFormulaData(
+                cell, "1/0", FormulaData.FormulaType.NORMAL, null, FormulaError.UNKNOWN_ERROR,
+                Cell.CellType.ERROR
+        );
     }
 
     @Test
@@ -421,8 +434,10 @@ class ReadDataTest {
         assertEquals(BigDecimal.valueOf(Double.MAX_VALUE), value);
     }
 
-    private static void assertFormulaData(Cell cell, String expression, FormulaData.FormulaType type,
-                                          String formulaRange, Object cachedValue, Cell.CellType cachedValueType) {
+    private static void assertFormulaData(
+            Cell cell, String expression, FormulaData.FormulaType type,
+            String formulaRange, Object cachedValue, Cell.CellType cachedValueType
+    ) {
         assertEquals(Cell.CellType.FORMULA, cell.getDataType());
         FormulaData formula = cell.getFormula();
         assertNotNull(formula);

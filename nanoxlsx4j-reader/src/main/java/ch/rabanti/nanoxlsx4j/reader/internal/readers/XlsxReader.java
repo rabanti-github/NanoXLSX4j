@@ -35,9 +35,9 @@ import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.PluginReadProcessor;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.PluginReader;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.SharedStringReader;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
+import ch.rabanti.nanoxlsx4j.reader.internal.structures.WorksheetDefinition;
 import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
 import ch.rabanti.nanoxlsx4j.registry.PluginUUID;
-import ch.rabanti.nanoxlsx4j.reader.internal.structures.WorksheetDefinition;
 
 /** Coordinates relationship discovery, document readers and read plug-ins for an XLSX archive. */
 @InternalApi
@@ -162,12 +162,14 @@ public final class XlsxReader implements Closeable {
         Workbook target = new Workbook(false);
         target.setImportInProgress(true);
         try {
-            var discovery = PluginLoader.getPlugin(PluginUUID.DISCOVERY_READER,
-                ch.rabanti.nanoxlsx4j.internal.interfaces.reader.DiscoveryReader.class, new DiscoveryReader());
+            var discovery = PluginLoader.getPlugin(
+                    PluginUUID.DISCOVERY_READER,
+                    ch.rabanti.nanoxlsx4j.internal.interfaces.reader.DiscoveryReader.class, new DiscoveryReader()
+            );
             discovery.init(archive, target, options);
             discovery.execute();
             RelationshipCatalog catalog = target.getAuxiliaryData().getData(
-                PluginUUID.DISCOVERY_READER, PluginUUID.DISCOVERY_CATALOG_ENTITY, RelationshipCatalog.class);
+                    PluginUUID.DISCOVERY_READER, PluginUUID.DISCOVERY_CATALOG_ENTITY, RelationshipCatalog.class);
             if (catalog == null) {
                 throw new IOException("The relationship discovery reader did not provide a relationship catalog.");
             }
@@ -177,30 +179,45 @@ public final class XlsxReader implements Closeable {
 
             WorkbookReader workbookFallback = new WorkbookReader();
             PluginBaseReader workbookReader = PluginLoader.getPlugin(
-                PluginUUID.WORKBOOK_READER, PluginBaseReader.class, workbookFallback);
-            RelationshipInfo workbookPart = findRelationship(catalog, "",
-                documentType(workbookReader, workbookFallback.getDocumentType()), true);
+                    PluginUUID.WORKBOOK_READER, PluginBaseReader.class, workbookFallback);
+            RelationshipInfo workbookPart = findRelationship(
+                    catalog, "",
+                    documentType(workbookReader, workbookFallback.getDocumentType()), true
+            );
             ZipEntry workbookEntry = requiredEntry(archive, workbookPart);
             String workbookPath = workbookPart.resolvedTargetPath();
 
             SharedStringReader sharedStrings = PluginLoader.getPlugin(
-                PluginUUID.SHARED_STRINGS_READER, SharedStringReader.class, new SharedStringsReader());
-            RelationshipInfo stringsPart = findRelationship(catalog, workbookPath, sharedStrings.getDocumentType(), false);
+                    PluginUUID.SHARED_STRINGS_READER, SharedStringReader.class, new SharedStringsReader());
+            RelationshipInfo stringsPart = findRelationship(
+                    catalog, workbookPath, sharedStrings.getDocumentType(), false);
             if (stringsPart != null) {
-                runReader(sharedStrings, archive, requiredEntry(archive, stringsPart), target,
-                    PluginLoader.hasQueuePlugins(PluginUUID.SHARED_STRINGS_INLINE_READER));
+                runReader(
+                        sharedStrings, archive, requiredEntry(archive, stringsPart), target,
+                        PluginLoader.hasQueuePlugins(PluginUUID.SHARED_STRINGS_INLINE_READER)
+                );
             }
-            readDocument(archive, catalog, target, workbookPath, new ThemeReader(),
-                PluginUUID.THEME_READER, PluginUUID.THEME_INLINE_READER, false);
-            readDocument(archive, catalog, target, workbookPath, new StyleReader(),
-                PluginUUID.STYLE_READER, PluginUUID.STYLE_INLINE_READER, true);
-            runReader(workbookReader, archive, workbookEntry, target,
-                PluginLoader.hasQueuePlugins(PluginUUID.WORKBOOK_INLINE_READER));
+            readDocument(
+                    archive, catalog, target, workbookPath, new ThemeReader(),
+                    PluginUUID.THEME_READER, PluginUUID.THEME_INLINE_READER, false
+            );
+            readDocument(
+                    archive, catalog, target, workbookPath, new StyleReader(),
+                    PluginUUID.STYLE_READER, PluginUUID.STYLE_INLINE_READER, true
+            );
+            runReader(
+                    workbookReader, archive, workbookEntry, target,
+                    PluginLoader.hasQueuePlugins(PluginUUID.WORKBOOK_INLINE_READER)
+            );
 
-            readDocument(archive, catalog, target, "", new MetadataAppReader(),
-                PluginUUID.METADATA_APP_READER, PluginUUID.METADATA_APP_INLINE_READER, false);
-            readDocument(archive, catalog, target, "", new MetadataCoreReader(),
-                PluginUUID.METADATA_CORE_READER, PluginUUID.METADATA_CORE_INLINE_READER, false);
+            readDocument(
+                    archive, catalog, target, "", new MetadataAppReader(),
+                    PluginUUID.METADATA_APP_READER, PluginUUID.METADATA_APP_INLINE_READER, false
+            );
+            readDocument(
+                    archive, catalog, target, "", new MetadataCoreReader(),
+                    PluginUUID.METADATA_CORE_READER, PluginUUID.METADATA_CORE_INLINE_READER, false
+            );
             readLegacyRelationships(archive, workbookPath, target);
 
             readWorksheets(archive, catalog, target, workbookPath, stringsPart == null ? null : sharedStrings);
@@ -208,8 +225,11 @@ public final class XlsxReader implements Closeable {
                 throw new IOException("No worksheet was found in the workbook");
             }
             runQueue(PluginUUID.READER_APPENDING_QUEUE, archive, catalog, target);
-            runProcessor(PluginLoader.getPlugin(
-                PluginUUID.FINALIZING_PROCESSOR, PluginReadProcessor.class, new FinalizingProcessor()), target);
+            runProcessor(
+                    PluginLoader.getPlugin(
+                            PluginUUID.FINALIZING_PROCESSOR, PluginReadProcessor.class, new FinalizingProcessor()),
+                    target
+            );
             target.getAuxiliaryData().clearTemporaryData();
             return target;
         } finally {
@@ -217,33 +237,43 @@ public final class XlsxReader implements Closeable {
         }
     }
 
-    private void readDocument(ZipFile archive, RelationshipCatalog catalog, Workbook target, String source,
-                              DocumentReader fallback, String readerUuid, String queueUuid, boolean required)
+    private void readDocument(
+            ZipFile archive, RelationshipCatalog catalog, Workbook target, String source,
+            DocumentReader fallback, String readerUuid, String queueUuid, boolean required
+    )
             throws IOException {
         PluginBaseReader reader = PluginLoader.getPlugin(readerUuid, PluginBaseReader.class, fallback);
-        RelationshipInfo part = findRelationship(catalog, source, documentType(reader, fallback.getDocumentType()),
-            required);
+        RelationshipInfo part = findRelationship(
+                catalog, source, documentType(reader, fallback.getDocumentType()),
+                required
+        );
         if (part != null) {
             runReader(reader, archive, requiredEntry(archive, part), target, PluginLoader.hasQueuePlugins(queueUuid));
         }
     }
 
-    private void readWorksheets(ZipFile archive, RelationshipCatalog catalog, Workbook target,
-                                String workbookPath, SharedStringReader sharedStrings) throws IOException {
-        var reader = PluginLoader.getPlugin(PluginUUID.WORKSHEET_READER,
-            ch.rabanti.nanoxlsx4j.internal.interfaces.reader.WorksheetReader.class, new WorksheetReader());
+    private void readWorksheets(
+            ZipFile archive, RelationshipCatalog catalog, Workbook target,
+            String workbookPath, SharedStringReader sharedStrings
+    ) throws IOException {
+        var reader = PluginLoader.getPlugin(
+                PluginUUID.WORKSHEET_READER,
+                ch.rabanti.nanoxlsx4j.internal.interfaces.reader.WorksheetReader.class, new WorksheetReader()
+        );
         reader.setSharedStrings(sharedStrings == null ? null : sharedStrings.getSharedStrings());
         boolean hasInlineReaders = PluginLoader.hasQueuePlugins(PluginUUID.WORKSHEET_INLINE_READER);
         for (int index = 0; ; index++) {
             WorksheetDefinition definition = target.getAuxiliaryData().getData(
-                PluginUUID.WORKBOOK_READER, PluginUUID.WORKSHEET_DEFINITION_ENTITY, index, WorksheetDefinition.class);
+                    PluginUUID.WORKBOOK_READER, PluginUUID.WORKSHEET_DEFINITION_ENTITY, index,
+                    WorksheetDefinition.class
+            );
             if (definition == null) {
                 return;
             }
             RelationshipInfo part = catalog.getBySourceAndId(workbookPath, definition.getRelId());
             if (part == null) {
                 throw new IOException("The relationship target of the worksheet with RelID "
-                    + definition.getRelId() + " was not found");
+                        + definition.getRelId() + " was not found");
             }
             reader.setCurrentWorksheetId(index);
             runReader(reader, archive, requiredEntry(archive, part), target, hasInlineReaders);
@@ -252,19 +282,19 @@ public final class XlsxReader implements Closeable {
 
     private void readLegacyRelationships(ZipFile archive, String workbookPath, Workbook target) throws IOException {
         PluginBaseReader replacement = PluginLoader.getPlugin(
-            PluginUUID.RELATIONSHIP_READER, PluginBaseReader.class, null);
+                PluginUUID.RELATIONSHIP_READER, PluginBaseReader.class, null);
         boolean hasInlineReaders = PluginLoader.hasQueuePlugins(PluginUUID.RELATIONSHIP_INLINE_READER);
         if (replacement == null && !hasInlineReaders) {
             return;
         }
         int slash = workbookPath.lastIndexOf('/') + 1;
         ZipEntry entry = archive.getEntry(workbookPath.substring(0, slash) + "_rels/"
-            + workbookPath.substring(slash) + ".rels");
+                + workbookPath.substring(slash) + ".rels");
         if (replacement != null) {
             runReader(replacement, archive, entry, target, hasInlineReaders);
         } else if (entry != null) {
             new ReaderPluginHandler.EntryReplay(archive, entry)
-                .handle(null, target, PluginUUID.RELATIONSHIP_INLINE_READER, options, null);
+                    .handle(null, target, PluginUUID.RELATIONSHIP_INLINE_READER, options, null);
         }
     }
 
@@ -282,7 +312,7 @@ public final class XlsxReader implements Closeable {
                 }
             } else if (plugin instanceof PluginQueueReader reader) {
                 String path = reader instanceof PluginPackageReader packageReader
-                    ? packageReader.getStreamEntryName() : null;
+                        ? packageReader.getStreamEntryName() : null;
                 boolean hasPath = path != null && !path.isEmpty();
                 ZipEntry entry = hasPath ? archive.getEntry(path) : null;
                 if (!hasPath || entry != null && !entry.isDirectory()) {
@@ -299,11 +329,13 @@ public final class XlsxReader implements Closeable {
         processor.execute();
     }
 
-    private void runReader(PluginBaseReader reader, ZipFile archive, ZipEntry entry, Workbook target,
-                           boolean hasInlineReaders) throws IOException {
+    private void runReader(
+            PluginBaseReader reader, ZipFile archive, ZipEntry entry, Workbook target,
+            boolean hasInlineReaders
+    ) throws IOException {
         try (InputStream stream = entry == null ? null : archive.getInputStream(entry)) {
             InlineReaderHandler callback = hasInlineReaders && entry != null
-                ? new ReaderPluginHandler.EntryReplay(archive, entry) : null;
+                    ? new ReaderPluginHandler.EntryReplay(archive, entry) : null;
             reader.init(stream, target, options, callback);
             reader.execute();
         }
@@ -314,8 +346,10 @@ public final class XlsxReader implements Closeable {
         return type == null || type.isEmpty() ? fallback : type;
     }
 
-    private static RelationshipInfo findRelationship(RelationshipCatalog catalog, String source, String type,
-                                                     boolean required) throws IOException {
+    private static RelationshipInfo findRelationship(
+            RelationshipCatalog catalog, String source, String type,
+            boolean required
+    ) throws IOException {
         for (RelationshipInfo part : catalog.getByType(type)) {
             if (part.targetMode() == TargetMode.INTERNAL && source.equals(part.sourcePartPath())) {
                 return part;
@@ -342,7 +376,7 @@ public final class XlsxReader implements Closeable {
         ZipEntry entry = entryFor(archive, part);
         if (entry == null) {
             throw new IOException("The relationship target entry '" + part.resolvedTargetPath()
-                + "' was not found in the archive");
+                    + "' was not found in the archive");
         }
         return entry;
     }

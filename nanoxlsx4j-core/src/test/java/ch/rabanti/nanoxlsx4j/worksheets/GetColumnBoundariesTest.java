@@ -30,8 +30,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getLastColumnNumber function with defined columns on an empty worksheet, where the " +
-            "column definition has gaps")
+    @DisplayName(
+            "Test of the getLastColumnNumber function with defined columns on an empty worksheet, where the " +
+                    "column definition has gaps"
+    )
     void getLastColumnNumberTest3() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(0);
@@ -42,8 +44,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getLastColumnNumber function with defined columns where cells are defined below the " +
-            "last column")
+    @DisplayName(
+            "Test of the getLastColumnNumber function with defined columns where cells are defined below the " +
+                    "last column"
+    )
     void getLastColumnNumberTest4() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(0);
@@ -55,8 +59,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getLastColumnNumber function with defined columns where cells are defined above the " +
-            "last column")
+    @DisplayName(
+            "Test of the getLastColumnNumber function with defined columns where cells are defined above the " +
+                    "last column"
+    )
     void getLastColumnNumberTest5() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(0);
@@ -73,8 +79,10 @@ class GetColumnBoundariesTest {
                     "F5,5",
                     "A1,4"}
     )
-    @DisplayName("Test of the getLastColumnNumber function with an explicitly defined, empty cell besides other " +
-            "column definitions")
+    @DisplayName(
+            "Test of the getLastColumnNumber function with an explicitly defined, empty cell besides other " +
+                    "column definitions"
+    )
     void getLastColumnNumberTest6(String emptyCellAddress, int expectedLastColumn) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(3);
@@ -104,8 +112,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getFirstColumnNumber function with defined columns on an empty worksheet, where the " +
-            "column definition has gaps")
+    @DisplayName(
+            "Test of the getFirstColumnNumber function with defined columns on an empty worksheet, where the " +
+                    "column definition has gaps"
+    )
     void getFirstColumnNumberTest3() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(1);
@@ -116,8 +126,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getFirstColumnNumber function with defined columns where cells are defined above the " +
-            "first column")
+    @DisplayName(
+            "Test of the getFirstColumnNumber function with defined columns where cells are defined above the " +
+                    "first column"
+    )
     void getFirstColumnNumberTest4() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(3);
@@ -129,8 +141,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getFirstColumnNumber function with defined columns where cells are defined below the " +
-            "first column")
+    @DisplayName(
+            "Test of the getFirstColumnNumber function with defined columns where cells are defined below the " +
+                    "first column"
+    )
     void getFirstColumnNumberTest5() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(7);
@@ -147,8 +161,10 @@ class GetColumnBoundariesTest {
                     "F5,3",
                     "A1,0"}
     )
-    @DisplayName("Test of the getFirstColumnNumber function with an explicitly defined, empty cell besides other " +
-            "column definitions")
+    @DisplayName(
+            "Test of the getFirstColumnNumber function with an explicitly defined, empty cell besides other " +
+                    "column definitions"
+    )
     void getFirstColumnNumberTest6(String emptyCellAddress, int expectedFirstRow) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(3);
@@ -178,8 +194,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getLastDataColumnNumber function with defined columns where cells are defined below the" +
-            " last column")
+    @DisplayName(
+            "Test of the getLastDataColumnNumber function with defined columns where cells are defined below the" +
+                    " last column"
+    )
     void getLastDataColumnNumberTest3() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(0);
@@ -191,8 +209,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getLastDataColumnNumber function with defined columns where cells are defined above the" +
-            " last column")
+    @DisplayName(
+            "Test of the getLastDataColumnNumber function with defined columns where cells are defined above the" +
+                    " last column"
+    )
     void getLastDataColumnNumberTest4() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(0);
@@ -233,8 +253,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getFirstDataColumnNumber function with defined columns where cells are defined above " +
-            "the first column")
+    @DisplayName(
+            "Test of the getFirstDataColumnNumber function with defined columns where cells are defined above " +
+                    "the first column"
+    )
     void getFirstDataColumnNumberTest3() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(2);
@@ -246,8 +268,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getFirstDataColumnNumber function with defined columns where cells are defined below " +
-            "the first column")
+    @DisplayName(
+            "Test of the getFirstDataColumnNumber function with defined columns where cells are defined below " +
+                    "the first column"
+    )
     void getFirstDataColumnNumberTest4() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(2);
@@ -274,8 +298,10 @@ class GetColumnBoundariesTest {
                     "F5",
                     "A1"}
     )
-    @DisplayName("Test of the getFirstDataColumnNumber and getLastDataColumnNumber functions with an explicitly " +
-            "defined, empty cell besides other column definitions")
+    @DisplayName(
+            "Test of the getFirstDataColumnNumber and getLastDataColumnNumber functions with an explicitly " +
+                    "defined, empty cell besides other column definitions"
+    )
     void getFirstOrLastDataColumnNumberTest(String emptyCellAddress) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(3);
@@ -288,8 +314,10 @@ class GetColumnBoundariesTest {
     }
 
     @Test
-    @DisplayName("Test of the getFirstDataColumnNumber and getLastDataColumnNumber functions with exactly one defined" +
-            " cell")
+    @DisplayName(
+            "Test of the getFirstDataColumnNumber and getLastDataColumnNumber functions with exactly one defined" +
+                    " cell"
+    )
     void getFirstOrLastDataColumnNumberTest2() {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(2);
@@ -308,8 +336,10 @@ class GetColumnBoundariesTest {
                     "F5",
                     "A1"}
     )
-    @DisplayName("Test of the getFirstDataColumnNumber and getLastDataColumnNumber functions with an explicitly " +
-            "defined, empty cell with empty string besides other column definitions")
+    @DisplayName(
+            "Test of the getFirstDataColumnNumber and getLastDataColumnNumber functions with an explicitly " +
+                    "defined, empty cell with empty string besides other column definitions"
+    )
     void getFirstOrLastDataColumnNumberTest3(String emptyCellAddress) {
         Worksheet worksheet = new Worksheet();
         worksheet.addHiddenColumn(3);

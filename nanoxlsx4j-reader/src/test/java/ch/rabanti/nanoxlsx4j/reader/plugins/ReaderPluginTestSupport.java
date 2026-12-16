@@ -16,10 +16,10 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
-import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
-import ch.rabanti.nanoxlsx4j.registry.PluginProvider;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import ch.rabanti.nanoxlsx4j.registry.PluginLoader;
+import ch.rabanti.nanoxlsx4j.registry.PluginProvider;
 
 abstract class ReaderPluginTestSupport {
     private static final String THEME_PART = "xl/theme/theme1.xml";
@@ -66,12 +66,21 @@ abstract class ReaderPluginTestSupport {
         String themeXml = readFixture("phonetics.xlsx").get(THEME_PART);
         assertNotNull(themeXml);
         parts.put(THEME_PART, themeXml.replaceFirst("(<a:theme\\b[^>]*\\bname=\")[^\"]*\"", "$1" + name + "\""));
-        parts.compute("xl/_rels/workbook.xml.rels", (path, xml) -> xml.replace("</Relationships>",
-            "<Relationship Id=\"rIdTheme\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\""
-                + " Target=\"/" + THEME_PART + "\"/></Relationships>"));
-        parts.compute("[Content_Types].xml", (path, xml) -> xml.replace("</Types>",
-            "<Override PartName=\"/" + THEME_PART
-                + "\" ContentType=\"application/vnd.openxmlformats-officedocument.theme+xml\"/></Types>"));
+        parts.compute(
+                "xl/_rels/workbook.xml.rels", (path, xml) -> xml.replace(
+                        "</Relationships>",
+                        "<Relationship Id=\"rIdTheme\" Type=\"http://schemas.openxmlformats" +
+                                ".org/officeDocument/2006/relationships/theme\""
+                                + " Target=\"/" + THEME_PART + "\"/></Relationships>"
+                )
+        );
+        parts.compute(
+                "[Content_Types].xml", (path, xml) -> xml.replace(
+                        "</Types>",
+                        "<Override PartName=\"/" + THEME_PART
+                                + "\" ContentType=\"application/vnd.openxmlformats-officedocument.theme+xml\"/></Types>"
+                )
+        );
     }
 
     static Map<String, String> readFixture(String filename) throws IOException {

@@ -17,9 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import ch.rabanti.nanoxlsx4j.colors.Color;
-import ch.rabanti.nanoxlsx4j.colors.IndexedColor;
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -29,6 +26,9 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.colors.Color;
+import ch.rabanti.nanoxlsx4j.colors.IndexedColor;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 class FontTest {
 
@@ -77,7 +77,11 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Bold property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void boldTest(boolean value) {
         Font font = new Font();
         assertFalse(font.isBold());
@@ -87,7 +91,11 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Italic property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void italicTest(boolean value) {
         Font font = new Font();
         assertFalse(font.isItalic());
@@ -107,7 +115,11 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Strike property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void strikeTest(boolean value) {
         Font font = new Font();
         assertFalse(font.isStrike());
@@ -117,7 +129,11 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Outline property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void outlineTest(boolean value) {
         Font font = new Font();
         assertFalse(font.isOutline());
@@ -127,7 +143,11 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Shadow property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void shadowTest(boolean value) {
         Font font = new Font();
         assertFalse(font.isShadow());
@@ -137,7 +157,11 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Condense property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void condenseTest(boolean value) {
         Font font = new Font();
         assertFalse(font.isCondense());
@@ -147,7 +171,11 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Extend property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void extendTest(boolean value) {
         Font font = new Font();
         assertFalse(font.isExtend());
@@ -157,7 +185,8 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Charset property")
-    @EnumSource(Font.CharsetValue.class) // adds all enum values
+    @EnumSource(Font.CharsetValue.class)
+        // adds all enum values
     void charsetTest(Font.CharsetValue value) {
         Font font = new Font();
         assertEquals(Font.CharsetValue.DEFAULT, font.getCharset());
@@ -167,7 +196,12 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Size property")
-    @ValueSource(ints = {8, 75, 11})
+    @ValueSource(
+            ints = {
+                    8,
+                    75,
+                    11}
+    )
     void sizeTest(int value) {
         Font font = new Font();
         assertEquals(Font.DEFAULT_FONT_SIZE, font.getSize()); // 11 is default
@@ -177,15 +211,17 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the auto-adjusting set function of the Size property (invalid values)")
-    @CsvSource({
-            "0, 1",
-            "7, 7",
-            "-100, 1",
-            "0.5, 1",
-            "200, 200",
-            "500, 409",
-            "409.05, 409"
-    })
+    @CsvSource(
+            {
+                    "0, 1",
+                    "7, 7",
+                    "-100, 1",
+                    "0.5, 1",
+                    "200, 200",
+                    "500, 409",
+                    "409.05, 409"
+            }
+    )
     void sizeFailTest(float givenValue, float expectedValue) {
         Font font = new Font();
         font.setSize(givenValue);
@@ -194,7 +230,13 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Name property")
-    @ValueSource(strings = {"Calibri", "Arial", "---"}) // "---" is not a font but a valid string as font definition
+    @ValueSource(
+            strings = {
+                    "Calibri",
+                    "Arial",
+                    "---"}
+    )
+        // "---" is not a font but a valid string as font definition
     void nameTest(String value) {
         Font font = new Font();
         assertEquals(Font.DEFAULT_FONT_NAME, font.getName()); // Default is 'Calibri'
@@ -212,10 +254,23 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Family property")
-    @ValueSource(strings = {
-            "NOT_APPLICABLE", "ROMAN", "SWISS", "MODERN", "SCRIPT", "DECORATIVE", "RESERVED_1", "RESERVED_2",
-            "RESERVED_3", "RESERVED_4", "RESERVED_5", "RESERVED_6", "RESERVED_7"
-    })
+    @ValueSource(
+            strings = {
+                    "NOT_APPLICABLE",
+                    "ROMAN",
+                    "SWISS",
+                    "MODERN",
+                    "SCRIPT",
+                    "DECORATIVE",
+                    "RESERVED_1",
+                    "RESERVED_2",
+                    "RESERVED_3",
+                    "RESERVED_4",
+                    "RESERVED_5",
+                    "RESERVED_6",
+                    "RESERVED_7"
+            }
+    )
     void familyTest(Font.FontFamilyValue value) {
         Font font = new Font();
         assertEquals(Font.DEFAULT_FONT_FAMILY, font.getFamily());
@@ -273,7 +328,12 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing implicit set function of the ColorValue property (invalid string values)")
-    @ValueSource(strings = {"77BB0", "0002200000", "XXXXXXXX"})
+    @ValueSource(
+            strings = {
+                    "77BB0",
+                    "0002200000",
+                    "XXXXXXXX"}
+    )
     void colorValueFailTest(String value) {
         Font font = new Font();
         StyleException exception = assertThrows(StyleException.class, () -> font.setColorValue(value));
@@ -282,7 +342,12 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing implicit set function of the ColorValue property (invalid int values)")
-    @ValueSource(ints = {-10, 66, 999})
+    @ValueSource(
+            ints = {
+                    -10,
+                    66,
+                    999}
+    )
     void colorValueFailTest2(int index) {
         Font font = new Font();
         StyleException exception = assertThrows(StyleException.class, () -> font.setColorValue(index));
@@ -321,12 +386,14 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the automatic assignment of font schemes on font names")
-    @CsvSource({
-            "Calibri, MINOR",
-            "'Calibri Light', MAJOR",
-            "Arial, NONE",
-            "---, NONE"
-    })
+    @CsvSource(
+            {
+                    "Calibri, MINOR",
+                    "'Calibri Light', MAJOR",
+                    "Arial, NONE",
+                    "---, NONE"
+            }
+    )
     void validateFontSchemeTest(String fontName, Font.SchemeValue scheme) {
         Font font = new Font();
         font.setName(fontName);
@@ -444,14 +511,16 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method (inequality on null or different objects)")
-    @MethodSource("differentObjects") // see helper method differentObjects()
+    @MethodSource("differentObjects")
+        // see helper method differentObjects()
     void equalsTest3(Object obj) {
         assertFalse(exampleStyle.equals(obj));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method when the origin object is null or not of the same type")
-    @MethodSource("differentOriginObjects") // see helper method differentOriginObjects()
+    @MethodSource("differentOriginObjects")
+        // see helper method differentOriginObjects()
     void equalsTest5(Object origin) {
         Font copy = (Font) exampleStyle.copy();
         assertFalse(copy.equals(origin));
@@ -516,7 +585,12 @@ class FontTest {
 
     @ParameterizedTest
     @DisplayName("getUnderlineName returns an empty string for SINGLE and NONE")
-    @EnumSource(value = Font.UnderlineValue.class, names = {"SINGLE", "NONE"})
+    @EnumSource(
+            value = Font.UnderlineValue.class,
+            names = {
+                    "SINGLE",
+                    "NONE"}
+    )
     void getUnderlineNameForSingleAndNoneTest(Font.UnderlineValue underline) {
         assertEquals("", Font.getUnderlineName(underline));
     }

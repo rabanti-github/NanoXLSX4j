@@ -1,24 +1,15 @@
 package ch.rabanti.nanoxlsx4j.reader.internal.readers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.ByteArrayInputStream;
-import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
-import javax.xml.stream.XMLStreamException;
-
-import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReadProcessorHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ch.rabanti.nanoxlsx4j.Cell;
 import ch.rabanti.nanoxlsx4j.FormulaData;
 import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.Worksheet;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReadProcessorHandler;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 
 class FinalizingProcessorTest {

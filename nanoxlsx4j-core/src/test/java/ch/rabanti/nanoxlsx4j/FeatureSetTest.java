@@ -1,18 +1,18 @@
 package ch.rabanti.nanoxlsx4j;
 
-import ch.rabanti.nanoxlsx4j.internal.FeatureSet;
-import ch.rabanti.nanoxlsx4j.enums.FormulaError;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.EnumSource;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
+import ch.rabanti.nanoxlsx4j.enums.FormulaError;
+import ch.rabanti.nanoxlsx4j.internal.FeatureSet;
 
 public class FeatureSetTest {
 
@@ -81,15 +81,18 @@ public class FeatureSetTest {
 
     @ParameterizedTest
     @DisplayName("Setting formula features updates local and parent feature values")
-    @CsvSource({
-        "false, false",
-        "false, true",
-        "true, false",
-        "true, true"
-    })
+    @CsvSource(
+            {
+                    "false, false",
+                    "false, true",
+                    "true, false",
+                    "true, true"
+            }
+    )
     public void setFormulaFeaturesUpdatesFeatureValues(
             boolean containsDefinedName,
-            boolean containsExternalLink) {
+            boolean containsExternalLink
+    ) {
         FeatureSet root = new FeatureSet();
         FeatureSet parent = new FeatureSet();
         FeatureSet formula = FeatureSet.createFormula();
@@ -116,12 +119,14 @@ public class FeatureSetTest {
 
     @ParameterizedTest
     @DisplayName("Setting defined-name features updates local and parent feature values")
-    @CsvSource({
-        "false, false",
-        "false, true",
-        "true, false",
-        "true, true"
-    })
+    @CsvSource(
+            {
+                    "false, false",
+                    "false, true",
+                    "true, false",
+                    "true, true"
+            }
+    )
     public void setDefinedNameFeaturesUpdatesFeatureValues(boolean isFormula, boolean containsExternalLink) {
         FeatureSet root = new FeatureSet();
         FeatureSet parent = new FeatureSet();
@@ -192,7 +197,14 @@ public class FeatureSetTest {
     @ParameterizedTest
     @EnumSource(
             value = Cell.CellType.class,
-            names = {"STRING", "NUMBER", "BOOL", "DATE", "TIME", "EMPTY", "ERROR"}
+            names = {
+                    "STRING",
+                    "NUMBER",
+                    "BOOL",
+                    "DATE",
+                    "TIME",
+                    "EMPTY",
+                    "ERROR"}
     )
     @DisplayName("Changing a formula cell to a non-formula type removes its feature contribution")
     public void cellFormulaTypeChangeRemovesFeatures(Cell.CellType targetType) {
@@ -286,7 +298,8 @@ public class FeatureSetTest {
             int formulaCount,
             int definedNameCount,
             int definedNameFormulaCount,
-            int externalLinkCount) {
+            int externalLinkCount
+    ) {
         assertFeatures(featureSet, formulaCount, definedNameCount, definedNameFormulaCount, externalLinkCount, 0);
     }
 
@@ -296,7 +309,8 @@ public class FeatureSetTest {
             int definedNameCount,
             int definedNameFormulaCount,
             int externalLinkCount,
-            int definedNameReferenceFormulaCount) {
+            int definedNameReferenceFormulaCount
+    ) {
         assertEquals(formulaCount, featureSet.getFormulaCount());
         assertEquals(definedNameCount, featureSet.getDefinedNameCount());
         assertEquals(definedNameFormulaCount, featureSet.getDefinedNameFormulaCount());

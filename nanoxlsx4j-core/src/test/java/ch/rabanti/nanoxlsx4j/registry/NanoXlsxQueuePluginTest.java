@@ -39,7 +39,7 @@ class NanoXlsxQueuePluginTest {
     @DisplayName("PlugInOrder Get Test")
     void pluginOrderGetTest() {
         NanoXlsxQueuePlugin[] annotations = RepeatedQueuePlugin.class
-            .getAnnotationsByType(NanoXlsxQueuePlugin.class);
+                .getAnnotationsByType(NanoXlsxQueuePlugin.class);
 
         assertEquals(2, annotations.length);
         assertEquals("PLUGIN-1", annotations[0].pluginUuid());
@@ -60,12 +60,23 @@ class NanoXlsxQueuePluginTest {
         assertEquals(ElementType.TYPE, target.value()[0]);
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "PLUGIN", queueUuid = "QUEUE")
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "PLUGIN",
+            queueUuid = "QUEUE"
+    )
     private static class QueuePlugin {
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "PLUGIN-1", queueUuid = "QUEUE-1", order = -1)
-    @NanoXlsxQueuePlugin(pluginUuid = "PLUGIN-2", queueUuid = "QUEUE-2", order = 10)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "PLUGIN-1",
+            queueUuid = "QUEUE-1",
+            order = -1
+    )
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "PLUGIN-2",
+            queueUuid = "QUEUE-2",
+            order = 10
+    )
     private static class RepeatedQueuePlugin {
     }
 }

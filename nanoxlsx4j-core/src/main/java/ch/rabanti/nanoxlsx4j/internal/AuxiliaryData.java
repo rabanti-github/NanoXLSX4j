@@ -29,8 +29,8 @@ public final class AuxiliaryData {
      * Registers or updates a temporary value for a plug-in using the default entity.
      *
      * @param pluginId plug-in UUID or other identifier
-     * @param valueId numeric value identifier, such as an index
-     * @param value value to store
+     * @param valueId  numeric value identifier, such as an index
+     * @param value    value to store
      */
     public void setData(String pluginId, int valueId, Object value) {
         setData(pluginId, valueId, value, false);
@@ -39,9 +39,9 @@ public final class AuxiliaryData {
     /**
      * Registers or updates a value for a plug-in using the default entity.
      *
-     * @param pluginId plug-in UUID or other identifier
-     * @param valueId numeric value identifier, such as an index
-     * @param value value to store
+     * @param pluginId   plug-in UUID or other identifier
+     * @param valueId    numeric value identifier, such as an index
+     * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
     public void setData(String pluginId, int valueId, Object value, boolean persistent) {
@@ -52,8 +52,8 @@ public final class AuxiliaryData {
      * Registers or updates a temporary value for a plug-in using the default entity.
      *
      * @param pluginId plug-in UUID or other identifier
-     * @param valueId value identifier, such as a cell address
-     * @param value value to store
+     * @param valueId  value identifier, such as a cell address
+     * @param value    value to store
      */
     public void setData(String pluginId, String valueId, Object value) {
         setData(pluginId, valueId, value, false);
@@ -62,9 +62,9 @@ public final class AuxiliaryData {
     /**
      * Registers or updates a value for a plug-in using the default entity.
      *
-     * @param pluginId plug-in UUID or other identifier
-     * @param valueId value identifier, such as a cell address
-     * @param value value to store
+     * @param pluginId   plug-in UUID or other identifier
+     * @param valueId    value identifier, such as a cell address
+     * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
     public void setData(String pluginId, String valueId, Object value, boolean persistent) {
@@ -76,8 +76,8 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId numeric value identifier, such as an index
-     * @param value value to store
+     * @param valueId  numeric value identifier, such as an index
+     * @param value    value to store
      */
     public void setData(String pluginId, String entityId, int valueId, Object value) {
         setData(pluginId, entityId, valueId, value, false);
@@ -86,10 +86,10 @@ public final class AuxiliaryData {
     /**
      * Registers or updates a value for a plug-in and entity.
      *
-     * @param pluginId plug-in UUID or other identifier
-     * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId numeric value identifier, such as an index
-     * @param value value to store
+     * @param pluginId   plug-in UUID or other identifier
+     * @param entityId   entity identifier, such as a worksheet identifier
+     * @param valueId    numeric value identifier, such as an index
+     * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
     public void setData(String pluginId, String entityId, int valueId, Object value, boolean persistent) {
@@ -101,8 +101,8 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId numeric entity identifier, such as a worksheet index
-     * @param valueId value identifier, such as a cell address
-     * @param value value to store
+     * @param valueId  value identifier, such as a cell address
+     * @param value    value to store
      */
     public void setData(String pluginId, int entityId, String valueId, Object value) {
         setData(pluginId, entityId, valueId, value, false);
@@ -111,10 +111,10 @@ public final class AuxiliaryData {
     /**
      * Registers or updates a value for a plug-in and a numerically identified entity.
      *
-     * @param pluginId plug-in UUID or other identifier
-     * @param entityId numeric entity identifier, such as a worksheet index
-     * @param valueId value identifier, such as a cell address
-     * @param value value to store
+     * @param pluginId   plug-in UUID or other identifier
+     * @param entityId   numeric entity identifier, such as a worksheet index
+     * @param valueId    value identifier, such as a cell address
+     * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
     public void setData(String pluginId, int entityId, String valueId, Object value, boolean persistent) {
@@ -126,8 +126,8 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId value identifier, such as a cell address
-     * @param value value to store
+     * @param valueId  value identifier, such as a cell address
+     * @param value    value to store
      */
     public void setData(String pluginId, String entityId, String valueId, Object value) {
         setData(pluginId, entityId, valueId, value, false);
@@ -136,10 +136,10 @@ public final class AuxiliaryData {
     /**
      * Registers or updates a value for a plug-in and entity.
      *
-     * @param pluginId plug-in UUID or other identifier
-     * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId value identifier, such as a cell address
-     * @param value value to store
+     * @param pluginId   plug-in UUID or other identifier
+     * @param entityId   entity identifier, such as a worksheet identifier
+     * @param valueId    value identifier, such as a cell address
+     * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
     public void setData(String pluginId, String entityId, String valueId, Object value, boolean persistent) {
@@ -152,7 +152,7 @@ public final class AuxiliaryData {
      * Retrieves a value from the default entity.
      *
      * @param pluginId plug-in UUID or other identifier
-     * @param valueId numeric value identifier, such as an index
+     * @param valueId  numeric value identifier, such as an index
      * @return stored value, or {@code null} if it was not found
      */
     public Object getData(String pluginId, int valueId) {
@@ -163,7 +163,7 @@ public final class AuxiliaryData {
      * Retrieves a value from the default entity.
      *
      * @param pluginId plug-in UUID or other identifier
-     * @param valueId value identifier, such as a cell address
+     * @param valueId  value identifier, such as a cell address
      * @return stored value, or {@code null} if it was not found
      */
     public Object getData(String pluginId, String valueId) {
@@ -175,7 +175,7 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId numeric value identifier, such as an index
+     * @param valueId  numeric value identifier, such as an index
      * @return stored value, or {@code null} if it was not found
      */
     public Object getData(String pluginId, String entityId, int valueId) {
@@ -187,7 +187,7 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId numeric entity identifier, such as a worksheet index
-     * @param valueId value identifier, such as a cell address
+     * @param valueId  value identifier, such as a cell address
      * @return stored value, or {@code null} if it was not found
      */
     public Object getData(String pluginId, int entityId, String valueId) {
@@ -199,7 +199,7 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId value identifier, such as a cell address
+     * @param valueId  value identifier, such as a cell address
      * @return stored value, or {@code null} if it was not found
      */
     public Object getData(String pluginId, String entityId, String valueId) {
@@ -219,9 +219,9 @@ public final class AuxiliaryData {
      * Retrieves a typed value from the default entity.
      *
      * @param pluginId plug-in UUID or other identifier
-     * @param valueId numeric value identifier, such as an index
-     * @param type requested value type
-     * @param <T> requested value type
+     * @param valueId  numeric value identifier, such as an index
+     * @param type     requested value type
+     * @param <T>      requested value type
      * @return typed value, or {@code null} if it was not found or has another type
      */
     public <T> T getData(String pluginId, int valueId, Class<T> type) {
@@ -232,9 +232,9 @@ public final class AuxiliaryData {
      * Retrieves a typed value from the default entity.
      *
      * @param pluginId plug-in UUID or other identifier
-     * @param valueId value identifier, such as a cell address
-     * @param type requested value type
-     * @param <T> requested value type
+     * @param valueId  value identifier, such as a cell address
+     * @param type     requested value type
+     * @param <T>      requested value type
      * @return typed value, or {@code null} if it was not found or has another type
      */
     public <T> T getData(String pluginId, String valueId, Class<T> type) {
@@ -246,9 +246,9 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId numeric value identifier, such as an index
-     * @param type requested value type
-     * @param <T> requested value type
+     * @param valueId  numeric value identifier, such as an index
+     * @param type     requested value type
+     * @param <T>      requested value type
      * @return typed value, or {@code null} if it was not found or has another type
      */
     public <T> T getData(String pluginId, String entityId, int valueId, Class<T> type) {
@@ -260,9 +260,9 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId value identifier, such as a cell address
-     * @param type requested value type
-     * @param <T> requested value type
+     * @param valueId  value identifier, such as a cell address
+     * @param type     requested value type
+     * @param <T>      requested value type
      * @return typed value, or {@code null} if it was not found or has another type
      */
     public <T> T getData(String pluginId, String entityId, String valueId, Class<T> type) {
@@ -273,8 +273,8 @@ public final class AuxiliaryData {
      * Retrieves all values of a requested type from the default entity.
      *
      * @param pluginId plug-in UUID or other identifier
-     * @param type requested value type
-     * @param <T> requested value type
+     * @param type     requested value type
+     * @param <T>      requested value type
      * @return matching values, or an empty list if no values match
      */
     public <T> List<T> getDataList(String pluginId, Class<T> type) {
@@ -286,8 +286,8 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param type requested value type
-     * @param <T> requested value type
+     * @param type     requested value type
+     * @param <T>      requested value type
      * @return matching values, or an empty list if no values match
      */
     public <T> List<T> getDataList(String pluginId, String entityId, Class<T> type) {
@@ -314,7 +314,7 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId value identifier, such as a cell address
+     * @param valueId  value identifier, such as a cell address
      * @return {@code true} if the value was removed; otherwise {@code false}
      */
     public boolean removeEntityData(String pluginId, String entityId, String valueId) {
@@ -335,7 +335,7 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param valueId numeric value identifier, such as an index
+     * @param valueId  numeric value identifier, such as an index
      * @return {@code true} if the value was removed; otherwise {@code false}
      */
     public boolean removeEntityData(String pluginId, String entityId, int valueId) {
@@ -347,7 +347,7 @@ public final class AuxiliaryData {
      *
      * @param pluginId plug-in UUID or other identifier
      * @param entityId entity identifier, such as a worksheet identifier
-     * @param value object reference to remove
+     * @param value    object reference to remove
      * @return {@code true} if a matching object reference was removed; otherwise {@code false}
      */
     public boolean removeEntityData(String pluginId, String entityId, Object value) {
@@ -414,8 +414,8 @@ public final class AuxiliaryData {
      * Casts a stored value if it has the requested type.
      *
      * @param value stored value
-     * @param type requested value type
-     * @param <T> requested value type
+     * @param type  requested value type
+     * @param <T>   requested value type
      * @return typed value, or {@code null} if the value has another type or is {@code null}
      */
     private static <T> T castValue(Object value, Class<T> type) {
@@ -425,8 +425,8 @@ public final class AuxiliaryData {
     /**
      * Removes empty entity and plug-in maps after an entry was removed.
      *
-     * @param pluginId plug-in identifier
-     * @param entityId entity identifier
+     * @param pluginId   plug-in identifier
+     * @param entityId   entity identifier
      * @param pluginData data belonging to the plug-in
      * @param entityData data belonging to the entity
      */
@@ -447,7 +447,7 @@ public final class AuxiliaryData {
     /**
      * Stored value and its persistence state.
      *
-     * @param value stored value
+     * @param value      stored value
      * @param persistent whether the value survives {@link #clearTemporaryData()}
      */
     private record DataEntry(Object value, boolean persistent) {

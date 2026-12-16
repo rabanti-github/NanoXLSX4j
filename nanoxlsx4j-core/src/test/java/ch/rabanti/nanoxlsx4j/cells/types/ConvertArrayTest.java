@@ -47,7 +47,8 @@ class ConvertArrayTest {
     }
 
     @Test
-    @DisplayName("Test of the convertArray method on unsigned byte values") // equivalent to C# sb
+    @DisplayName("Test of the convertArray method on unsigned byte values")
+        // equivalent to C# sb
     void convertSByteArrayTest() {
         Byte[] array = {
                 12,
@@ -71,8 +72,10 @@ class ConvertArrayTest {
                 new BigDecimal("-22.5"),
                 new BigDecimal("100"),
                 new BigDecimal("-99"),
-                new BigDecimal("-79228162514264337593543950335"), // min
-                new BigDecimal("79228162514264337593543950335") // max
+                new BigDecimal("-79228162514264337593543950335"),
+                // min
+                new BigDecimal("79228162514264337593543950335")
+                // max
         };
         assertArray(array, BigDecimal.class);
     }
@@ -121,7 +124,8 @@ class ConvertArrayTest {
     }
 
     @Test
-    @DisplayName("Test of the convertArray method on unsigned int values") // Equivalent to C# uint
+    @DisplayName("Test of the convertArray method on unsigned int values")
+        // Equivalent to C# uint
     void convertUintArrayTest() {
         Long[] array = {
                 12L,
@@ -147,7 +151,8 @@ class ConvertArrayTest {
     }
 
     @Test
-    @DisplayName("Test of the convertArray method on unsigned long values") // Equivalent to C# ulong
+    @DisplayName("Test of the convertArray method on unsigned long values")
+        // Equivalent to C# ulong
     void convertULongArrayTest() {
         BigDecimal[] array = {
                 new BigDecimal("12"),
@@ -174,7 +179,8 @@ class ConvertArrayTest {
     }
 
     @Test
-    @DisplayName("Test of the convertArray method on unsigned short values") // Equivalent to C# ushort
+    @DisplayName("Test of the convertArray method on unsigned short values")
+        // Equivalent to C# ushort
     void convertUShortArrayTest() {
         Integer[] array = {
                 12,

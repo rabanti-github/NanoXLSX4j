@@ -443,8 +443,10 @@ public class ViewTest {
     }
 
     @DisplayName("Test of the setSplit function with column and definition")
-    @ParameterizedTest(name = "Given column {0}, row {1}, topLeftCell {3} with freezing state {2} should lead to a " +
-            "valid split")
+    @ParameterizedTest(
+            name = "Given column {0}, row {1}, topLeftCell {3} with freezing state {2} should lead to a " +
+                    "valid split"
+    )
     @CsvSource(
             {
                     "3, 3, false, A1",

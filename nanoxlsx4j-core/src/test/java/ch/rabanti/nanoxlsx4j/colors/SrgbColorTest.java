@@ -7,27 +7,29 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.BaseColor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.BaseColor;
 
 class SrgbColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getter and setter of the ColorValue property on valid values")
-    @CsvSource({
-            "FFFFFF, FFFFFFFF",
-            "000000, FF000000",
-            "ABCDEF, FFABCDEF",
-            "123456, FF123456",
-            "abcdef, FFABCDEF",
-            "ffaabb, FFFFAABB"
-    })
+    @CsvSource(
+            {
+                    "FFFFFF, FFFFFFFF",
+                    "000000, FF000000",
+                    "ABCDEF, FFABCDEF",
+                    "123456, FF123456",
+                    "abcdef, FFABCDEF",
+                    "ffaabb, FFFFAABB"
+            }
+    )
     void colorValueTest(String givenSrgbValue, String expectedSrgbValue) {
         SrgbColor color = new SrgbColor();
         assertNull(color.getColorValue());
@@ -38,8 +40,20 @@ class SrgbColorTest {
     @ParameterizedTest
     @DisplayName("Test of the failing getter and setter of the ColorValue property on invalid values")
     @NullSource
-    @ValueSource(strings = {"-1", "0", "", "XABBCC", "AAAAA", "AAAAAAA", "AAAAAAAAA", "#AAAAAAAA",
-            "01234", "#001122", "-aabbcc"})
+    @ValueSource(
+            strings = {
+                    "-1",
+                    "0",
+                    "",
+                    "XABBCC",
+                    "AAAAA",
+                    "AAAAAAA",
+                    "AAAAAAAAA",
+                    "#AAAAAAAA",
+                    "01234",
+                    "#001122",
+                    "-aabbcc"}
+    )
     void colorValueFailTest(String srgbValue) {
         SrgbColor color = new SrgbColor();
         assertNull(color.getColorValue());
@@ -48,14 +62,16 @@ class SrgbColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the getter of the StringValue property on valid values")
-    @CsvSource({
-            "FFFFFF, FFFFFFFF",
-            "000000, FF000000",
-            "ABCDEF, FFABCDEF",
-            "123456, FF123456",
-            "abcdef, FFABCDEF",
-            "ffaabb, FFFFAABB"
-    })
+    @CsvSource(
+            {
+                    "FFFFFF, FFFFFFFF",
+                    "000000, FF000000",
+                    "ABCDEF, FFABCDEF",
+                    "123456, FF123456",
+                    "abcdef, FFABCDEF",
+                    "ffaabb, FFFFAABB"
+            }
+    )
     void stringValueTest(String givenSrgbValue, String expectedSrgbValue) {
         SrgbColor color = new SrgbColor();
         assertNull(color.getStringValue());
@@ -65,14 +81,16 @@ class SrgbColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of Constructor with arguments (ColorValue) on valid values")
-    @CsvSource({
-            "FFFFFF, FFFFFFFF",
-            "000000, FF000000",
-            "ABCDEF, FFABCDEF",
-            "123456, FF123456",
-            "abcdef, FFABCDEF",
-            "ffaabb, FFFFAABB"
-    })
+    @CsvSource(
+            {
+                    "FFFFFF, FFFFFFFF",
+                    "000000, FF000000",
+                    "ABCDEF, FFABCDEF",
+                    "123456, FF123456",
+                    "abcdef, FFABCDEF",
+                    "ffaabb, FFFFAABB"
+            }
+    )
     void constructorTest(String givenSrgbValue, String expectedSrgbValue) {
         SrgbColor color = new SrgbColor(givenSrgbValue);
         assertEquals(expectedSrgbValue, color.getColorValue());
@@ -81,22 +99,36 @@ class SrgbColorTest {
     @ParameterizedTest
     @DisplayName("Test of the failing constructor with arguments (ColorValue) on invalid values")
     @NullSource
-    @ValueSource(strings = {"-1", "0", "", "XABBCC", "AAAAA", "AAAAAAA", "AAAAAAAAA", "#AAAAAAAA",
-            "01234", "#001122", "-aabbcc"})
+    @ValueSource(
+            strings = {
+                    "-1",
+                    "0",
+                    "",
+                    "XABBCC",
+                    "AAAAA",
+                    "AAAAAAA",
+                    "AAAAAAAAA",
+                    "#AAAAAAAA",
+                    "01234",
+                    "#001122",
+                    "-aabbcc"}
+    )
     void constructorFailTest(String srgbValue) {
         assertThrows(StyleException.class, () -> new SrgbColor(srgbValue));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the ToArgbColor function")
-    @CsvSource({
-            "FFFFFF, FFFFFFFF",
-            "000000, FF000000",
-            "ABCDEF, FFABCDEF",
-            "123456, FF123456",
-            "abcdef, FFABCDEF",
-            "ffaabb, FFFFAABB"
-    })
+    @CsvSource(
+            {
+                    "FFFFFF, FFFFFFFF",
+                    "000000, FF000000",
+                    "ABCDEF, FFABCDEF",
+                    "123456, FF123456",
+                    "abcdef, FFABCDEF",
+                    "ffaabb, FFFFAABB"
+            }
+    )
     void toArgbColorTest(String srgbValue, String expectedArgbColor) {
         SrgbColor color = new SrgbColor(srgbValue);
         assertEquals(expectedArgbColor, color.getColorValue());

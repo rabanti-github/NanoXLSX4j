@@ -10,8 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Locale;
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
-import ch.rabanti.nanoxlsx4j.themes.Theme;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -19,6 +18,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
+import ch.rabanti.nanoxlsx4j.themes.Theme;
 
 class ColorTest {
 
@@ -43,14 +44,16 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateRgb function")
-    @CsvSource({
-            "000000, FF000000",
-            "FFFFFF, FFFFFFFF",
-            "AABBCC, FFAABBCC",
-            "FF000000, FF000000",
-            "FFFFFFFF, FFFFFFFF",
-            "FFAABBCC, FFAABBCC"
-    })
+    @CsvSource(
+            {
+                    "000000, FF000000",
+                    "FFFFFF, FFFFFFFF",
+                    "AABBCC, FFAABBCC",
+                    "FF000000, FF000000",
+                    "FFFFFFFF, FFFFFFFF",
+                    "FFAABBCC, FFAABBCC"
+            }
+    )
     void createRgbFromStringTest(String givenRgb, String expectedRgb) {
         Color color = Color.createRgb(givenRgb);
         assertEquals(Color.ColorType.RGB, color.getType());
@@ -59,14 +62,16 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateRgb function, using a SrgbColor instance")
-    @CsvSource({
-            "000000, FF000000",
-            "FFFFFF, FFFFFFFF",
-            "AABBCC, FFAABBCC",
-            "FF000000, FF000000",
-            "FFFFFFFF, FFFFFFFF",
-            "FFAABBCC, FFAABBCC"
-    })
+    @CsvSource(
+            {
+                    "000000, FF000000",
+                    "FFFFFF, FFFFFFFF",
+                    "AABBCC, FFAABBCC",
+                    "FF000000, FF000000",
+                    "FFFFFFFF, FFFFFFFF",
+                    "FFAABBCC, FFAABBCC"
+            }
+    )
     void createRgbFromStringTest2(String givenRgb, String expectedRgb) {
         SrgbColor color = new SrgbColor(givenRgb);
         Color compoundColor = Color.createRgb(color);
@@ -77,14 +82,25 @@ class ColorTest {
     @ParameterizedTest
     @DisplayName("Test of the failing CreateRgb function")
     @NullSource
-    @ValueSource(strings = {"", "XYZ", "FFAABBCCDD", "FFAAB"})
+    @ValueSource(
+            strings = {
+                    "",
+                    "XYZ",
+                    "FFAABBCCDD",
+                    "FFAAB"}
+    )
     void createRgbFromStringFailureTest(String rgb) {
         assertThrows(StyleException.class, () -> Color.createRgb(rgb));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the CreateIndexed function")
-    @ValueSource(ints = {0, 8, 64})
+    @ValueSource(
+            ints = {
+                    0,
+                    8,
+                    64}
+    )
     void createIndexedTest(int index) {
         Color color = Color.createIndexed(index);
         assertEquals(Color.ColorType.INDEXED, color.getType());
@@ -95,7 +111,12 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateIndexed function, using a IndexedColor instance")
-    @ValueSource(ints = {0, 8, 64})
+    @ValueSource(
+            ints = {
+                    0,
+                    8,
+                    64}
+    )
     void createIndexedTest2(int index) {
         IndexedColor indexedColor = new IndexedColor(index);
         Color color = Color.createIndexed(indexedColor);
@@ -107,8 +128,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateIndexed function, using a IndexedColor enum value")
-    @EnumSource(value = IndexedColor.Value.class,
-            names = {"BLACK", "STRONG_MAGENTA", "SYSTEM_BACKGROUND", "SYSTEM_FOREGROUND"})
+    @EnumSource(
+            value = IndexedColor.Value.class,
+            names = {
+                    "BLACK",
+                    "STRONG_MAGENTA",
+                    "SYSTEM_BACKGROUND",
+                    "SYSTEM_FOREGROUND"}
+    )
     void createIndexedTest3(IndexedColor.Value value) {
         IndexedColor indexedColor = new IndexedColor(value);
         Color color = Color.createIndexed(indexedColor);
@@ -120,7 +147,11 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing CreateIndexed function")
-    @ValueSource(ints = {-1, 66})
+    @ValueSource(
+            ints = {
+                    -1,
+                    66}
+    )
     void createIndexedFailureTest(int index) {
         assertThrows(StyleException.class, () -> Color.createIndexed(index));
     }
@@ -133,8 +164,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateTheme function")
-    @EnumSource(value = Theme.ColorSchemeElement.class,
-            names = {"ACCENT_1", "DARK_1", "FOLLOWED_HYPERLINK", "LIGHT_1"})
+    @EnumSource(
+            value = Theme.ColorSchemeElement.class,
+            names = {
+                    "ACCENT_1",
+                    "DARK_1",
+                    "FOLLOWED_HYPERLINK",
+                    "LIGHT_1"}
+    )
     void createThemeTest(Theme.ColorSchemeElement value) {
         Color color = Color.createTheme(value, 0.25);
         assertEquals(Color.ColorType.THEME, color.getType());
@@ -145,8 +182,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateTheme function, using a ThemeColor instance")
-    @EnumSource(value = Theme.ColorSchemeElement.class,
-            names = {"ACCENT_1", "DARK_1", "FOLLOWED_HYPERLINK", "LIGHT_1"})
+    @EnumSource(
+            value = Theme.ColorSchemeElement.class,
+            names = {
+                    "ACCENT_1",
+                    "DARK_1",
+                    "FOLLOWED_HYPERLINK",
+                    "LIGHT_1"}
+    )
     void createThemeTest2(Theme.ColorSchemeElement value) {
         ThemeColor themeColor = new ThemeColor(value);
         Color color = Color.createTheme(themeColor, -0.25);
@@ -158,28 +201,32 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateTheme function, using an index")
-    @CsvSource({
-            "4, ACCENT_1",
-            "0, DARK_1",
-            "11, FOLLOWED_HYPERLINK",
-            "1, LIGHT_1"
-    })
+    @CsvSource(
+            {
+                    "4, ACCENT_1",
+                    "0, DARK_1",
+                    "11, FOLLOWED_HYPERLINK",
+                    "1, LIGHT_1"
+            }
+    )
     void createThemeTest3(int givenIndex, Theme.ColorSchemeElement expectedValue) {
         Color color = Color.createTheme(givenIndex);
         assertEquals(Color.ColorType.THEME, color.getType());
-        assertNull( color.getTint());
+        assertNull(color.getTint());
         assertNull(color.getArgbValue());
         assertEquals(expectedValue, color.getThemeColor().getColorValue());
     }
 
     @ParameterizedTest
     @DisplayName("Test of the CreateTheme function, using an index and tint value")
-    @CsvSource({
-            "4, ACCENT_1",
-            "0, DARK_1",
-            "11, FOLLOWED_HYPERLINK",
-            "1, LIGHT_1"
-    })
+    @CsvSource(
+            {
+                    "4, ACCENT_1",
+                    "0, DARK_1",
+                    "11, FOLLOWED_HYPERLINK",
+                    "1, LIGHT_1"
+            }
+    )
     void createThemeTest4(int givenIndex, Theme.ColorSchemeElement expectedValue) {
         Color color = Color.createTheme(givenIndex, -0.25);
         assertEquals(Color.ColorType.THEME, color.getType());
@@ -196,7 +243,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateSystem function")
-    @EnumSource(value = SystemColor.Value.class, names = {"ACTIVE_BORDER", "BUTTON_TEXT", "HIGHLIGHT", "WINDOW"})
+    @EnumSource(
+            value = SystemColor.Value.class,
+            names = {
+                    "ACTIVE_BORDER",
+                    "BUTTON_TEXT",
+                    "HIGHLIGHT",
+                    "WINDOW"}
+    )
     void createSystemTest(SystemColor.Value value) {
         Color color = Color.createSystem(value);
         assertEquals(Color.ColorType.SYSTEM, color.getType());
@@ -207,7 +261,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CreateSystem function, using a SystemColor instance")
-    @EnumSource(value = SystemColor.Value.class, names = {"ACTIVE_BORDER", "BUTTON_TEXT", "HIGHLIGHT", "WINDOW"})
+    @EnumSource(
+            value = SystemColor.Value.class,
+            names = {
+                    "ACTIVE_BORDER",
+                    "BUTTON_TEXT",
+                    "HIGHLIGHT",
+                    "WINDOW"}
+    )
     void createSystemTest2(SystemColor.Value value) {
         SystemColor systemColor = new SystemColor(value);
         Color color = Color.createSystem(systemColor);
@@ -227,15 +288,19 @@ class ColorTest {
 
     @ParameterizedTest(name = "Test of the general tint property: {0}")
     @NullSource
-    @ValueSource(doubles = {
-            0.0,
-            0.333,
-            -0.666,
-            1.0,
-            -1.0,
-            -2.0, // Out of range but not checked (should not throw)
-            2.0   // Out of range but not checked (should not throw)
-    })
+    @ValueSource(
+            doubles = {
+                    0.0,
+                    0.333,
+                    -0.666,
+                    1.0,
+                    -1.0,
+                    -2.0,
+                    // Out of range but not checked (should not throw)
+                    2.0
+                    // Out of range but not checked (should not throw)
+            }
+    )
     void colorTintPropertyTest(Double value) {
         Color color = Color.createRgb("00FFAABB");
 
@@ -249,7 +314,6 @@ class ColorTest {
             assertEquals(value, color.getTint(), 0.0001);
         }
     }
-
 
     @Test
     @DisplayName("Test of the Value property on None")
@@ -267,14 +331,16 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Value property on sRGB")
-    @CsvSource({
-            "000000, FF000000",
-            "FFFFFF, FFFFFFFF",
-            "123456, FF123456",
-            "FF000000, FF000000",
-            "FFFFFFFF, FFFFFFFF",
-            "FF234567, FF234567"
-    })
+    @CsvSource(
+            {
+                    "000000, FF000000",
+                    "FFFFFF, FFFFFFFF",
+                    "123456, FF123456",
+                    "FF000000, FF000000",
+                    "FFFFFFFF, FFFFFFFF",
+                    "FF234567, FF234567"
+            }
+    )
     void valueSrgbTest(String givenRgbValue, String expectedRgbValue) {
         Color color = Color.createRgb(givenRgbValue);
         assertInstanceOf(SrgbColor.class, color.getValue());
@@ -283,8 +349,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Value property on indexed colors")
-    @EnumSource(value = IndexedColor.Value.class,
-            names = {"BLACK", "STRONG_MAGENTA", "SYSTEM_BACKGROUND", "SYSTEM_FOREGROUND"})
+    @EnumSource(
+            value = IndexedColor.Value.class,
+            names = {
+                    "BLACK",
+                    "STRONG_MAGENTA",
+                    "SYSTEM_BACKGROUND",
+                    "SYSTEM_FOREGROUND"}
+    )
     void valueIndexedTest(IndexedColor.Value indexedValue) {
         Color color = Color.createIndexed(indexedValue);
         assertInstanceOf(IndexedColor.class, color.getValue());
@@ -293,7 +365,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Value property on system colors")
-    @EnumSource(value = SystemColor.Value.class, names = {"ACTIVE_BORDER", "BUTTON_TEXT", "HIGHLIGHT", "WINDOW"})
+    @EnumSource(
+            value = SystemColor.Value.class,
+            names = {
+                    "ACTIVE_BORDER",
+                    "BUTTON_TEXT",
+                    "HIGHLIGHT",
+                    "WINDOW"}
+    )
     void valueSystemTest(SystemColor.Value systemColor) {
         Color color = Color.createSystem(systemColor);
         assertInstanceOf(SystemColor.class, color.getValue());
@@ -302,8 +381,14 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Value property on theme colors")
-    @EnumSource(value = Theme.ColorSchemeElement.class,
-            names = {"ACCENT_1", "DARK_1", "FOLLOWED_HYPERLINK", "LIGHT_1"})
+    @EnumSource(
+            value = Theme.ColorSchemeElement.class,
+            names = {
+                    "ACCENT_1",
+                    "DARK_1",
+                    "FOLLOWED_HYPERLINK",
+                    "LIGHT_1"}
+    )
     void valueThemeTest(Theme.ColorSchemeElement themeElement) {
         Color color = Color.createTheme(themeElement);
         ThemeColor value = assertInstanceOf(ThemeColor.class, color.getValue());
@@ -312,14 +397,16 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the GetArgbValue function on a sRGB color")
-    @CsvSource({
-            "000000, FF000000",
-            "FFFFFF, FFFFFFFF",
-            "123456, FF123456",
-            "FF000000, FF000000",
-            "FFFFFFFF, FFFFFFFF",
-            "FF234567, FF234567"
-    })
+    @CsvSource(
+            {
+                    "000000, FF000000",
+                    "FFFFFF, FFFFFFFF",
+                    "123456, FF123456",
+                    "FF000000, FF000000",
+                    "FFFFFFFF, FFFFFFFF",
+                    "FF234567, FF234567"
+            }
+    )
     void getArgbValueSrgbTest(String givenRgb, String expectedRgb) {
         Color color = Color.createRgb(givenRgb);
         assertEquals(expectedRgb, color.getArgbValue());
@@ -327,14 +414,16 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the GetArgbValue function on a sRGB color")
-    @CsvSource({
-            "BLACK_0, FF000000",
-            "BLACK, FF000000",
-            "WHITE, FFFFFFFF",
-            "STRONG_CYAN, FF00FFFF",
-            "DARK_MAROON, FF800000",
-            "LAVENDER, FFCC99FF"
-    })
+    @CsvSource(
+            {
+                    "BLACK_0, FF000000",
+                    "BLACK, FF000000",
+                    "WHITE, FFFFFFFF",
+                    "STRONG_CYAN, FF00FFFF",
+                    "DARK_MAROON, FF800000",
+                    "LAVENDER, FFCC99FF"
+            }
+    )
     void getArgbValueIndexedTest(IndexedColor.Value givenIndex, String expectedRgb) {
         Color color = Color.createIndexed(givenIndex);
         assertEquals(expectedRgb, color.getArgbValue());
@@ -393,7 +482,6 @@ class ColorTest {
         assertNotEquals(a, "ABC"); // don't flip statement
     }
 
-
     @Test
     @DisplayName("Test of the GetHasCode method on equality")
     void getHashCodeEqualObjectsTest() {
@@ -437,7 +525,15 @@ class ColorTest {
 
     @ParameterizedTest
     @DisplayName("Test of the CompareTo method on identical RGB/ARGB values")
-    @ValueSource(strings = {"000000", "FFFFFF", "AABBCC", "FF000000", "FFFFFFFF", "FFAABBCC"})
+    @ValueSource(
+            strings = {
+                    "000000",
+                    "FFFFFF",
+                    "AABBCC",
+                    "FF000000",
+                    "FFFFFFFF",
+                    "FFAABBCC"}
+    )
     void compareToSameRgbTest(String rgbValue) {
         Color a = Color.createRgb(rgbValue);
         Color b = Color.createRgb(rgbValue);

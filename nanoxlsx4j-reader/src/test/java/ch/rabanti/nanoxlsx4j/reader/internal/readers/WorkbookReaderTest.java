@@ -16,13 +16,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 
-import ch.rabanti.nanoxlsx4j.Worksheet;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.Workbook;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.reader.InlineReaderHandler;
 import ch.rabanti.nanoxlsx4j.options.ReaderOptions;
 import ch.rabanti.nanoxlsx4j.reader.internal.structures.DefinedNameDefinition;
 import ch.rabanti.nanoxlsx4j.reader.internal.structures.WorksheetDefinition;
@@ -64,7 +63,6 @@ class WorkbookReaderTest {
 
         assertSame(handler, reader.getInlinePluginHandler());
     }
-
 
     @Test
     @DisplayName("Test of DefinedNameDefinition properties")
@@ -191,7 +189,8 @@ class WorkbookReaderTest {
         PluginLoader.initialize();
         Workbook workbook = new Workbook("sheet1");
         WorkbookReader reader = new WorkbookReader();
-        reader.init(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)), workbook, new ReaderOptions(), null);
+        reader.init(
+                new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)), workbook, new ReaderOptions(), null);
 
         reader.execute();
 
@@ -213,16 +212,21 @@ class WorkbookReaderTest {
 
     @ParameterizedTest(name = "{0}")
     @DisplayName("The workbook reader reports XML parsing errors for truncated sections")
-    @CsvSource(delimiter = '|', value = {
-            "definedNames | <definedName name=\"Example\">sheet1!$A$1</definedName>",
-            "bookViews | <workbookView activeTab=\"0\"/>",
-            "sheets | <sheet name=\"sheet1\" sheetId=\"1\"/>"
-    })
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                    "definedNames | <definedName name=\"Example\">sheet1!$A$1</definedName>",
+                    "bookViews | <workbookView activeTab=\"0\"/>",
+                    "sheets | <sheet name=\"sheet1\" sheetId=\"1\"/>"
+            }
+    )
     void truncatedWorkbookSectionTest(String section, String content) {
         PluginLoader.initialize();
         WorkbookReader reader = new WorkbookReader();
-        var xml = ReaderXmlFixtures.truncatedXml("workbook", ReaderXmlFixtures.SPREADSHEET_NAMESPACE,
-                "<%s>%s".formatted(section, content));
+        var xml = ReaderXmlFixtures.truncatedXml(
+                "workbook", ReaderXmlFixtures.SPREADSHEET_NAMESPACE,
+                "<%s>%s".formatted(section, content)
+        );
         reader.init(xml, new Workbook("sheet1"), new ReaderOptions(), null);
 
         UncheckedIOException failure = assertThrows(UncheckedIOException.class, reader::execute);
@@ -232,11 +236,13 @@ class WorkbookReaderTest {
 
     @ParameterizedTest(name = "{0}")
     @DisplayName("Workbook section readers return when the cursor reports exhaustion")
-    @CsvSource({
-            "definedNames, readDefinedNamesInformation",
-            "bookViews, readViewInformation",
-            "sheets, readWorksheetInformation"
-    })
+    @CsvSource(
+            {
+                    "definedNames, readDefinedNamesInformation",
+                    "bookViews, readViewInformation",
+                    "sheets, readWorksheetInformation"
+            }
+    )
     void workbookSectionCursorExhaustedTest(String section, String methodName) throws Exception {
         var readSection = WorkbookReader.class.getDeclaredMethod(methodName, XMLStreamReader.class);
         readSection.setAccessible(true);

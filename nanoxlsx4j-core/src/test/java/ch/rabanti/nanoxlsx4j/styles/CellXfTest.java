@@ -16,8 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
-import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -25,6 +23,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ch.rabanti.nanoxlsx4j.exceptions.FormatException;
+import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 class CellXfTest {
 
@@ -45,7 +45,11 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Hidden property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void hiddenTest(boolean value) {
         CellXf cellXf = new CellXf();
         assertFalse(cellXf.isHidden());
@@ -55,7 +59,11 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Locked property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void lockedTest(boolean value) {
         CellXf cellXf = new CellXf();
         assertTrue(cellXf.isLocked()); // Locked is set to true by default (has no effect until protection is enabled)
@@ -65,7 +73,11 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the ForceApplyAlignment property")
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void forceApplyAlignmentTest(boolean value) {
         CellXf cellXf = new CellXf();
         assertFalse(cellXf.isForceApplyAlignment());
@@ -75,17 +87,19 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the HorizontalAlign property")
-    @CsvSource({
-            "CENTER",
-            "CENTER_CONTINUOUS",
-            "DISTRIBUTED",
-            "FILL",
-            "GENERAL",
-            "JUSTIFY",
-            "LEFT",
-            "NONE",
-            "RIGHT"
-    })
+    @CsvSource(
+            {
+                    "CENTER",
+                    "CENTER_CONTINUOUS",
+                    "DISTRIBUTED",
+                    "FILL",
+                    "GENERAL",
+                    "JUSTIFY",
+                    "LEFT",
+                    "NONE",
+                    "RIGHT"
+            }
+    )
     void horizontalAlignTest(CellXf.HorizontalAlignValue value) {
         CellXf cellXf = new CellXf();
         assertEquals(CellXf.DEFAULT_HORIZONTAL_ALIGNMENT, cellXf.getHorizontalAlign()); // none is default
@@ -95,14 +109,16 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the VerticalAlign property")
-    @CsvSource({
-            "BOTTOM",
-            "CENTER",
-            "DISTRIBUTED",
-            "JUSTIFY",
-            "NONE",
-            "TOP"
-    })
+    @CsvSource(
+            {
+                    "BOTTOM",
+                    "CENTER",
+                    "DISTRIBUTED",
+                    "JUSTIFY",
+                    "NONE",
+                    "TOP"
+            }
+    )
     void verticalAlignTest(CellXf.VerticalAlignValue value) {
         CellXf cellXf = new CellXf();
         assertEquals(CellXf.DEFAULT_VERTICAL_ALIGNMENT, cellXf.getVerticalAlign()); // none is default
@@ -112,10 +128,12 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the HorizontalAlign property")
-    @CsvSource({
-            "HORIZONTAL",
-            "VERTICAL"
-    })
+    @CsvSource(
+            {
+                    "HORIZONTAL",
+                    "VERTICAL"
+            }
+    )
     void textDirectionTest(CellXf.TextDirectionValue value) {
         CellXf cellXf = new CellXf();
         assertEquals(CellXf.DEFAULT_TEXT_DIRECTION, cellXf.getTextDirection()); // horizontal is default
@@ -128,7 +146,14 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the TextRotation property")
-    @ValueSource(ints = {0, 33, 90, -33, -90})
+    @ValueSource(
+            ints = {
+                    0,
+                    33,
+                    90,
+                    -33,
+                    -90}
+    )
     void textRotationTest(int value) {
         CellXf cellXf = new CellXf();
         assertEquals(0, cellXf.getTextRotation()); // 0 is default
@@ -138,7 +163,14 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing get and set function of the TextRotation property on out-of-range values")
-    @ValueSource(ints = {91, -91, -360, 360, 720})
+    @ValueSource(
+            ints = {
+                    91,
+                    -91,
+                    -360,
+                    360,
+                    720}
+    )
     void textRotationFailTest(int value) {
         CellXf cellXf = new CellXf();
         assertEquals(0, cellXf.getTextRotation()); // 0 is default
@@ -147,11 +179,13 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Align property")
-    @CsvSource({
-            "NONE",
-            "SHRINK_TO_FIT",
-            "WRAP_TEXT"
-    })
+    @CsvSource(
+            {
+                    "NONE",
+                    "SHRINK_TO_FIT",
+                    "WRAP_TEXT"
+            }
+    )
     void alignTest(CellXf.TextBreakValue value) {
         CellXf cellXf = new CellXf();
         assertEquals(CellXf.DEFAULT_ALIGNMENT, cellXf.getAlignment()); // none is default
@@ -161,7 +195,12 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the get and set function of the Indent property")
-    @ValueSource(ints = {0, 1, 99})
+    @ValueSource(
+            ints = {
+                    0,
+                    1,
+                    99}
+    )
     void indentTest(int value) {
         CellXf cellXf = new CellXf();
         assertEquals(0, cellXf.getIndent()); // 0 is default
@@ -171,7 +210,11 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the failing set function of the Indent property when an invalid value was passed")
-    @ValueSource(ints = {-1, -999})
+    @ValueSource(
+            ints = {
+                    -1,
+                    -999}
+    )
     void indentFailTest(int value) {
         StyleException exception = assertThrows(StyleException.class, () -> exampleStyle.setIndent(value));
         assertEquals(StyleException.class, exception.getClass());
@@ -265,16 +308,18 @@ class CellXfTest {
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method (inequality on null or different objects)")
-    @MethodSource("differentObjects") // see helper method differentObjects()
+    @MethodSource("differentObjects")
+        // see helper method differentObjects()
     void equalsTest3(Object obj) {
         assertFalse(exampleStyle.equals(obj));
     }
 
     @ParameterizedTest
     @DisplayName("Test of the Equals method when the origin object is null or not of the same type")
-    @MethodSource("differentOriginObjects") // see helper method differentOriginObjects()
+    @MethodSource("differentOriginObjects")
+        // see helper method differentOriginObjects()
     void equalsTest5(Object origin) {
-        CellXf copy =  (CellXf) exampleStyle.copy();
+        CellXf copy = (CellXf) exampleStyle.copy();
         assertFalse(copy.equals(origin));
     }
 

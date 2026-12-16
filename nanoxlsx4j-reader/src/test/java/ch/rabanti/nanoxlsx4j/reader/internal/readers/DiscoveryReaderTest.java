@@ -419,14 +419,16 @@ class DiscoveryReaderTest {
 
     @ParameterizedTest
     @DisplayName("Discovery rejects valid URI paths with an invalid OPC relationship-part layout")
-    @ValueSource(strings = {
-            "xl//_rels/workbook.xml.rels",
-            "xl/./_rels/workbook.xml.rels",
-            "xl/../_rels/workbook.xml.rels",
-            "_rels/workbook.xml.rels",
-            "xl/_rels/nested/workbook.xml.rels",
-            "xl/_rels/workbook.xml.RELS"
-    })
+    @ValueSource(
+            strings = {
+                    "xl//_rels/workbook.xml.rels",
+                    "xl/./_rels/workbook.xml.rels",
+                    "xl/../_rels/workbook.xml.rels",
+                    "_rels/workbook.xml.rels",
+                    "xl/_rels/nested/workbook.xml.rels",
+                    "xl/_rels/workbook.xml.RELS"
+            }
+    )
     void invalidRelationshipPartLayoutTest(String relationshipPartPath) throws IOException {
         String relationships = relationshipsXml(relationshipXml("rId1", REFERENCE_TYPE, "part.xml"));
         String reason = "The ZIP entry path is not a valid OPC relationship-part path.";

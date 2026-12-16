@@ -41,7 +41,7 @@ import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlStreamUtils;
 class WorkbookReader implements DocumentReader {
 
     private static final String DOCUMENT_TYPE =
-        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument";
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument";
 
     private InputStream stream;
     private PasswordReader passwordReader;
@@ -93,13 +93,14 @@ class WorkbookReader implements DocumentReader {
             InputStream stream,
             Workbook workbook,
             Options readerOptions,
-            InlineReaderHandler inlinePluginHandler) {
+            InlineReaderHandler inlinePluginHandler
+    ) {
         this.stream = stream;
         this.workbook = workbook;
         this.options = readerOptions;
         this.inlinePluginHandler = inlinePluginHandler;
         passwordReader = PluginLoader.getPlugin(
-            PluginUUID.PASSWORD_READER, PasswordReader.class, new LegacyPasswordReader());
+                PluginUUID.PASSWORD_READER, PasswordReader.class, new LegacyPasswordReader());
         passwordReader.init(PasswordType.WORKBOOK_PROTECTION, (ReaderOptions) readerOptions);
     }
 
@@ -130,8 +131,9 @@ class WorkbookReader implements DocumentReader {
             throw exception;
         } catch (Exception exception) {
             throw new UncheckedIOException(
-                "The XML entry could not be read from the input stream. Please see the cause.",
-                new IOException(exception));
+                    "The XML entry could not be read from the input stream. Please see the cause.",
+                    new IOException(exception)
+            );
         }
     }
 
@@ -172,7 +174,7 @@ class WorkbookReader implements DocumentReader {
             }
             definition.setReference(readDefinedNameReference(reader));
             workbook.getAuxiliaryData().setData(
-                PluginUUID.WORKBOOK_READER, PluginUUID.DEFINED_NAME_ENTITY, index, definition);
+                    PluginUUID.WORKBOOK_READER, PluginUUID.DEFINED_NAME_ENTITY, index, definition);
             index++;
         }
     }
@@ -211,9 +213,10 @@ class WorkbookReader implements DocumentReader {
             String activeTab = reader.getAttributeValue(null, "activeTab");
             if (activeTab != null && !activeTab.isEmpty()) {
                 workbook.getAuxiliaryData().setData(
-                    PluginUUID.WORKBOOK_READER,
-                    PluginUUID.SELECTED_WORKSHEET_ENTITY,
-                    ParserUtils.parseInt(activeTab));
+                        PluginUUID.WORKBOOK_READER,
+                        PluginUUID.SELECTED_WORKSHEET_ENTITY,
+                        ParserUtils.parseInt(activeTab)
+                );
             }
         }
     }
@@ -241,14 +244,15 @@ class WorkbookReader implements DocumentReader {
                 WorksheetDefinition definition = new WorksheetDefinition(id, sheetName, relId);
                 definition.setHidden(hidden);
                 workbook.getAuxiliaryData().setData(
-                    PluginUUID.WORKBOOK_READER,
-                    PluginUUID.WORKSHEET_DEFINITION_ENTITY,
-                    visibleWorksheetOrder,
-                    definition);
+                        PluginUUID.WORKBOOK_READER,
+                        PluginUUID.WORKSHEET_DEFINITION_ENTITY,
+                        visibleWorksheetOrder,
+                        definition
+                );
                 visibleWorksheetOrder++;
             } catch (Exception exception) {
                 throw new XMLStreamException(
-                    "The workbook information could not be resolved. Please see the cause.", exception);
+                        "The workbook information could not be resolved. Please see the cause.", exception);
             }
         }
     }

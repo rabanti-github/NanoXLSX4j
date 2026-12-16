@@ -8,10 +8,9 @@
 
 package ch.rabanti.nanoxlsx4j.writer.internal.structures;
 
-import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
-
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.FormattableText;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 import ch.rabanti.nanoxlsx4j.utils.internal.xml.XmlElement;

@@ -113,13 +113,13 @@ class LegacyPasswordWriter implements PasswordWriter, PluginProvider {
     @Override
     public Iterable<XmlAttribute> getAttributes() {
         String attributeName = type == PasswordType.WORKSHEET_PROTECTION
-            ? "password"
-            : "workbookPassword";
+                ? "password"
+                : "workbookPassword";
         return List.of(XmlAttribute.createAttribute(attributeName, passwordHash));
     }
 
     private static UnsupportedOperationException unsupportedOperation(String operation) {
         return new UnsupportedOperationException(
-            operation + " is not supported by the write-only LegacyPasswordWriter");
+                operation + " is not supported by the write-only LegacyPasswordWriter");
     }
 }

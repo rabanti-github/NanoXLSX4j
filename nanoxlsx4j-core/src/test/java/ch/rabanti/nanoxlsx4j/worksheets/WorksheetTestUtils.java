@@ -56,8 +56,10 @@ final class WorksheetTestUtils {
         assertEquals(expectedValue, map.get(expectedKey));
     }
 
-    static <K, MV, V> void assertMapEntry(K expectedKey, V expectedValue,
-            Map<K, MV> map, Function<MV, V> method) {
+    static <K, MV, V> void assertMapEntry(
+            K expectedKey, V expectedValue,
+            Map<K, MV> map, Function<MV, V> method
+    ) {
         assertNotNull(map);
         assertFalse(map.isEmpty());
         assertTrue(map.containsKey(expectedKey));

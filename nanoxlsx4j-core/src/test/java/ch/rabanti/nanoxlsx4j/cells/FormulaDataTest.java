@@ -46,23 +46,25 @@ public class FormulaDataTest {
 
     @ParameterizedTest
     @DisplayName("Test of cached value type inference in the FormulaData constructor")
-    @CsvSource({
-        "NULL, , DEFAULT",
-        "STRING, 0, STRING",
-        "CHAR, x, STRING",
-        "BOOLEAN, true, BOOL",
-        "BYTE, 1, NUMBER",
-        "BYTE, -1, NUMBER",
-        "SHORT, -2, NUMBER",
-        // Use Java types wide enough for the full C# ushort, uint and ulong ranges.
-        "INTEGER, 2, NUMBER",
-        "INTEGER, -3, NUMBER",
-        "LONG, 3, NUMBER",
-        "LONG, -4, NUMBER",
-        "BIG_DECIMAL, 4, NUMBER",
-        "FLOAT, 1.25, NUMBER",
-        "DOUBLE, 2.5, NUMBER"
-    })
+    @CsvSource(
+            {
+                    "NULL, , DEFAULT",
+                    "STRING, 0, STRING",
+                    "CHAR, x, STRING",
+                    "BOOLEAN, true, BOOL",
+                    "BYTE, 1, NUMBER",
+                    "BYTE, -1, NUMBER",
+                    "SHORT, -2, NUMBER",
+                    // Use Java types wide enough for the full C# ushort, uint and ulong ranges.
+                    "INTEGER, 2, NUMBER",
+                    "INTEGER, -3, NUMBER",
+                    "LONG, 3, NUMBER",
+                    "LONG, -4, NUMBER",
+                    "BIG_DECIMAL, 4, NUMBER",
+                    "FLOAT, 1.25, NUMBER",
+                    "DOUBLE, 2.5, NUMBER"
+            }
+    )
     public void formulaDataConstructorTest2(String sourceType, String sourceValue, Cell.CellType expectedType) {
         Object givenCachedValue = parseCachedValue(sourceType, sourceValue);
         FormulaData data = new FormulaData("A1", givenCachedValue);

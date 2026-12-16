@@ -53,8 +53,10 @@ class ColumnTest {
     }
 
     @Test
-    @DisplayName("Test of the hasAutoFilter and setAutoFilter of Column, as well as the constructor and proper " +
-            "modification")
+    @DisplayName(
+            "Test of the hasAutoFilter and setAutoFilter of Column, as well as the constructor and proper " +
+                    "modification"
+    )
     void hasAutoFilterTest() {
         Column column = new Column("A");
         assertFalse(column.hasAutoFilter());

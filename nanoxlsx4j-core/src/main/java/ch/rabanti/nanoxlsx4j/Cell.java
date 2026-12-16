@@ -414,10 +414,10 @@ public class Cell implements Comparable<Cell> {
     /**
      * Constructor with value, cell type, row number and column number
      *
-     * @param value Value of the cell
-     * @param type Type of the cell
+     * @param value  Value of the cell
+     * @param type   Type of the cell
      * @param column Column number of the cell (zero-based)
-     * @param row Row number of the cell (zero-based)
+     * @param row    Row number of the cell (zero-based)
      */
     public Cell(Object value, CellType type, int column, int row) {
         this(value, type);
@@ -446,8 +446,8 @@ public class Cell implements Comparable<Cell> {
      * @param definedName Defined name to associate with this cell. Must not be null.
      * @param cachedValue Optional cached value that will be shown as long as the cell is not refreshed. The value will
      *                    be ignored if the defined name type is {@link DefinedName.NameType#CONSTANT}
-     * @return Returns the optional range object of transposed linked cells if the type is {@link DefinedName.NameType#RANGE}.
-     * The value is empty otherwise.
+     * @return Returns the optional range object of transposed linked cells if the type is
+     * {@link DefinedName.NameType#RANGE}. The value is empty otherwise.
      * @throws WorksheetException Thrown if {@code definedName} is null.
      */
     Optional<Range> setReference(DefinedName definedName, Object cachedValue) {

@@ -32,17 +32,13 @@ import java.util.concurrent.Future;
 import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
 
-import ch.rabanti.nanoxlsx4j.internal.registry.ServiceDiscoveredPlugin;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
 import ch.rabanti.nanoxlsx4j.exceptions.PluginLoadingException;
+import ch.rabanti.nanoxlsx4j.internal.registry.ServiceDiscoveredPlugin;
 import ch.rabanti.nanoxlsx4j.registry.PluginLoader.QueuePlugin;
-import ch.rabanti.nanoxlsx4j.registry.NanoXlsxPlugin;
-import ch.rabanti.nanoxlsx4j.registry.NanoXlsxQueuePlugin;
-import ch.rabanti.nanoxlsx4j.registry.PluginProvider;
 
 class PluginLoaderTest {
 
@@ -65,8 +61,10 @@ class PluginLoaderTest {
     void rejectsLookupsBeforeInitializationTest() {
         PluginLoader.resetForTesting();
 
-        assertThrows(IllegalStateException.class,
-            () -> PluginLoader.getPlugin(REPLACEMENT_UUID, PluginProvider.class, null));
+        assertThrows(
+                IllegalStateException.class,
+                () -> PluginLoader.getPlugin(REPLACEMENT_UUID, PluginProvider.class, null)
+        );
         assertThrows(IllegalStateException.class, () -> PluginLoader.hasQueuePlugins(QUEUE_UUID));
         assertThrows(IllegalStateException.class, () -> PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class));
     }
@@ -106,8 +104,10 @@ class PluginLoaderTest {
     @DisplayName("Plug-ins are discovered from a ServiceLoader provider JAR")
     void discoversPluginWithServiceLoaderTest(@TempDir Path tempDirectory) throws Exception {
         Path providerJar = createProviderJar(tempDirectory);
-        try (URLClassLoader classLoader = new ProviderClassLoader(
-                new URL[] {providerJar.toUri().toURL()}, getClass().getClassLoader())) {
+        try (
+                URLClassLoader classLoader = new ProviderClassLoader(
+                        new URL[]{providerJar.toUri().toURL()}, getClass().getClassLoader())
+        ) {
             assertTrue(PluginLoader.initialize(classLoader));
 
             PluginProvider plugin = PluginLoader.getPlugin("SERVICE_PLUGIN", PluginProvider.class, null);
@@ -121,8 +121,10 @@ class PluginLoaderTest {
     @DisplayName("A malformed ServiceLoader declaration fails without initializing the registry")
     void malformedServiceDeclarationFailsTest(@TempDir Path tempDirectory) throws Exception {
         Path providerJar = createServiceJar(tempDirectory, "missing.Provider");
-        try (URLClassLoader classLoader = new URLClassLoader(
-                new URL[] {providerJar.toUri().toURL()}, getClass().getClassLoader())) {
+        try (
+                URLClassLoader classLoader = new URLClassLoader(
+                        new URL[]{providerJar.toUri().toURL()}, getClass().getClassLoader())
+        ) {
             assertThrows(PluginLoadingException.class, () -> PluginLoader.initialize(classLoader));
         }
 
@@ -184,25 +186,30 @@ class PluginLoaderTest {
     void incompatibleReplacementTypeFailsTest() {
         PluginLoader.initializePluginsForTesting(List.of(ReplacementPlugin.class));
 
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.getPlugin(REPLACEMENT_UUID, SpecializedPlugin.class, null));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.getPlugin(REPLACEMENT_UUID, SpecializedPlugin.class, null)
+        );
     }
 
     @Test
     @DisplayName("Queue plug-ins are ordered deterministically and duplicate registrations are collapsed")
     void queueIsOrderedAndDuplicateRegistrationIsCollapsedTest() {
         PluginLoader.initializePluginsForTesting(List.of(
-            LaterQueuePlugin.class,
-            ZQueuePlugin.class,
-            AQueuePlugin.class,
-            AQueuePlugin.class));
+                LaterQueuePlugin.class,
+                ZQueuePlugin.class,
+                AQueuePlugin.class,
+                AQueuePlugin.class
+        ));
 
         List<QueuePlugin<PluginProvider>> plugins =
-            PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class);
+                PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class);
 
         assertTrue(PluginLoader.hasQueuePlugins(QUEUE_UUID));
-        assertEquals(List.of("A_PLUGIN", "Z_PLUGIN", "LATER_PLUGIN"),
-            plugins.stream().map(QueuePlugin::pluginUuid).toList());
+        assertEquals(
+                List.of("A_PLUGIN", "Z_PLUGIN", "LATER_PLUGIN"),
+                plugins.stream().map(QueuePlugin::pluginUuid).toList()
+        );
         assertEquals(3, plugins.size());
     }
 
@@ -212,7 +219,7 @@ class PluginLoaderTest {
         PluginLoader.initializePluginsForTesting(List.of(AQueuePlugin.class, SpecializedQueuePlugin.class));
 
         List<QueuePlugin<SpecializedPlugin>> plugins =
-            PluginLoader.getQueuePlugins(QUEUE_UUID, SpecializedPlugin.class);
+                PluginLoader.getQueuePlugins(QUEUE_UUID, SpecializedPlugin.class);
 
         assertEquals(1, plugins.size());
         assertInstanceOf(SpecializedQueuePlugin.class, plugins.getFirst().plugin());
@@ -224,13 +231,15 @@ class PluginLoaderTest {
         PluginLoader.initializePluginsForTesting(List.of(AQueuePlugin.class));
 
         List<QueuePlugin<PluginProvider>> first =
-            PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class);
+                PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class);
         List<QueuePlugin<PluginProvider>> second =
-            PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class);
+                PluginLoader.getQueuePlugins(QUEUE_UUID, PluginProvider.class);
 
         assertNotSame(first.getFirst().plugin(), second.getFirst().plugin());
-        assertThrows(UnsupportedOperationException.class,
-            () -> first.add(new QueuePlugin<>("OTHER", new PlainPlugin())));
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> first.add(new QueuePlugin<>("OTHER", new PlainPlugin()))
+        );
         assertFalse(PluginLoader.hasQueuePlugins("UNKNOWN"));
         assertTrue(PluginLoader.getQueuePlugins("UNKNOWN", PluginProvider.class).isEmpty());
     }
@@ -238,32 +247,42 @@ class PluginLoaderTest {
     @Test
     @DisplayName("Failed initialization does not publish a partial plug-in registry")
     void failedInitializationDoesNotPublishRegistryTest() {
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(List.of(UnannotatedPlugin.class)));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(List.of(UnannotatedPlugin.class))
+        );
 
         assertTrue(PluginLoader.initializePluginsForTesting(List.of(ReplacementPlugin.class)));
-        assertInstanceOf(ReplacementPlugin.class,
-            PluginLoader.getPlugin(REPLACEMENT_UUID, PluginProvider.class, null));
+        assertInstanceOf(
+                ReplacementPlugin.class,
+                PluginLoader.getPlugin(REPLACEMENT_UUID, PluginProvider.class, null)
+        );
     }
 
     @Test
     @DisplayName("A blank replacement plug-in UUID is rejected")
     void rejectsBlankReplacementUuidTest() {
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(List.of(BlankReplacementPlugin.class)));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(List.of(BlankReplacementPlugin.class))
+        );
     }
 
     @Test
     @DisplayName("A blank queue UUID is rejected")
     void rejectsBlankQueueUuidTest() {
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(List.of(BlankQueuePlugin.class)));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(List.of(BlankQueuePlugin.class))
+        );
     }
 
     @Test
     void rejectsNullProviderTypeTest() {
-        PluginLoadingException exception = assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(Collections.singletonList(null)));
+        PluginLoadingException exception = assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(Collections.singletonList(null))
+        );
 
         assertEquals("Plug-in provider type must not be null", exception.getMessage());
     }
@@ -274,8 +293,10 @@ class PluginLoaderTest {
         @SuppressWarnings("unchecked")
         Class<? extends PluginProvider> invalidProvider = (Class<? extends PluginProvider>) (Class<?>) String.class;
 
-        PluginLoadingException exception = assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(List.of(invalidProvider)));
+        PluginLoadingException exception = assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(List.of(invalidProvider))
+        );
 
         assertEquals("Plug-in provider does not implement PluginProvider: java.lang.String", exception.getMessage());
     }
@@ -283,22 +304,28 @@ class PluginLoaderTest {
     @Test
     @DisplayName("A non-public plug-in provider is rejected")
     void rejectsNonPublicProviderTest() {
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(List.of(NonPublicPlugin.class)));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(List.of(NonPublicPlugin.class))
+        );
     }
 
     @Test
     @DisplayName("An abstract plug-in provider is rejected")
     void rejectsAbstractProviderTest() {
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(List.of(AbstractPlugin.class)));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(List.of(AbstractPlugin.class))
+        );
     }
 
     @Test
     @DisplayName("A provider without a public no-argument constructor is rejected")
     void rejectsProviderWithoutPublicNoArgumentConstructorTest() {
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.initializePluginsForTesting(List.of(MissingConstructorPlugin.class)));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.initializePluginsForTesting(List.of(MissingConstructorPlugin.class))
+        );
     }
 
     @Test
@@ -306,8 +333,10 @@ class PluginLoaderTest {
     void wrapsConstructorFailureTest() {
         PluginLoader.initializePluginsForTesting(List.of(ThrowingPlugin.class));
 
-        assertThrows(PluginLoadingException.class,
-            () -> PluginLoader.getPlugin("THROWING", PluginProvider.class, null));
+        assertThrows(
+                PluginLoadingException.class,
+                () -> PluginLoader.getPlugin("THROWING", PluginProvider.class, null)
+        );
     }
 
     // Test plugins
@@ -318,43 +347,65 @@ class PluginLoaderTest {
         }
     }
 
-    @NanoXlsxPlugin(pluginUuid = REPLACEMENT_UUID, order = 10)
+    @NanoXlsxPlugin(
+            pluginUuid = REPLACEMENT_UUID,
+            order = 10
+    )
     public static class HighOrderReplacementPlugin implements PluginProvider {
         public HighOrderReplacementPlugin() {
         }
     }
 
-    @NanoXlsxPlugin(pluginUuid = REPLACEMENT_UUID, order = 5)
+    @NanoXlsxPlugin(
+            pluginUuid = REPLACEMENT_UUID,
+            order = 5
+    )
     public static class AReplacementPlugin implements PluginProvider {
         public AReplacementPlugin() {
         }
     }
 
-    @NanoXlsxPlugin(pluginUuid = REPLACEMENT_UUID, order = 5)
+    @NanoXlsxPlugin(
+            pluginUuid = REPLACEMENT_UUID,
+            order = 5
+    )
     public static class ZReplacementPlugin implements PluginProvider {
         public ZReplacementPlugin() {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "A_PLUGIN", queueUuid = QUEUE_UUID)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "A_PLUGIN",
+            queueUuid = QUEUE_UUID
+    )
     public static class AQueuePlugin implements PluginProvider {
         public AQueuePlugin() {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "Z_PLUGIN", queueUuid = QUEUE_UUID)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "Z_PLUGIN",
+            queueUuid = QUEUE_UUID
+    )
     public static class ZQueuePlugin implements PluginProvider {
         public ZQueuePlugin() {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "LATER_PLUGIN", queueUuid = QUEUE_UUID, order = 1)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "LATER_PLUGIN",
+            queueUuid = QUEUE_UUID,
+            order = 1
+    )
     public static class LaterQueuePlugin implements PluginProvider {
         public LaterQueuePlugin() {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "SPECIALIZED", queueUuid = QUEUE_UUID)
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "SPECIALIZED",
+            queueUuid = QUEUE_UUID
+    )
     public static class SpecializedQueuePlugin implements SpecializedPlugin {
         public SpecializedQueuePlugin() {
         }
@@ -379,7 +430,10 @@ class PluginLoaderTest {
         }
     }
 
-    @NanoXlsxQueuePlugin(pluginUuid = "PLUGIN", queueUuid = "")
+    @NanoXlsxQueuePlugin(
+            pluginUuid = "PLUGIN",
+            queueUuid = ""
+    )
     public static class BlankQueuePlugin implements PluginProvider {
         public BlankQueuePlugin() {
         }
@@ -414,6 +468,7 @@ class PluginLoaderTest {
 
     /**
      * Method to create a test jar file, representing a plugin
+     *
      * @param tempDirectory Directory to create the file
      * @return Full path to the jar file
      * @throws Exception Thrown in nay case of an error
@@ -423,9 +478,11 @@ class PluginLoaderTest {
         String providerClassEntry = providerClassName.replace('.', '/') + ".class";
         Path jarPath = tempDirectory.resolve("test-plugin.jar");
 
-        try (InputStream classBytes = ServiceDiscoveredPlugin.class.getClassLoader()
-                .getResourceAsStream(providerClassEntry);
-                JarOutputStream jar = new JarOutputStream(Files.newOutputStream(jarPath))) {
+        try (
+                InputStream classBytes = ServiceDiscoveredPlugin.class.getClassLoader()
+                        .getResourceAsStream(providerClassEntry);
+                JarOutputStream jar = new JarOutputStream(Files.newOutputStream(jarPath))
+        ) {
             if (classBytes == null) {
                 throw new IllegalStateException("Unable to find test provider class bytes");
             }
@@ -442,7 +499,8 @@ class PluginLoaderTest {
 
     /**
      * Method to create a faulty test plugin jar
-     * @param tempDirectory Directory to create the file
+     *
+     * @param tempDirectory     Directory to create the file
      * @param providerClassName Name of the class (not implelemntig a plugin)
      * @return Full path of the jar file
      * @throws Exception Thrown in nay case of an error

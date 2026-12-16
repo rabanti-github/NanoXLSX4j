@@ -19,15 +19,18 @@ class XmlUtilsTest {
 
     @DisplayName("Test of the SanitizeXmlValue function")
     @ParameterizedTest
-    @CsvSource(value = {
-            "NULL, ''",
-            "'', ''",
-            "' ', ' '",
-            "'This is a test & string', 'This is a test & string'",
-            "'This is a <tag>', 'This is a <tag>'",
-            "'This is a >tag<', 'This is a >tag<'",
-            "'This is a \"quoted\" text', 'This is a \"quoted\" text'"
-    }, nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "NULL, ''",
+                    "'', ''",
+                    "' ', ' '",
+                    "'This is a test & string', 'This is a test & string'",
+                    "'This is a <tag>', 'This is a <tag>'",
+                    "'This is a >tag<', 'This is a >tag<'",
+                    "'This is a \"quoted\" text', 'This is a \"quoted\" text'"
+            },
+            nullValues = "NULL"
+    )
     void sanitizeXmlValueTest(String input, String expectedOutput) {
         String result = XmlUtils.sanitizeXmlValue(input);
 
@@ -36,7 +39,13 @@ class XmlUtilsTest {
 
     @DisplayName("Test of the SanitizeXmlValue function with special characters")
     @ParameterizedTest
-    @ValueSource(strings = {"\001", "\002", "\020", "\037"})
+    @ValueSource(
+            strings = {
+                    "\001",
+                    "\002",
+                    "\020",
+                    "\037"}
+    )
     void sanitizeXmlValueSpecialCharactersTest(String input) {
         String result = XmlUtils.sanitizeXmlValue(input);
 

@@ -8,6 +8,10 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import ch.rabanti.nanoxlsx4j.Address;
 import ch.rabanti.nanoxlsx4j.Shortener;
 import ch.rabanti.nanoxlsx4j.Workbook;
@@ -16,10 +20,6 @@ import ch.rabanti.nanoxlsx4j.exceptions.RangeException;
 import ch.rabanti.nanoxlsx4j.exceptions.WorksheetException;
 import ch.rabanti.nanoxlsx4j.styles.BasicStyles;
 import ch.rabanti.nanoxlsx4j.styles.Style;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 
 public class ShortenerTest {
 
@@ -223,13 +223,15 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the down function with a row number")
-    @CsvSource({
-        "0, 0, 0, 0, 0",
-        "0, 0, 1, 0, 1",
-        "5, 5, 5, 0, 10",
-        "5, 5, -2, 0, 3",
-        "5, 5, -5, 0, 0"
-    })
+    @CsvSource(
+            {
+                    "0, 0, 0, 0, 0",
+                    "0, 0, 1, 0, 1",
+                    "5, 5, 5, 0, 10",
+                    "5, 5, -2, 0, 3",
+                    "5, 5, -5, 0, 0"
+            }
+    )
     void downTest2(int startColumn, int startRow, int number, int expectedColumn, int expectedRow) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -238,20 +240,22 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the down function with a row number and the option to keep the column position")
-    @CsvSource({
-        "A1, 0, false, A1",
-        "A1, 0, true, A1",
-        "A1, 1, false, A2",
-        "A1, 1, true, A2",
-        "C10, 1, false, A11",
-        "C10, 1, true, C11",
-        "R5, 5, false, A10",
-        "R5, 5, true, R10",
-        "F5, -3, false, A2",
-        "F5, -3, true, F2",
-        "F5, -4, false, A1",
-        "F5, -4, true, F1"
-    })
+    @CsvSource(
+            {
+                    "A1, 0, false, A1",
+                    "A1, 0, true, A1",
+                    "A1, 1, false, A2",
+                    "A1, 1, true, A2",
+                    "C10, 1, false, A11",
+                    "C10, 1, true, C11",
+                    "R5, 5, false, A10",
+                    "R5, 5, true, R10",
+                    "F5, -3, false, A2",
+                    "F5, -3, true, F2",
+                    "F5, -4, false, A1",
+                    "F5, -4, true, F1"
+            }
+    )
     void downTest3(String initialAddress, int number, boolean keepColumn, String expectedAddress) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -283,13 +287,15 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the up function with a row number")
-    @CsvSource({
-        "0, 0, 0, 0, 0",
-        "1, 1, 1, 0, 0",
-        "5, 10, 5, 0, 5",
-        "5, 5, -2, 0, 7",
-        "5, 5, 5, 0, 0"
-    })
+    @CsvSource(
+            {
+                    "0, 0, 0, 0, 0",
+                    "1, 1, 1, 0, 0",
+                    "5, 10, 5, 0, 5",
+                    "5, 5, -2, 0, 7",
+                    "5, 5, 5, 0, 0"
+            }
+    )
     void upTest2(int startColumn, int startRow, int number, int expectedColumn, int expectedRow) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -298,20 +304,22 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the up function with a row number and the option to keep the column position")
-    @CsvSource({
-        "A1, 0, false, A1",
-        "A1, 0, true, A1",
-        "A2, 1, false, A1",
-        "A2, 1, true, A1",
-        "C10, 1, false, A9",
-        "C10, 1, true, C9",
-        "R10, 5, false, A5",
-        "R10, 5, true, R5",
-        "F5, -3, false, A8",
-        "F5, -3, true, F8",
-        "F5, 4, false, A1",
-        "F5, 4, true, F1"
-    })
+    @CsvSource(
+            {
+                    "A1, 0, false, A1",
+                    "A1, 0, true, A1",
+                    "A2, 1, false, A1",
+                    "A2, 1, true, A1",
+                    "C10, 1, false, A9",
+                    "C10, 1, true, C9",
+                    "R10, 5, false, A5",
+                    "R10, 5, true, R5",
+                    "F5, -3, false, A8",
+                    "F5, -3, true, F8",
+                    "F5, 4, false, A1",
+                    "F5, 4, true, F1"
+            }
+    )
     void upTest3(String initialAddress, int number, boolean keepColumn, String expectedAddress) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -342,13 +350,15 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the right function with a column number")
-    @CsvSource({
-        "0, 0, 0, 0, 0",
-        "0, 0, 1, 1, 0",
-        "5, 5, 5, 10, 0",
-        "5, 5, -2, 3, 0",
-        "5, 5, -5, 0, 0"
-    })
+    @CsvSource(
+            {
+                    "0, 0, 0, 0, 0",
+                    "0, 0, 1, 1, 0",
+                    "5, 5, 5, 10, 0",
+                    "5, 5, -2, 3, 0",
+                    "5, 5, -5, 0, 0"
+            }
+    )
     void rightTest2(int startColumn, int startRow, int number, int expectedColumn, int expectedRow) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -357,20 +367,22 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the right function with a column number and the option to keep the row position")
-    @CsvSource({
-        "A1, 0, false, A1",
-        "A1, 0, true, A1",
-        "A1, 1, false, B1",
-        "A1, 1, true, B1",
-        "C10, 1, false, D1",
-        "C10, 1, true, D10",
-        "R5, 5, false, W1",
-        "R5, 5, true, W5",
-        "F5, -3, false, C1",
-        "F5, -3, true, C5",
-        "F5, -5, false, A1",
-        "F5, -5, true, A5"
-    })
+    @CsvSource(
+            {
+                    "A1, 0, false, A1",
+                    "A1, 0, true, A1",
+                    "A1, 1, false, B1",
+                    "A1, 1, true, B1",
+                    "C10, 1, false, D1",
+                    "C10, 1, true, D10",
+                    "R5, 5, false, W1",
+                    "R5, 5, true, W5",
+                    "F5, -3, false, C1",
+                    "F5, -3, true, C5",
+                    "F5, -5, false, A1",
+                    "F5, -5, true, A5"
+            }
+    )
     void rightTest3(String initialAddress, int number, boolean keepRow, String expectedAddress) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -402,13 +414,15 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the left function with a column number")
-    @CsvSource({
-        "0, 0, 0, 0, 0",
-        "1, 1, 1, 0, 0",
-        "5, 5, 2, 3, 0",
-        "5, 5, -2, 7, 0",
-        "5, 5, 5, 0, 0"
-    })
+    @CsvSource(
+            {
+                    "0, 0, 0, 0, 0",
+                    "1, 1, 1, 0, 0",
+                    "5, 5, 2, 3, 0",
+                    "5, 5, -2, 7, 0",
+                    "5, 5, 5, 0, 0"
+            }
+    )
     void leftTest2(int startColumn, int startRow, int number, int expectedColumn, int expectedRow) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -417,20 +431,22 @@ public class ShortenerTest {
 
     @ParameterizedTest
     @DisplayName("Test of the left function with a column number and the option to keep the row position")
-    @CsvSource({
-        "A1, 0, false, A1",
-        "A1, 0, true, A1",
-        "B1, 1, false, A1",
-        "B1, 1, true, A1",
-        "C10, 1, false, B1",
-        "C10, 1, true, B10",
-        "R5, 5, false, M1",
-        "R5, 5, true, M5",
-        "F5, -3, false, I1",
-        "F5, -3, true, I5",
-        "F5, 5, false, A1",
-        "F5, 5, true, A5"
-    })
+    @CsvSource(
+            {
+                    "A1, 0, false, A1",
+                    "A1, 0, true, A1",
+                    "B1, 1, false, A1",
+                    "B1, 1, true, A1",
+                    "C10, 1, false, B1",
+                    "C10, 1, true, B10",
+                    "R5, 5, false, M1",
+                    "R5, 5, true, M5",
+                    "F5, -3, false, I1",
+                    "F5, -3, true, I5",
+                    "F5, 5, false, A1",
+                    "F5, 5, true, A5"
+            }
+    )
     void leftTest3(String initialAddress, int number, boolean keepRow, String expectedAddress) {
         Workbook workbook = new Workbook("Sheet1");
         Shortener shortener = new Shortener(workbook);
@@ -461,7 +477,8 @@ public class ShortenerTest {
             int startRow,
             int number,
             int expectedColumn,
-            int expectedRow) {
+            int expectedRow
+    ) {
         workbook.getCurrentWorksheet().setCurrentColumnNumber(startColumn);
         workbook.getCurrentWorksheet().setCurrentRowNumber(startRow);
         assertEquals(startColumn, workbook.getCurrentWorksheet().getCurrentColumnNumber());
@@ -477,7 +494,8 @@ public class ShortenerTest {
             String initialAddress,
             int number,
             boolean keepOther,
-            String expectedAddress) {
+            String expectedAddress
+    ) {
         Address initial = new Address(initialAddress);
         workbook.getCurrentWorksheet().setCurrentCellAddress(initial.column(), initial.row());
 
@@ -500,7 +518,8 @@ public class ShortenerTest {
             int startRow,
             int expectedEndColumn,
             int expectedEndRow,
-            Style style) {
+            Style style
+    ) {
         workbook.getCurrentWorksheet().setCurrentColumnNumber(startColumn);
         workbook.getCurrentWorksheet().setCurrentRowNumber(startRow);
         workbook.getCurrentWorksheet().setCurrentCellDirection(direction);

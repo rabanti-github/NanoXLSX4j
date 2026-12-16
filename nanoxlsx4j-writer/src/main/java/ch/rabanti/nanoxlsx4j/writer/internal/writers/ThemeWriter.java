@@ -53,7 +53,9 @@ class ThemeWriter implements PluginWriter {
     public void init(BaseWriter baseWriter) {
         workbook = baseWriter.getWorkbook();
         colorWriter = WriterPluginHandler.resolvePlugin(
-            PluginUUID.COLOR_WRITER, ColorWriter.class, new ch.rabanti.nanoxlsx4j.writer.internal.writers.ColorWriter());
+                PluginUUID.COLOR_WRITER, ColorWriter.class,
+                new ch.rabanti.nanoxlsx4j.writer.internal.writers.ColorWriter()
+        );
     }
 
     @Override
@@ -66,12 +68,12 @@ class ThemeWriter implements PluginWriter {
         themeElements.addChildElement(getColorSchemeElement(workbookTheme.getColors()));
 
         WriterPluginHandler.handleInlineQueuePlugins(
-            themeElements, workbook, PluginUUID.THEME_INLINE_WRITER);
+                themeElements, workbook, PluginUUID.THEME_INLINE_WRITER);
     }
 
     private static XmlElement getColorSchemeElement(ColorScheme scheme) {
         XmlElement colorScheme = XmlElement.createElementWithAttribute(
-            "clrScheme", "name", XmlUtils.sanitizeXmlValue(scheme.getName()), "a");
+                "clrScheme", "name", XmlUtils.sanitizeXmlValue(scheme.getName()), "a");
         colorScheme.addChildElement(getColor("dk1", scheme.getDark1(), "a"));
         colorScheme.addChildElement(getColor("lt1", scheme.getLight1(), "a"));
         colorScheme.addChildElement(getColor("dk2", scheme.getDark2(), "a"));
@@ -91,7 +93,7 @@ class ThemeWriter implements PluginWriter {
         XmlElement colorElement = XmlElement.createElement(name, prefix);
         if (color instanceof SystemColor systemColor) {
             XmlElement systemColorElement = colorElement.addChildElementWithAttribute(
-                "sysClr", "val", systemColor.getStringValue(), "a");
+                    "sysClr", "val", systemColor.getStringValue(), "a");
             if (!ParserUtils.isNullOrEmpty(systemColor.getLastColor())) {
                 systemColorElement.addAttribute("lastClr", systemColor.getLastColor());
             }

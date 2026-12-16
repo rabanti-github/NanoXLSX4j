@@ -8,12 +8,12 @@
 
 package ch.rabanti.nanoxlsx4j.writer.internal.structures;
 
-import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipInfo;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.PluginPackageRelationship;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+
+import ch.rabanti.nanoxlsx4j.internal.discovery.RelationshipInfo;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.PluginPackageRelationship;
 
 /**
  * Class to manage package parts of a XLSX file to be written

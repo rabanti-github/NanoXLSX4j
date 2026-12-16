@@ -55,7 +55,7 @@ class PreparingProcessor implements PluginWriteProcessor {
     public void execute() {
         writeContext.getWorkbook().resolveMergedCells();
         writeContext.getWriterProcessingData().setStyleManager(
-            StyleManager.getManagedStyles(writeContext.getWorkbook()));
+                StyleManager.getManagedStyles(writeContext.getWorkbook()));
 
         if (inlinePluginHandler != null) {
             inlinePluginHandler.accept(writeContext, PluginUUID.PREPARING_INLINE_PROCESSOR);

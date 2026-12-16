@@ -8,12 +8,12 @@ import java.nio.file.Path;
 import java.util.zip.ZipFile;
 import javax.xml.parsers.DocumentBuilderFactory;
 
-import ch.rabanti.nanoxlsx4j.Workbook;
-import ch.rabanti.nanoxlsx4j.colors.Color;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.w3c.dom.Element;
+import ch.rabanti.nanoxlsx4j.Workbook;
+import ch.rabanti.nanoxlsx4j.colors.Color;
 
 class StyleWriterTest {
     private static final String SPREADSHEET_NAMESPACE = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";

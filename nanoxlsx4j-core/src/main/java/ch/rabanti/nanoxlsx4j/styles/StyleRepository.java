@@ -45,8 +45,8 @@ public final class StyleRepository {
     /**
      * Gets the currently managed styles, keyed by their hash code.
      * <p>
-     * The returned map is the live repository map. Mutating it directly affects the repository and should be limited
-     * to maintenance and infrastructure code.
+     * The returned map is the live repository map. Mutating it directly affects the repository and should be limited to
+     * maintenance and infrastructure code.
      *
      * @return live map of managed styles
      */

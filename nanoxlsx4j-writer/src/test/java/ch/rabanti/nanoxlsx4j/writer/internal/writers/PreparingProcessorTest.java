@@ -4,10 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.function.BiConsumer;
 
-import ch.rabanti.nanoxlsx4j.Workbook;
-import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.WriteContext;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import ch.rabanti.nanoxlsx4j.Workbook;
+import ch.rabanti.nanoxlsx4j.internal.interfaces.writer.WriteContext;
 
 class PreparingProcessorTest {
     @Test

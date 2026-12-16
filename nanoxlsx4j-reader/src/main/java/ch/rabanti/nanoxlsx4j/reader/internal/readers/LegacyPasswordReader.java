@@ -65,20 +65,22 @@ class LegacyPasswordReader implements PasswordReader {
     @Override
     public void readXmlAttributes(Element element) {
         String algorithmAttribute = type == PasswordType.WORKBOOK_PROTECTION
-            ? "workbookAlgorithmName" : "algorithmName";
+                ? "workbookAlgorithmName" : "algorithmName";
         if (element.hasAttribute(algorithmAttribute)) {
             if (options != null && options.getIgnoreNotSupportedPasswordAlgorithms()) {
                 contemporaryAlgorithmDetected = true;
             } else {
                 throw new NotSupportedContentException(
-                    "A not supported, contemporary password algorithm for the worksheet protection was detected. "
-                        + "Check possible packages to add support to NanoXLSX4j, or ignore this error by a reader "
-                        + "option");
+                        "A not supported, contemporary password algorithm for the worksheet protection was detected. "
+                                +
+                                "Check possible packages to add support to NanoXLSX4j, or ignore this error by a " +
+                                "reader "
+                                + "option");
             }
         }
 
         String passwordAttribute = type == PasswordType.WORKBOOK_PROTECTION
-            ? "workbookPassword" : "password";
+                ? "workbookPassword" : "password";
         if (element.hasAttribute(passwordAttribute)) {
             passwordHash = element.getAttribute(passwordAttribute);
         }

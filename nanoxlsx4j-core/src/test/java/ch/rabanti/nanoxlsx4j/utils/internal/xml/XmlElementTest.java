@@ -45,11 +45,13 @@ class XmlElementTest {
 
     @DisplayName("Constructor should correctly set Name and Prefix and leave properties null")
     @ParameterizedTest
-    @CsvSource({
-            "ElementName, prefix",
-            "ElementName, ''",
-            "AnotherElement, somePrefix"
-    })
+    @CsvSource(
+            {
+                    "ElementName, prefix",
+                    "ElementName, ''",
+                    "AnotherElement, somePrefix"
+            }
+    )
     void createXmlElementTest(String name, String prefix) {
         XmlElement element = XmlElement.createElement(name, prefix);
 
@@ -62,10 +64,12 @@ class XmlElementTest {
 
     @DisplayName("Prefix property should be get and set correctly")
     @ParameterizedTest
-    @CsvSource({
-            "initialPrefix, newPrefix",
-            "'', nonEmptyPrefix"
-    })
+    @CsvSource(
+            {
+                    "initialPrefix, newPrefix",
+                    "'', nonEmptyPrefix"
+            }
+    )
     void prefixPropertyTest(String initialPrefix, String newPrefix) {
         XmlElement element = XmlElement.createElement("TestElement", initialPrefix);
         element.setPrefix(newPrefix);
@@ -75,11 +79,14 @@ class XmlElementTest {
 
     @DisplayName("InnerValue property should set value if non-empty; empty or null resets to null")
     @ParameterizedTest
-    @CsvSource(value = {
-            "'Some value', 'Some value'",
-            "'', NULL",
-            "NULL, NULL"
-    }, nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "'Some value', 'Some value'",
+                    "'', NULL",
+                    "NULL, NULL"
+            },
+            nullValues = "NULL"
+    )
     void innerValuePropertyTest(String setValue, String expectedValue) {
         XmlElement element = XmlElement.createElement("TestElement");
         element.setInnerValue(setValue);
@@ -113,10 +120,12 @@ class XmlElementTest {
 
     @DisplayName("AddAttribute(string, string, string) should add a single attribute correctly")
     @ParameterizedTest
-    @CsvSource({
-            "attr1, value1, prefix1",
-            "attr2, value2, ''"
-    })
+    @CsvSource(
+            {
+                    "attr1, value1, prefix1",
+                    "attr2, value2, ''"
+            }
+    )
     void addAttributeStringMethodTest(String name, String value, String prefix) {
         XmlElement element = XmlElement.createElement("TestElement");
         element.addAttribute(name, value, prefix);
@@ -146,13 +155,15 @@ class XmlElementTest {
         assertEquals("pfx", attr.getPrefix());
     }
 
-    @DisplayName("AddAttributes(IEnumerable<XmlAttribute>) should add multiple attributes, and ignore null/empty collections")
+    @DisplayName("AddAttributes(IEnumerable<XmlAttribute>) should add multiple attributes, and ignore null/empty " +
+            "collections")
     @Test
     void addAttributesEnumerableTest() {
         XmlElement element = XmlElement.createElement("TestElement");
         List<XmlAttribute> attributesList = List.of(
                 XmlAttribute.createAttribute("attrA", "valueA", "pfxA"),
-                XmlAttribute.createAttribute("attrB", "valueB"));
+                XmlAttribute.createAttribute("attrB", "valueB")
+        );
         element.addAttributes(attributesList);
 
         assertNotNull(element.getAttributes());
@@ -166,10 +177,12 @@ class XmlElementTest {
 
     @DisplayName("AddNameSpaceAttribute should add namespace mapping and corresponding attribute when valid")
     @ParameterizedTest
-    @CsvSource({
-            "ns, xmlns, http://example.com/ns",
-            "x, xmlns, http://example.org/x"
-    })
+    @CsvSource(
+            {
+                    "ns, xmlns, http://example.com/ns",
+                    "x, xmlns, http://example.org/x"
+            }
+    )
     void addNameSpaceAttributeValidInputTest(String prefix, String rootNameSpace, String uri) {
         XmlElement element = XmlElement.createElement("TestElement", "t");
         element.addNameSpaceAttribute(prefix, rootNameSpace, uri);
@@ -190,11 +203,13 @@ class XmlElementTest {
 
     @DisplayName("AddNameSpaceAttribute should ignore empty prefix or URI")
     @ParameterizedTest
-    @CsvSource({
-            "'', xmlns, http://example.com/ns",
-            "ns, xmlns, ''",
-            "'', xmlns, ''"
-    })
+    @CsvSource(
+            {
+                    "'', xmlns, http://example.com/ns",
+                    "ns, xmlns, ''",
+                    "'', xmlns, ''"
+            }
+    )
     void addNameSpaceAttributeInvalidInputTest(String prefix, String rootNameSpace, String uri) {
         XmlElement element = XmlElement.createElement("TestElement", "t");
         element.addNameSpaceAttribute(prefix, rootNameSpace, uri);
@@ -205,7 +220,11 @@ class XmlElementTest {
 
     @DisplayName("AddDefaultXmlNameSpace should set the default XML namespace for the element")
     @ParameterizedTest
-    @ValueSource(strings = {"http://example.com/default", "http://example.org/ns"})
+    @ValueSource(
+            strings = {
+                    "http://example.com/default",
+                    "http://example.org/ns"}
+    )
     void addDefaultXmlNameSpaceTest(String defaultUri) {
         XmlElement element = XmlElement.createElement("TestElement");
         element.addDefaultXmlNameSpace(defaultUri);
@@ -216,7 +235,8 @@ class XmlElementTest {
         assertEquals(defaultUri, doc.getDocumentElement().getNamespaceURI());
     }
 
-    @DisplayName("AddChildElementWithAttribute should create a child with one attribute and add it to the parent's children")
+    @DisplayName("AddChildElementWithAttribute should create a child with one attribute and add it to the parent's " +
+            "children")
     @ParameterizedTest
     @CsvSource("ChildName, attrName, attrValue, childPrefix, attrPrefix")
     void addChildElementWithAttributeTest(
@@ -224,7 +244,8 @@ class XmlElementTest {
             String attributeName,
             String attributeValue,
             String namePrefix,
-            String attributePrefix) {
+            String attributePrefix
+    ) {
         XmlElement parent = XmlElement.createElement("Parent");
         XmlElement child = parent.addChildElementWithAttribute(
                 childName, attributeName, attributeValue, namePrefix, attributePrefix);
@@ -241,12 +262,15 @@ class XmlElementTest {
         assertEquals(attributePrefix, attr.getPrefix());
     }
 
-    @DisplayName("AddChildElementWithValue should create a child with inner value when provided; returns null for empty inner value")
+    @DisplayName("AddChildElementWithValue should create a child with inner value when provided; returns null for " +
+            "empty inner value")
     @ParameterizedTest
-    @CsvSource({
-            "ChildName, 'Inner Text', childPrefix, true",
-            "ChildName, '', childPrefix, false"
-    })
+    @CsvSource(
+            {
+                    "ChildName, 'Inner Text', childPrefix, true",
+                    "ChildName, '', childPrefix, false"
+            }
+    )
     void addChildElementWithValueTest(
             String childName, String innerValue, String prefix, boolean shouldBeAdded) {
         XmlElement parent = XmlElement.createElement("Parent");
@@ -265,10 +289,12 @@ class XmlElementTest {
 
     @DisplayName("AddChildElement(string, string) should create and add a child element")
     @ParameterizedTest
-    @CsvSource({
-            "ChildName, childPrefix",
-            "AnotherChild, ''"
-    })
+    @CsvSource(
+            {
+                    "ChildName, childPrefix",
+                    "AnotherChild, ''"
+            }
+    )
     void addChildElementStringOverloadTest(String childName, String prefix) {
         XmlElement parent = XmlElement.createElement("Parent");
         XmlElement child = parent.addChildElement(childName, prefix);
@@ -296,7 +322,8 @@ class XmlElementTest {
         assertEquals(countAfterValid, parent.getChildren().size());
     }
 
-    @DisplayName("AddChildElements(IEnumerable<XmlElement>) should add multiple children and ignore null or empty collections")
+    @DisplayName("AddChildElements(IEnumerable<XmlElement>) should add multiple children and ignore null or empty " +
+            "collections")
     @Test
     void addChildElementsEnumerableTest() {
         XmlElement parent = XmlElement.createElement("Parent");
@@ -386,7 +413,13 @@ class XmlElementTest {
 
     @DisplayName("Relative child insertion should throw IOException when no named sibling exists")
     @ParameterizedTest
-    @CsvSource({"true, false", "true, true", "false, false", "false, true"})
+    @CsvSource(
+            {
+                    "true, false",
+                    "true, true",
+                    "false, false",
+                    "false, true"}
+    )
     void addChildElementRelativeMissingSiblingTest(boolean insertBefore, boolean addUnrelatedChild) {
         XmlElement parent = XmlElement.createElement("Parent");
         if (addUnrelatedChild) {
@@ -395,10 +428,14 @@ class XmlElementTest {
         XmlElement child = XmlElement.createElement("Child");
 
         IOException exception = insertBefore
-                ? assertThrows(IOException.class,
-                        () -> parent.addChildElementBefore(child, "Missing", "AlsoMissing"))
-                : assertThrows(IOException.class,
-                        () -> parent.addChildElementAfter(child, "Missing", "AlsoMissing"));
+                ? assertThrows(
+                IOException.class,
+                () -> parent.addChildElementBefore(child, "Missing", "AlsoMissing")
+        )
+                : assertThrows(
+                IOException.class,
+                () -> parent.addChildElementAfter(child, "Missing", "AlsoMissing")
+        );
 
         assertTrue(exception.getMessage().contains(insertBefore ? "ancestor" : "successor"));
         assertFalse(parent.getChildren() != null && parent.getChildren().contains(child));
@@ -406,7 +443,11 @@ class XmlElementTest {
 
     @DisplayName("Relative child insertion should throw IOException when no sibling names are supplied")
     @ParameterizedTest
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void addChildElementRelativeMissingNamesTest(boolean insertBefore) {
         XmlElement parent = XmlElement.createElement("Parent");
         XmlElement child = XmlElement.createElement("Child");
@@ -423,7 +464,11 @@ class XmlElementTest {
 
     @DisplayName("Relative child insertion should ignore a null child element")
     @ParameterizedTest
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void addChildElementRelativeNullChildTest(boolean insertBefore) throws IOException {
         XmlElement parent = XmlElement.createElement("Parent");
         XmlElement sibling = parent.addChildElement("Sibling");
@@ -440,11 +485,13 @@ class XmlElementTest {
 
     @DisplayName("CreateElement should instantiate an element with the given name and optional prefix")
     @ParameterizedTest
-    @CsvSource({
-            "TestElement, prefix",
-            "TestElement, ''",
-            "AnotherElement, ns"
-    })
+    @CsvSource(
+            {
+                    "TestElement, prefix",
+                    "TestElement, ''",
+                    "AnotherElement, ns"
+            }
+    )
     void createElementTest(String name, String prefix) {
         XmlElement element = XmlElement.createElement(name, prefix);
 
@@ -458,16 +505,19 @@ class XmlElementTest {
 
     @DisplayName("CreateElementWithAttribute should instantiate an element with one attribute")
     @ParameterizedTest
-    @CsvSource({
-            "ElementWithAttr, attrName, attrValue, elemPrefix, attrPrefix",
-            "ElementWithAttr, id, 123, '', ''"
-    })
+    @CsvSource(
+            {
+                    "ElementWithAttr, attrName, attrValue, elemPrefix, attrPrefix",
+                    "ElementWithAttr, id, 123, '', ''"
+            }
+    )
     void createElementWithAttributeTest(
             String name,
             String attributeName,
             String attributeValue,
             String namePrefix,
-            String attributePrefix) {
+            String attributePrefix
+    ) {
         XmlElement element = XmlElement.createElementWithAttribute(
                 name, attributeName, attributeValue, namePrefix, attributePrefix);
 
@@ -482,9 +532,14 @@ class XmlElementTest {
         assertEquals(attributePrefix, attr.getPrefix());
     }
 
-    @DisplayName("TransformToDocument should create an XmlDocument with correct hierarchy, attributes, and inner text, with and without default namespace")
+    @DisplayName("TransformToDocument should create an XmlDocument with correct hierarchy, attributes, and inner " +
+            "text, with and without default namespace")
     @ParameterizedTest
-    @ValueSource(booleans = {true, false})
+    @ValueSource(
+            booleans = {
+                    true,
+                    false}
+    )
     void transformToDocumentTest(boolean useDefaultNamespace) {
         XmlElement root = XmlElement.createElement("Root");
         if (useDefaultNamespace) {
@@ -507,8 +562,10 @@ class XmlElementTest {
         String versionAttr = doc.getDocumentElement().getAttribute("version");
         assertEquals("1.0", versionAttr);
 
-        assertTrue(doc.getDocumentElement().getChildNodes().getLength() >= 1,
-                "The root element should have at least one child element.");
+        assertTrue(
+                doc.getDocumentElement().getChildNodes().getLength() >= 1,
+                "The root element should have at least one child element."
+        );
 
         Element childElement = findChildElementByLocalName(doc.getDocumentElement(), "Child");
         assertNotNull(childElement);
@@ -523,7 +580,8 @@ class XmlElementTest {
         assertEquals("123", childId);
     }
 
-    @DisplayName("TransformToDocument should register non-xmlns prefix namespaces so that prefixed child elements resolve to the correct namespace URI")
+    @DisplayName("TransformToDocument should register non-xmlns prefix namespaces so that prefixed child elements " +
+            "resolve to the correct namespace URI")
     @Test
     void transformToDocumentWithPrefixNamespaceTest() {
         XmlElement root = XmlElement.createElement("Root");
@@ -539,7 +597,8 @@ class XmlElementTest {
         assertEquals("Child", childElement.getLocalName());
         assertEquals(
                 "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac",
-                childElement.getNamespaceURI());
+                childElement.getNamespaceURI()
+        );
     }
 
     @DisplayName("TransformToDocument should create prefixed attributes with the correct namespace URI and value")
@@ -632,7 +691,8 @@ class XmlElementTest {
         Document doc = parseXml(xml);
         assertEquals(
                 "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
-                doc.getDocumentElement().getNamespaceURI());
+                doc.getDocumentElement().getNamespaceURI()
+        );
 
         int mcCount = 0;
         int x14acCount = 0;
@@ -698,7 +758,8 @@ class XmlElementTest {
                 XMLStreamWriter.class.getClassLoader(), new Class<?>[]{XMLStreamWriter.class},
                 (proxy, method, args) -> {
                     switch (method.getName()) {
-                        case "getNamespaceContext", "writeEndElement" -> { }
+                        case "getNamespaceContext", "writeEndElement" -> {
+                        }
                         case "writeStartElement" -> {
                             assertEquals("p", args[0]);
                             assertEquals("Root", args[1]);
@@ -707,7 +768,8 @@ class XmlElementTest {
                         default -> throw new AssertionError("Unexpected writer call: " + method.getName());
                     }
                     return null;
-                });
+                }
+        );
 
         XmlElement.createElement("Root", "p").writeTo(writer);
 
@@ -792,7 +854,8 @@ class XmlElementTest {
         assertEquals("test1", givenResult.get(0).getInnerValue());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one matching child")
+    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+            "matching child")
     @Test
     void findElementByNameTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -805,7 +868,8 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("test2")).count());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one matching child in a complex structure")
+    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+            "matching child in a complex structure")
     @Test
     void findElementByNameTest3() {
         XmlElement root = XmlElement.createElement("root");
@@ -848,7 +912,14 @@ class XmlElementTest {
     @DisplayName("FindElementByName should return an empty IEnumerable, if there is no matching child")
     @ParameterizedTest
     @NullSource
-    @ValueSource(strings = {"", " ", "NODE", "node1", "test1"})
+    @ValueSource(
+            strings = {
+                    "",
+                    " ",
+                    "NODE",
+                    "node1",
+                    "test1"}
+    )
     void findElementByNameEmptyTest(String givenName) {
         XmlElement root = XmlElement.createElement("root");
         root.addChildElementWithValue("node", "test1");
@@ -866,7 +937,8 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one matching child")
+    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one " +
+            "matching child")
     @Test
     void findElementByNameAndAttributeTest() {
         XmlElement root = XmlElement.createElement("root");
@@ -877,7 +949,8 @@ class XmlElementTest {
         assertEquals("test1", givenResult.get(0).getAttributes().iterator().next().getValue());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one matching child with attribute value")
+    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one " +
+            "matching child with attribute value")
     @Test
     void findElementByNameAndAttributeValueTest() {
         XmlElement root = XmlElement.createElement("root");
@@ -889,7 +962,8 @@ class XmlElementTest {
         assertEquals("test1", givenResult.get(0).getAttributes().iterator().next().getValue());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more than one matching child")
+    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more" +
+            " than one matching child")
     @Test
     void findElementByNameAndAttributeTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -907,7 +981,8 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("inner-value3")).count());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more than one matching child with attribute value")
+    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more" +
+            " than one matching child with attribute value")
     @Test
     void findElementByNameAndAttributeValueTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -925,7 +1000,8 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("inner-value3")).count());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one matching child in a complex structure")
+    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+            "matching child in a complex structure")
     @Test
     void findElementByNameAndAttributeTest3() {
         XmlElement root = XmlElement.createElement("root");
@@ -951,7 +1027,8 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("test4")).count());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one matching child in a complex structure, with attribute value")
+    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+            "matching child in a complex structure, with attribute value")
     @Test
     void findElementByNameAndAttributeValueTest3() {
         XmlElement root = XmlElement.createElement("root");
@@ -979,24 +1056,27 @@ class XmlElementTest {
 
     @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there is no matching child")
     @ParameterizedTest
-    @CsvSource(value = {
-            "NULL, att1",
-            "'', att1",
-            "' ', att1",
-            "NULL, att",
-            "'', att",
-            "' ', att",
-            "NODE, att1",
-            "node1, att1",
-            "test1, att1",
-            "NODE, att",
-            "node1, att",
-            "test1, att",
-            "node, att2",
-            "node, ATT1",
-            "node, att1",
-            "node, ATT"
-    }, nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "NULL, att1",
+                    "'', att1",
+                    "' ', att1",
+                    "NULL, att",
+                    "'', att",
+                    "' ', att",
+                    "NODE, att1",
+                    "node1, att1",
+                    "test1, att1",
+                    "NODE, att",
+                    "node1, att",
+                    "test1, att",
+                    "node, att2",
+                    "node, ATT1",
+                    "node, att1",
+                    "node, ATT"
+            },
+            nullValues = "NULL"
+    )
     void findElementByNameAndAttributeEmptyTest(String givenTagName, String givenAttributeName) {
         XmlElement root = XmlElement.createElement("root");
         XmlElement child1 = root.addChildElementWithValue("node", "test1");
@@ -1007,23 +1087,27 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there is no matching child, with attribute value")
+    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there is no matching child, " +
+            "with attribute value")
     @ParameterizedTest
-    @CsvSource(value = {
-            "NULL, att1, test1",
-            "'', att1, test1",
-            "' ', att1, test1",
-            "NODE, att1, test1",
-            "node1, att1, test1",
-            "test1, att1, test1",
-            "node, att2, test1",
-            "node, ATT1, test1",
-            "node, att1, NULL",
-            "node, att1, ''",
-            "node, att1, ' '",
-            "node, att1, TEST1",
-            "node, att1, test2"
-    }, nullValues = "NULL")
+    @CsvSource(
+            value = {
+                    "NULL, att1, test1",
+                    "'', att1, test1",
+                    "' ', att1, test1",
+                    "NODE, att1, test1",
+                    "node1, att1, test1",
+                    "test1, att1, test1",
+                    "node, att2, test1",
+                    "node, ATT1, test1",
+                    "node, att1, NULL",
+                    "node, att1, ''",
+                    "node, att1, ' '",
+                    "node, att1, TEST1",
+                    "node, att1, test2"
+            },
+            nullValues = "NULL"
+    )
     void findElementByNameAndAttributeEmptyValueTest(
             String givenTagName, String givenAttributeName, String givenAttributeValue) {
         XmlElement root = XmlElement.createElement("root");
@@ -1035,7 +1119,8 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at all")
+    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at" +
+            " all")
     @Test
     void findElementByNameAndAttributeEmptyTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -1045,7 +1130,8 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at all, with attribute value")
+    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at" +
+            " all, with attribute value")
     @Test
     void findElementByNameAndAttributeEmptyValueTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -1055,7 +1141,8 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple element in the expected order")
+    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple element in the expected " +
+            "order")
     @Test
     void findElementByNameAndAttributeOrderTest() {
         XmlElement root = XmlElement.createElement("root");
@@ -1080,7 +1167,8 @@ class XmlElementTest {
         assertEquals("v1", givenResult.get(2).getAttributes().iterator().next().getValue());
     }
 
-    @DisplayName("FindElementByNameAndAttribute with value should return an IEnumerable with multiple element in the expected order")
+    @DisplayName("FindElementByNameAndAttribute with value should return an IEnumerable with multiple element in the " +
+            "expected order")
     @Test
     void findElementByNameAndAttributeValueOrderTest() {
         XmlElement root = XmlElement.createElement("root");
