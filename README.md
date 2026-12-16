@@ -19,8 +19,70 @@ WorkbookWriter.saveAs(workbook, Path.of("output.xlsx"));
 
 Core, Reader, and Writer each have unit tests in their own `src/test/java`.
 Tests that use both facades live in `nanoxlsx4j-roundtrip-tests/src/test/java`.
-Run `mvn clean verify -Pcoverage` to generate the aggregate JaCoCo report at
-`nanoxlsx4j-roundtrip-tests/target/site/jacoco-aggregate/index.html`.
+
+### Maven dependencies for 3.x
+
+For a published 3.x release, use the `ch.rabanti:nanoxlsx4j` metapackage to
+bring in Core, Reader, and Writer. This declaration uses `3.0.0` as the
+release version.
+
+```xml
+<dependency>
+    <groupId>ch.rabanti</groupId>
+    <artifactId>nanoxlsx4j</artifactId>
+    <version>3.0.0</version>
+</dependency>
+```
+
+On the module path, declare `requires ch.rabanti.nanoxlsx4j;`. To use only
+the workbook model, depend on `nanoxlsx4j-core`. For read-only or write-only
+applications, depend on `nanoxlsx4j-reader` or `nanoxlsx4j-writer` respectively.
+Both bring in Core automatically. Use the same version for each artifact you
+declare. The reactor parent and round-trip tests are local build projects.
+
+### Running tests in IntelliJ IDEA
+
+Open the root `pom.xml` as a Maven project. Select one of the shared
+configurations from the run selector and start it with **Run**.
+
+| IntelliJ configuration | Command from the repository root | Result |
+| --- | --- | --- |
+| **All tests** | `mvn clean test` | Runs all four test modules through Maven Surefire. |
+| **All tests with coverage** | `mvn clean verify -Pcoverage` | Runs all four test modules and generates the aggregate JaCoCo report. |
+
+Each module writes its results to `target/surefire-reports/`. Check these
+results if IntelliJ's JUnit runner reports a different skip count.
+
+Open `nanoxlsx4j-roundtrip-tests/target/site/jacoco-aggregate/index.html`
+in a browser for line and branch coverage by module, package, and class. The
+report includes code exercised by the round-trip tests. The same directory
+contains `jacoco.xml`.
+
+### Building and publishing a 3.x release
+
+Run either command from the reactor root.
+
+| Workflow | Command | Result |
+| --- | --- | --- |
+| Local release | `mvn -Plocal-release` | Runs `clean install` and installs the four library artifacts at the current project version into `~/.m2/repository` or your configured local Maven repository. Works with snapshot and release versions. |
+| Public release | `mvn -Pmaven-release clean deploy` | Builds and signs the four artifacts, uploads one bundle to Maven Central, and waits for validation. |
+
+#### Maven Central setup
+
+Use Maven 3.9 or 3.10 with JDK 21 or newer. Set the reactor and all child
+parent versions to the same non-snapshot release version. Configure your
+Central Portal token as the username and password of the `central` server
+in your local Maven `settings.xml`. Make the signing key available to GnuPG
+and publish its public key to a keyserver supported by Central. Supply the
+key passphrase through the GnuPG agent or the `MAVEN_GPG_PASSPHRASE`
+environment variable. [Central Portal Maven setup](https://central.sonatype.org/publish/publish-portal-maven/#credentials) · [Central signing requirements](https://central.sonatype.org/publish/requirements/#sign-files-with-gpgpgp)
+
+When validation passes, review the deployment and select **Publish** in
+Central Portal.
+
+To build and inspect the signed bundle locally, use
+`mvn -Pmaven-release -Dcentral.skipUpload=true clean deploy`. The ZIP is
+written to `target/central-publishing/central-bundle.zip`.
 
 ## Published 2.x releases
 
