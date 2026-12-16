@@ -10,11 +10,35 @@
     <packaging>pom</packaging>
 
     <name>NanoXLSX4j</name>
+    <description>A Java library for creating and reading XLSX workbooks.</description>
+    <url>https://github.com/rabanti-github/NanoXLSX4j</url>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <name>Raphael Stoeckli</name>
+            <email>github-dev@rabanti.ch</email>
+            <organization>rabanti.ch</organization>
+            <organizationUrl>https://picoxlsx.rabanti.ch</organizationUrl>
+        </developer>
+    </developers>
+    <scm child.scm.connection.inherit.append.path="false"
+         child.scm.developerConnection.inherit.append.path="false"
+         child.scm.url.inherit.append.path="false">
+        <connection>scm:git:https://github.com/rabanti-github/NanoXLSX4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/rabanti-github/NanoXLSX4j.git</developerConnection>
+        <url>https://github.com/rabanti-github/NanoXLSX4j</url>
+    </scm>
 
     <modules>
         <module>nanoxlsx4j-core</module>
         <module>nanoxlsx4j-reader</module>
         <module>nanoxlsx4j-writer</module>
+        <module>nanoxlsx4j</module>
         <module>nanoxlsx4j-roundtrip-tests</module>
     </modules>
 
@@ -41,12 +65,41 @@
     </dependencyManagement>
 
     <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-install-plugin</artifactId>
+                <version>3.2.0</version>
+                <inherited>false</inherited>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
         <pluginManagement>
             <plugins>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>${maven.compiler.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>flatten-maven-plugin</artifactId>
+                    <version>1.10.1</version>
+                    <configuration>
+                        <flattenMode>ossrh</flattenMode>
+                        <updatePomFile>true</updatePomFile>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>flatten-consumer-pom</id>
+                            <phase>process-resources</phase>
+                            <goals>
+                                <goal>flatten</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -62,6 +115,114 @@
     </build>
 
     <profiles>
+        <profile>
+            <id>local-release</id>
+            <build>
+                <defaultGoal>clean install</defaultGoal>
+            </build>
+        </profile>
+        <profile>
+            <id>maven-release</id>
+            <properties>
+                <central.skipUpload>false</central.skipUpload>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-enforcer-plugin</artifactId>
+                        <version>3.7.0</version>
+                        <executions>
+                            <execution>
+                                <id>enforce-release-version</id>
+                                <goals>
+                                    <goal>enforce</goal>
+                                </goals>
+                                <configuration>
+                                    <rules>
+                                        <requireReleaseVersion/>
+                                    </rules>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>false</autoPublish>
+                            <waitUntil>validated</waitUntil>
+                            <skipUpload>${central.skipUpload}</skipUpload>
+                            <excludeArtifacts>
+                                <excludeArtifact>nanoxlsx4j-root</excludeArtifact>
+                                <excludeArtifact>nanoxlsx4j-roundtrip-tests</excludeArtifact>
+                            </excludeArtifacts>
+                        </configuration>
+                    </plugin>
+                </plugins>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-source-plugin</artifactId>
+                            <version>3.4.0</version>
+                            <executions>
+                                <execution>
+                                    <id>attach-sources</id>
+                                    <goals>
+                                        <goal>jar-no-fork</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-javadoc-plugin</artifactId>
+                            <version>3.12.0</version>
+                            <configuration>
+                                <!-- Ported comments include markup that fails strict Javadoc validation. -->
+                                <doclint>none</doclint>
+                                <tags>
+                                    <tag>
+                                        <name>apiNote</name>
+                                        <placement>a</placement>
+                                        <head>API Note:</head>
+                                    </tag>
+                                </tags>
+                            </configuration>
+                            <executions>
+                                <execution>
+                                    <id>attach-javadoc</id>
+                                    <goals>
+                                        <goal>jar</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-gpg-plugin</artifactId>
+                            <version>3.2.8</version>
+                            <configuration>
+                                <bestPractices>true</bestPractices>
+                            </configuration>
+                            <executions>
+                                <execution>
+                                    <id>sign-release-artifacts</id>
+                                    <phase>verify</phase>
+                                    <goals>
+                                        <goal>sign</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
         <profile>
             <id>coverage</id>
             <build>
