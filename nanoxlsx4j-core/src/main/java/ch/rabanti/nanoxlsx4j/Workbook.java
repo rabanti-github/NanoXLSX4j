@@ -243,6 +243,7 @@ public class Workbook {
      *
      * @return Feature set
      */
+    @InternalApi
     public FeatureSet getFeatures() {
         return features;
     }

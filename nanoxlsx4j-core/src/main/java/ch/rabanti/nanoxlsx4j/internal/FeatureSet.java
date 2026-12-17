@@ -7,10 +7,13 @@
  */
 package ch.rabanti.nanoxlsx4j.internal;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+
 /**
  * Class to count and aggregate features on the level of cells, worksheets and workbooks.
  * <p>Remarks: Internal use only, without checks. Do not tamper with the class or instances</p>
  */
+@InternalApi
 public final class FeatureSet {
 
     /**

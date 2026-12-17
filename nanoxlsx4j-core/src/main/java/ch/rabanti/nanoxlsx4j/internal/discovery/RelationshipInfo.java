@@ -8,6 +8,8 @@
 
 package ch.rabanti.nanoxlsx4j.internal.discovery;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+
 /**
  * Describes one relationship discovered in an OOXML package.
  *
@@ -19,6 +21,7 @@ package ch.rabanti.nanoxlsx4j.internal.discovery;
  * @param sourcePartPath       Normalized path of the source part
  * @param resolvedTargetPath   Normalized ZIP entry path of an internal target, or null for an external target
  */
+@InternalApi
 public record RelationshipInfo(
         String id,
         String type,

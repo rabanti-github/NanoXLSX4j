@@ -8,6 +8,8 @@
 
 package ch.rabanti.nanoxlsx4j.internal.discovery;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+
 /**
  * Describes a relationship entry or part that could not be discovered in tolerant reader mode.
  *
@@ -15,6 +17,7 @@ package ch.rabanti.nanoxlsx4j.internal.discovery;
  * @param relationshipId       Affected relationship identifier, or null if the complete relationship part is affected
  * @param reason               Reason why discovery could not retain the relationship data
  */
+@InternalApi
 public record RelationshipDiscoveryIssue(String relationshipPartPath, String relationshipId, String reason) {
 
     /**

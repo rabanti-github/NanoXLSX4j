@@ -8,9 +8,12 @@
 
 package ch.rabanti.nanoxlsx4j.utils.internal.xml;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+
 /**
  * Provides low-level helpers for XML values used while reading or writing XLSX package parts.
  */
+@InternalApi
 public final class XmlUtils {
 
     private XmlUtils() {

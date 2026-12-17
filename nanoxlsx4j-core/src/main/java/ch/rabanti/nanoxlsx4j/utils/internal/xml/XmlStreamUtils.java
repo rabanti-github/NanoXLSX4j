@@ -14,9 +14,12 @@ import javax.xml.stream.XMLStreamConstants;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+
 /**
  * Provides helpers for secure, forward-only StAX parsing used by XML readers.
  */
+@InternalApi
 public final class XmlStreamUtils {
 
     private XmlStreamUtils() {

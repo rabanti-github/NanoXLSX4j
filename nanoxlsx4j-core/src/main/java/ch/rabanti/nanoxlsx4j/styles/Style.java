@@ -9,6 +9,7 @@ package ch.rabanti.nanoxlsx4j.styles;
 
 import java.util.Optional;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 /**
@@ -65,6 +66,7 @@ public class Style extends AbstractStyle {
      * @param forcedOrder   style position used for sorting
      * @param internalStyle whether this is a system-internal style that is not meant to be altered
      */
+    @InternalApi
     public Style(String name, int forcedOrder, boolean internalStyle) {
         initializeComponents();
         this.name = name;
@@ -149,6 +151,7 @@ public class Style extends AbstractStyle {
     }
 
     /** @return whether this is a system-internal style */
+    @InternalApi
     public boolean isInternalStyle() {
         return internalStyle;
     }

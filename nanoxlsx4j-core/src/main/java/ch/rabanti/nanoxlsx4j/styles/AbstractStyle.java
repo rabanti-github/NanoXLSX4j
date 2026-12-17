@@ -12,6 +12,7 @@ import java.lang.reflect.Field;
 import java.util.Objects;
 import java.util.Optional;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
 import ch.rabanti.nanoxlsx4j.exceptions.StyleException;
 
 /**
@@ -27,6 +28,7 @@ public abstract class AbstractStyle implements Comparable<AbstractStyle> {
      *
      * @return Internal ID
      */
+    @InternalApi
     public Optional<Integer> getInternalId() {
         return internalId;
     }
@@ -36,6 +38,7 @@ public abstract class AbstractStyle implements Comparable<AbstractStyle> {
      *
      * @param internalId Internal ID
      */
+    @InternalApi
     public void setInternalId(Optional<Integer> internalId) {
         this.internalId = Objects.requireNonNull(internalId, "internalId");
     }

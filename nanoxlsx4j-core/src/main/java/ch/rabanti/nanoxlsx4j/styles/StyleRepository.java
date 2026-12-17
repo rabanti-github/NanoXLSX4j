@@ -11,6 +11,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+
 /**
  * Repository for styles managed at runtime.
  * <p>
@@ -22,6 +24,7 @@ import java.util.concurrent.ConcurrentMap;
  * however, and must not be changed after insertion because doing so can make their current hash code differ from the
  * key under which they are stored.
  */
+@InternalApi
 public final class StyleRepository {
 
     private final ConcurrentMap<Integer, Style> styles;

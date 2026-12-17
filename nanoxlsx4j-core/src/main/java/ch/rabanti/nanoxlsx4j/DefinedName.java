@@ -186,6 +186,7 @@ public class DefinedName implements Comparable<DefinedName> {
      *
      * @return Feature set
      */
+    @InternalApi
     public FeatureSet getFeatures() {
         return features;
     }

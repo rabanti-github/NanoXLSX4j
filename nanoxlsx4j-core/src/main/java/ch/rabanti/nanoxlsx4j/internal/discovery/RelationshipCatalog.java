@@ -15,6 +15,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+
+@InternalApi
 public class RelationshipCatalog {
 
     private final List<RelationshipInfo> relationships = new ArrayList<>();
