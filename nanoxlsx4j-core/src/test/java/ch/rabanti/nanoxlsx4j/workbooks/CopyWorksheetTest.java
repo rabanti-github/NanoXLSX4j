@@ -44,8 +44,10 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (name) function when with disabled sanitation on " +
-            "duplicate worksheets")
+    @DisplayName(
+            "Test of the failing 'copyWorksheetIntoThis' (name) function when with disabled sanitation on " +
+                    "duplicate worksheets"
+    )
     public void copyWorksheetIntoThisFailTest() {
         Workbook workbook1 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
@@ -77,8 +79,10 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (index) function when with disabled sanitation on " +
-            "duplicate worksheets")
+    @DisplayName(
+            "Test of the failing 'copyWorksheetIntoThis' (index) function when with disabled sanitation on " +
+                    "duplicate worksheets"
+    )
     public void copyWorksheetIntoThisFailTest2() {
         Workbook workbook1 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
@@ -109,8 +113,10 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetIntoThis' (reference) function when with disabled sanitation on " +
-            "duplicate worksheets")
+    @DisplayName(
+            "Test of the failing 'copyWorksheetIntoThis' (reference) function when with disabled sanitation on " +
+                    "duplicate worksheets"
+    )
     public void copyWorksheetIntoThisFailTest3() {
         Workbook workbook1 = new Workbook("worksheet1");
         Worksheet worksheet2 = createWorksheet();
@@ -142,8 +148,10 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetTo' (name) function when with disabled sanitation on duplicate " +
-            "worksheets")
+    @DisplayName(
+            "Test of the failing 'copyWorksheetTo' (name) function when with disabled sanitation on duplicate " +
+                    "worksheets"
+    )
     public void copyWorksheetToFailTest() {
         Workbook workbook1 = new Workbook("worksheet1");
         Workbook workbook2 = new Workbook("worksheet1");
@@ -179,8 +187,10 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetTo' (index) function when with disabled sanitation on duplicate " +
-            "worksheets")
+    @DisplayName(
+            "Test of the failing 'copyWorksheetTo' (index) function when with disabled sanitation on duplicate " +
+                    "worksheets"
+    )
     public void copyWorksheetToFailTest2() {
         Workbook workbook1 = new Workbook("worksheet1");
         Workbook workbook2 = new Workbook("worksheet1");
@@ -213,8 +223,10 @@ class CopyWorksheetTest {
     }
 
     @Test
-    @DisplayName("Test of the failing 'copyWorksheetTo' (reference) function when with disabled sanitation on " +
-            "duplicate worksheets")
+    @DisplayName(
+            "Test of the failing 'copyWorksheetTo' (reference) function when with disabled sanitation on " +
+                    "duplicate worksheets"
+    )
     public void copyWorksheetToFailTest4() {
         Workbook workbook1 = new Workbook("worksheet1");
         Workbook workbook2 = new Workbook("worksheet1");

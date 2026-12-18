@@ -1,15 +1,15 @@
 package ch.rabanti.nanoxlsx4j.cells.types;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.Objects;
-
+import ch.rabanti.nanoxlsx4j.Cell;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import ch.rabanti.nanoxlsx4j.Cell;
+
+import java.util.Objects;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class StringCellTest {
     private final CellTypeUtils utils = new CellTypeUtils();

@@ -155,8 +155,10 @@ class XmlElementTest {
         assertEquals("pfx", attr.getPrefix());
     }
 
-    @DisplayName("AddAttributes(IEnumerable<XmlAttribute>) should add multiple attributes, and ignore null/empty " +
-            "collections")
+    @DisplayName(
+            "AddAttributes(IEnumerable<XmlAttribute>) should add multiple attributes, and ignore null/empty " +
+                    "collections"
+    )
     @Test
     void addAttributesEnumerableTest() {
         XmlElement element = XmlElement.createElement("TestElement");
@@ -235,8 +237,10 @@ class XmlElementTest {
         assertEquals(defaultUri, doc.getDocumentElement().getNamespaceURI());
     }
 
-    @DisplayName("AddChildElementWithAttribute should create a child with one attribute and add it to the parent's " +
-            "children")
+    @DisplayName(
+            "AddChildElementWithAttribute should create a child with one attribute and add it to the parent's " +
+                    "children"
+    )
     @ParameterizedTest
     @CsvSource("ChildName, attrName, attrValue, childPrefix, attrPrefix")
     void addChildElementWithAttributeTest(
@@ -262,8 +266,10 @@ class XmlElementTest {
         assertEquals(attributePrefix, attr.getPrefix());
     }
 
-    @DisplayName("AddChildElementWithValue should create a child with inner value when provided; returns null for " +
-            "empty inner value")
+    @DisplayName(
+            "AddChildElementWithValue should create a child with inner value when provided; returns null for " +
+                    "empty inner value"
+    )
     @ParameterizedTest
     @CsvSource(
             {
@@ -322,8 +328,10 @@ class XmlElementTest {
         assertEquals(countAfterValid, parent.getChildren().size());
     }
 
-    @DisplayName("AddChildElements(IEnumerable<XmlElement>) should add multiple children and ignore null or empty " +
-            "collections")
+    @DisplayName(
+            "AddChildElements(IEnumerable<XmlElement>) should add multiple children and ignore null or empty " +
+                    "collections"
+    )
     @Test
     void addChildElementsEnumerableTest() {
         XmlElement parent = XmlElement.createElement("Parent");
@@ -532,8 +540,10 @@ class XmlElementTest {
         assertEquals(attributePrefix, attr.getPrefix());
     }
 
-    @DisplayName("TransformToDocument should create an XmlDocument with correct hierarchy, attributes, and inner " +
-            "text, with and without default namespace")
+    @DisplayName(
+            "TransformToDocument should create an XmlDocument with correct hierarchy, attributes, and inner " +
+                    "text, with and without default namespace"
+    )
     @ParameterizedTest
     @ValueSource(
             booleans = {
@@ -580,8 +590,10 @@ class XmlElementTest {
         assertEquals("123", childId);
     }
 
-    @DisplayName("TransformToDocument should register non-xmlns prefix namespaces so that prefixed child elements " +
-            "resolve to the correct namespace URI")
+    @DisplayName(
+            "TransformToDocument should register non-xmlns prefix namespaces so that prefixed child elements " +
+                    "resolve to the correct namespace URI"
+    )
     @Test
     void transformToDocumentWithPrefixNamespaceTest() {
         XmlElement root = XmlElement.createElement("Root");
@@ -854,8 +866,10 @@ class XmlElementTest {
         assertEquals("test1", givenResult.get(0).getInnerValue());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
-            "matching child")
+    @DisplayName(
+            "FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+                    "matching child"
+    )
     @Test
     void findElementByNameTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -868,8 +882,10 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("test2")).count());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
-            "matching child in a complex structure")
+    @DisplayName(
+            "FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+                    "matching child in a complex structure"
+    )
     @Test
     void findElementByNameTest3() {
         XmlElement root = XmlElement.createElement("root");
@@ -937,8 +953,10 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one " +
-            "matching child")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one " +
+                    "matching child"
+    )
     @Test
     void findElementByNameAndAttributeTest() {
         XmlElement root = XmlElement.createElement("root");
@@ -949,8 +967,10 @@ class XmlElementTest {
         assertEquals("test1", givenResult.get(0).getAttributes().iterator().next().getValue());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one " +
-            "matching child with attribute value")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an IEnumerable with one element, if there is one " +
+                    "matching child with attribute value"
+    )
     @Test
     void findElementByNameAndAttributeValueTest() {
         XmlElement root = XmlElement.createElement("root");
@@ -962,8 +982,10 @@ class XmlElementTest {
         assertEquals("test1", givenResult.get(0).getAttributes().iterator().next().getValue());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more" +
-            " than one matching child")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more" +
+                    " than one matching child"
+    )
     @Test
     void findElementByNameAndAttributeTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -981,8 +1003,10 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("inner-value3")).count());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more" +
-            " than one matching child with attribute value")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an IEnumerable with multiple elements, if there is more" +
+                    " than one matching child with attribute value"
+    )
     @Test
     void findElementByNameAndAttributeValueTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -1000,8 +1024,10 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("inner-value3")).count());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
-            "matching child in a complex structure")
+    @DisplayName(
+            "FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+                    "matching child in a complex structure"
+    )
     @Test
     void findElementByNameAndAttributeTest3() {
         XmlElement root = XmlElement.createElement("root");
@@ -1027,8 +1053,10 @@ class XmlElementTest {
         assertEquals(1, givenResult.stream().filter(node -> node.getInnerValue().equals("test4")).count());
     }
 
-    @DisplayName("FindElementByName should return an IEnumerable with multiple element, if there more than one " +
-            "matching child in a complex structure, with attribute value")
+    @DisplayName(
+            "FindElementByName should return an IEnumerable with multiple element, if there more than one " +
+                    "matching child in a complex structure, with attribute value"
+    )
     @Test
     void findElementByNameAndAttributeValueTest3() {
         XmlElement root = XmlElement.createElement("root");
@@ -1087,8 +1115,10 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there is no matching child, " +
-            "with attribute value")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an empty IEnumerable, if there is no matching child, " +
+                    "with attribute value"
+    )
     @ParameterizedTest
     @CsvSource(
             value = {
@@ -1119,8 +1149,10 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at" +
-            " all")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at" +
+                    " all"
+    )
     @Test
     void findElementByNameAndAttributeEmptyTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -1130,8 +1162,10 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at" +
-            " all, with attribute value")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an empty IEnumerable, if there are no child elements at" +
+                    " all, with attribute value"
+    )
     @Test
     void findElementByNameAndAttributeEmptyValueTest2() {
         XmlElement root = XmlElement.createElement("root");
@@ -1141,8 +1175,10 @@ class XmlElementTest {
         assertTrue(givenResult.isEmpty());
     }
 
-    @DisplayName("FindElementByNameAndAttribute should return an IEnumerable with multiple element in the expected " +
-            "order")
+    @DisplayName(
+            "FindElementByNameAndAttribute should return an IEnumerable with multiple element in the expected " +
+                    "order"
+    )
     @Test
     void findElementByNameAndAttributeOrderTest() {
         XmlElement root = XmlElement.createElement("root");
@@ -1167,8 +1203,10 @@ class XmlElementTest {
         assertEquals("v1", givenResult.get(2).getAttributes().iterator().next().getValue());
     }
 
-    @DisplayName("FindElementByNameAndAttribute with value should return an IEnumerable with multiple element in the " +
-            "expected order")
+    @DisplayName(
+            "FindElementByNameAndAttribute with value should return an IEnumerable with multiple element in the " +
+                    "expected order"
+    )
     @Test
     void findElementByNameAndAttributeValueOrderTest() {
         XmlElement root = XmlElement.createElement("root");

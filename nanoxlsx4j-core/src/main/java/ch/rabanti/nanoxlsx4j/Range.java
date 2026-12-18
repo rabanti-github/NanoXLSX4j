@@ -109,8 +109,7 @@ public record Range(Address startAddress, Address endAddress) {
      * Gets a list of all addresses between the start and end address
      *
      * <p>Remarks: Use this function with caution. Very big ranges may result to hundred of Millions or even Billions
-     * of
-     * cells. This may lead to an extremely high memory consumptions or even a crash of the application</p>
+     * of cells. This may lead to an extremely high memory consumptions or even a crash of the application</p>
      *
      * @return List of Addresses
      */

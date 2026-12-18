@@ -24,6 +24,7 @@ import ch.rabanti.nanoxlsx4j.exceptions.WorksheetException;
 import ch.rabanti.nanoxlsx4j.internal.AuxiliaryData;
 import ch.rabanti.nanoxlsx4j.internal.FeatureSet;
 import ch.rabanti.nanoxlsx4j.internal.interfaces.Password;
+import ch.rabanti.nanoxlsx4j.registry.PluginData;
 import ch.rabanti.nanoxlsx4j.themes.Theme;
 import ch.rabanti.nanoxlsx4j.utils.ParserUtils;
 import ch.rabanti.nanoxlsx4j.utils.Validators;
@@ -63,12 +64,24 @@ public class Workbook {
 
     /**
      * Optional auxiliary data object. This object is used to store additional information about the workbook. The data
-     * is not stored in the file but can be used by plug-ins
+     * is not directly stored in a Excel file but can be used by plug-ins
      *
      * @return Auxiliary data instance
      */
     @InternalApi
     public AuxiliaryData getAuxiliaryData() {
+        return auxiliaryData;
+    }
+
+    /**
+     * Optional plug-in data object. This object is used to store additional information about the workbook. The data is
+     * not directly stored in a Excel file but can be used by plug-ins. The object accesses the same data instance as
+     * {@link #getAuxiliaryData()} but only exposes the plug-in data interface.
+     *
+     * @return Plug-in data instance
+     */
+    @InternalApi
+    public PluginData getPluginData() {
         return auxiliaryData;
     }
 

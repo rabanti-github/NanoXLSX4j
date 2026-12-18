@@ -337,8 +337,10 @@ public class CellsTest {
     }
 
     @Test
-    @DisplayName("Test failing of the equals method when the address of the other cell is different (simplified use " +
-            "cases)")
+    @DisplayName(
+            "Test failing of the equals method when the address of the other cell is different (simplified use " +
+                    "cases)"
+    )
     void equalsFailTest2() {
         Cell cell1 = new Cell("test", CellType.DEFAULT, "A1");
         cell1.setStyle(BasicStyles.getBoldItalic());
@@ -349,8 +351,10 @@ public class CellsTest {
     }
 
     @Test
-    @DisplayName("Test failing of the equals method when the style of the other cell is different (simplified use " +
-            "cases)")
+    @DisplayName(
+            "Test failing of the equals method when the style of the other cell is different (simplified use " +
+                    "cases)"
+    )
     void equalsFailTest3() {
         Cell cell1 = new Cell("test", CellType.DEFAULT, "A1");
         cell1.setStyle(BasicStyles.getBoldItalic());
@@ -361,8 +365,10 @@ public class CellsTest {
     }
 
     @Test
-    @DisplayName("Test of the equals method when two identical cells occur in different workbooks and worksheets " +
-            "(simplified use cases)")
+    @DisplayName(
+            "Test of the equals method when two identical cells occur in different workbooks and worksheets " +
+                    "(simplified use cases)"
+    )
     void equalsFailTest4() {
         Workbook workbook1 = new Workbook(true);
         Workbook workbook2 = new Workbook(true);
