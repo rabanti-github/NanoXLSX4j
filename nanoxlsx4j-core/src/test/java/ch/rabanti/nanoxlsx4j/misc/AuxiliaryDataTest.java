@@ -14,9 +14,79 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import ch.rabanti.nanoxlsx4j.Workbook;
 import ch.rabanti.nanoxlsx4j.internal.AuxiliaryData;
+import ch.rabanti.nanoxlsx4j.registry.PluginData;
 
 class AuxiliaryDataTest {
+
+    @Test
+    void pluginDataStoresAndReadsWorkbookValuesByName() {
+        Workbook workbook = new Workbook();
+        PluginData data = workbook.getPluginData();
+        data.setData("plugin", "temporary", "discard", false);
+        data.setData("plugin", "state", "keep", true);
+
+        assertEquals("discard", data.getData("plugin", "temporary", String.class));
+        assertEquals("keep", data.getData("plugin", "state", String.class));
+        assertNull(data.getData("plugin", "state", Integer.class));
+        workbook.getAuxiliaryData().clearTemporaryData();
+        assertNull(data.getData("plugin", "temporary", String.class));
+        assertEquals("keep", data.getData("plugin", "state", String.class));
+    }
+
+    @Test
+    void pluginDataReadsNamedAndIndexedEntitiesByStringId() {
+        Workbook workbook = new Workbook();
+        PluginData data = workbook.getPluginData();
+        workbook.getAuxiliaryData().setData("plugin", "sheet", "A1", "named", true);
+        data.setData("plugin", 1, "A1", "indexed", true);
+
+        assertEquals("named", data.getData("plugin", "sheet", "A1", String.class));
+        assertEquals("indexed", data.getData("plugin", "1", "A1", String.class));
+        assertNull(data.getData("plugin", "sheet", "A1", Integer.class));
+        assertNull(data.getData("plugin", "sheet", "A2", String.class));
+    }
+
+    @Test
+    void pluginDataSharesWorkbookCleanupAndSupportsTypedLookup() {
+        Workbook workbook = new Workbook();
+        PluginData data = workbook.getPluginData();
+        data.setData("plugin", 0, "temporary", false);
+        data.setData("plugin", 1, "persistent", true);
+
+        assertEquals("temporary", workbook.getAuxiliaryData().getData("plugin", 0));
+        assertNull(data.getData("plugin", 0, Integer.class));
+        workbook.getAuxiliaryData().clearTemporaryData();
+        assertNull(data.getData("plugin", 0, String.class));
+        assertEquals("persistent", data.getData("plugin", 1, String.class));
+    }
+
+    @Test
+    void pluginDataDefaultsIndexedEntriesToTemporary() {
+        Workbook workbook = new Workbook();
+        PluginData data = workbook.getPluginData();
+        data.setData("plugin", 2, "B3", "temporary");
+
+        assertEquals("temporary", data.getData("plugin", 2, "B3", String.class));
+        workbook.getAuxiliaryData().clearTemporaryData();
+        assertNull(data.getData("plugin", 2, "B3", String.class));
+    }
+
+    @Test
+    void pluginDataKeepsTheSameAddressSeparateAcrossWorksheetIndexes() {
+        Workbook workbook = new Workbook();
+        PluginData data = workbook.getPluginData();
+        data.setData("plugin", 0, "A1", "temporary", false);
+        data.setData("plugin", 1, "A1", "persistent", true);
+
+        assertEquals("temporary", data.getData("plugin", 0, "A1", String.class));
+        assertEquals("persistent", data.getData("plugin", 1, "A1", String.class));
+        assertNull(data.getData("plugin", 1, "A1", Integer.class));
+        workbook.getAuxiliaryData().clearTemporaryData();
+        assertNull(data.getData("plugin", 0, "A1", String.class));
+        assertEquals("persistent", data.getData("plugin", 1, "A1", String.class));
+    }
 
     @ParameterizedTest
     @CsvSource(

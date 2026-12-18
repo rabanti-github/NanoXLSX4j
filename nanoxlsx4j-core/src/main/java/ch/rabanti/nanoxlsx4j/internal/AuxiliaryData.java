@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
+import ch.rabanti.nanoxlsx4j.registry.PluginData;
 
 /**
  * Holds non-core data, for example data produced by a loader plug-in, for later processing by plug-ins.
@@ -14,7 +15,7 @@ import ch.rabanti.nanoxlsx4j.annotations.InternalApi;
  * <p>The data is kept in memory and is not written to the workbook file.</p>
  */
 @InternalApi
-public final class AuxiliaryData {
+public final class AuxiliaryData implements PluginData {
 
     /** Entity identifier used by overloads that do not specify an entity. */
     private static final String DEFAULT_ENTITY_ID = "";
@@ -44,6 +45,7 @@ public final class AuxiliaryData {
      * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
+    @Override
     public void setData(String pluginId, int valueId, Object value, boolean persistent) {
         setData(pluginId, Integer.toString(valueId), value, persistent);
     }
@@ -67,6 +69,7 @@ public final class AuxiliaryData {
      * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
+    @Override
     public void setData(String pluginId, String valueId, Object value, boolean persistent) {
         setData(pluginId, DEFAULT_ENTITY_ID, valueId, value, persistent);
     }
@@ -97,18 +100,6 @@ public final class AuxiliaryData {
     }
 
     /**
-     * Registers or updates a temporary value for a plug-in and a numerically identified entity.
-     *
-     * @param pluginId plug-in UUID or other identifier
-     * @param entityId numeric entity identifier, such as a worksheet index
-     * @param valueId  value identifier, such as a cell address
-     * @param value    value to store
-     */
-    public void setData(String pluginId, int entityId, String valueId, Object value) {
-        setData(pluginId, entityId, valueId, value, false);
-    }
-
-    /**
      * Registers or updates a value for a plug-in and a numerically identified entity.
      *
      * @param pluginId   plug-in UUID or other identifier
@@ -117,6 +108,7 @@ public final class AuxiliaryData {
      * @param value      value to store
      * @param persistent {@code true} to retain the value when temporary data is cleared
      */
+    @Override
     public void setData(String pluginId, int entityId, String valueId, Object value, boolean persistent) {
         setData(pluginId, Integer.toString(entityId), valueId, value, persistent);
     }
@@ -224,6 +216,7 @@ public final class AuxiliaryData {
      * @param <T>      requested value type
      * @return typed value, or {@code null} if it was not found or has another type
      */
+    @Override
     public <T> T getData(String pluginId, int valueId, Class<T> type) {
         return castValue(getData(pluginId, valueId), type);
     }
@@ -237,6 +230,7 @@ public final class AuxiliaryData {
      * @param <T>      requested value type
      * @return typed value, or {@code null} if it was not found or has another type
      */
+    @Override
     public <T> T getData(String pluginId, String valueId, Class<T> type) {
         return castValue(getData(pluginId, valueId), type);
     }
@@ -265,7 +259,13 @@ public final class AuxiliaryData {
      * @param <T>      requested value type
      * @return typed value, or {@code null} if it was not found or has another type
      */
+    @Override
     public <T> T getData(String pluginId, String entityId, String valueId, Class<T> type) {
+        return castValue(getData(pluginId, entityId, valueId), type);
+    }
+
+    @Override
+    public <T> T getData(String pluginId, int entityId, String valueId, Class<T> type) {
         return castValue(getData(pluginId, entityId, valueId), type);
     }
 
